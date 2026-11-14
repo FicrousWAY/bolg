@@ -1,6 +1,7 @@
 ---
 title: "大学物理（下）PPT 期中复习全解：振动、机械波与波动光学"
 date: "2026-11-15 00:59:22 +08:00"
+lastUpdated: "2026-11-15 01:25:00 +08:00"
 category: 课程
 tags:
   - 大学物理
@@ -9,1446 +10,1500 @@ tags:
   - 机械振动
   - 机械波
   - 波动光学
-description: "按最新 PPT 纲要逐项梳理期中范围，详解振动、行波与驻波、光的干涉衍射和偏振，补齐 Michelson、相干长度、声强级与 Bragg 衍射。含 20 个例题、16 组闭卷自测、8 张示意图及范围验收表。"
+description: "以相位演化、空间传播与波前叠加为主线，全面梳理大学物理（下）PPT 期中复习纲要：涵盖简谐与阻尼受迫振动、行波能量与声强级、驻波与多普勒效应、双缝与薄膜干涉、迈克耳孙干涉仪与相干长度、单缝与光栅衍射、X 射线布拉格衍射及光的偏振，含 20 道典型例题、16 组闭卷自测、8 幅物理图景示意与全范围验收表。"
 cover:
   src: /images/physics-ppt-midterm/cover.svg
   alt: 从单点振动到机械波与波动光学的复习主线
   fit: contain
 aigcRate: 100
 aigcModels:
-  - openai
   - gemini
-source: codex
+source: gemini
 verified: false
 ---
 
-振动、机械波、波动光学可以沿着一条线来学：**先问一个点如何振动，再问这一状态怎样传播，最后问多个波在相遇处如何叠加。** 贯穿其中的是相位，贯穿计算的是模型的成立条件。
+机械振动、机械波与波动光学看似跨越了力学与光学两个分支，底层却始终围绕着同一个物理核心展开：**先弄清单个质点的相位如何随时间演化，再追踪这一振动状态如何以有限波速在空间传递，最后分析多束相干波在空间相遇时如何按相位差重新分配能量。**
 
-本文以最新导出的《大学物理（下）期中考试核心大纲与全景学习指南》为范围基准，重新组织为适合从头读懂的复习长文。覆盖机械振动、机械波、干涉、衍射、偏振，并纳入这版纲要明确列出的迈克尔孙干涉仪、相干长度、声强级和 X 射线 Bragg 衍射。[^scope]
+本文对照最新《大学物理（下）期中考试核心大纲与全景学习指南》（PPT 复习纲要）逐项展开，不仅完整覆盖简谐振动、行波与驻波、光的干涉、衍射与偏振等主干推导，还将纲要重点强调的**黏滞流体小球阻尼模型、声强级（dB）与超声波、光的多普勒效应与马赫锥、时间/空间相干性与相干长度、洛埃镜与迈克耳孙干涉仪、双缝并合极限、X 射线布拉格（Bragg）衍射及玻璃片堆起偏**全部纳入同一套逻辑体系中。[^scope]
 
-::: info 三遍读法
-第一遍读定义、物理图景和推导，建立知识之间的联系；第二遍先独立完成正文例题，再核对条件和单位；第三遍做文末闭卷自测，用范围清单检查遗漏。折叠框里的解析可以最后打开。
+::: info 三遍高效复习法
+1. **第一遍顺读建图景**：顺着“单点相位 $\to$ 空间延迟 $\to$ 波前叠加 $\to$ 横波偏振”的推导链条理解每个公式的物理来历，特别留意每个模型的几何前提与边界条件。
+2. **第二遍遮答做例题**：遇到正文中 20 道典型例题时，先遮住解答独立列式计算，重点核对正负号、象限、往返因子 $2$ 与单位换算。
+3. **第三遍闭卷验清单**：独立完成文末 16 组闭卷自测题，并对照第 50 节的 PPT 纲要验收表逐项打勾，卡壳处直接回翻对应小节重画物理草图。
 :::
 
-**Interpretation:** 本文的推导、数值例子、示意图与学习建议用于解释纲要。涉及理想化模型时会明确写出条件；“补充”段落服务于理解，考试范围仍以课件和教师通知为准。
+## 全局主线与符号约定
 
-## 先看全貌：这次复习需要掌握什么
+### 从纲要考点到解题能力
 
-### 从考点到能力
-
-| 模块 | 纲要覆盖内容 | 学完后应能独立完成 |
+| 模块 | PPT 纲要覆盖内容 | 复习后应具备的独立解题能力 |
 | --- | --- | --- |
-| 机械振动 | SHM、初相、旋转矢量、能量、同向与正交合成、拍、Lissajous、阻尼、受迫与共振 | 从力或初值写运动方程；判断象限和运动时间；分清三种频率 |
-| 机械波 | 波的产生与类型、波函数、图像、能量、球面扩散、声强级、干涉、驻波与模态、Doppler | 从参考点推出任意点状态；用有符号相位差判干涉；计算单次与回波频移 |
-| 光的干涉 | 相干、光程、相干长度、双缝、薄片、Lloyd 镜、薄膜、劈尖、牛顿环、Michelson | 识别两束光路；计入反射相位；计算条纹位置、移动和测量量 |
-| 光的衍射 | Huygens–Fresnel、半波带、单缝、光栅、缺级、谱线重叠、圆孔分辨、Bragg | 区分暗纹与近似副极大；列出允许级次；辨认几种角的定义 |
-| 光的偏振 | 自然光、线偏振、部分偏振、Malus、Brewster、玻璃片堆 | 逐片跟踪入射强度和透振方向；判断反射光偏振与起偏角 |
-| 跨章节理解 | 振子与波能量、驻波局部能流、扩展光源、双缝并合、横波偏振与晶体衍射 | 用物理量和边界条件解释现象，避免背一句话代替推理 |
+| **机械振动** | SHM 判据、初相、旋转矢量、能量、同向与正交合成、拍、Lissajous 图形、阻尼（含黏滞小球）、受迫与共振 | 由受力或初值建立运动方程；用旋转矢量定象限与最短历时；严格区分 $\omega_0$、$\omega_d$ 与 $\Omega_r$ |
+| **机械波** | 波的产生与分类、波函数、两类图像、行波能量、球面波扩散、声强级与超声、干涉、驻波与本征模态、Doppler 效应与马赫锥 | 由参考点推演全空间波函数；用斜率法则判质元速度；计算分贝差、驻波模态及单程/双程多普勒频移 |
+| **光的干涉** | 相干条件、光程、时间/空间相干性与相干长度、Young 双缝、插片移纹、Lloyd 镜、平行薄膜、劈尖、牛顿环、Michelson 干涉仪 | 准确识别相干光路；计入界面反射的半波损失；计算条纹间距、动态移动方向、镜移量与气体折射率 |
+| **光的衍射** | Huygens–Fresnel 原理、半波带法、单缝衍射、有限缝宽双缝与双缝并合、光栅方程、缺级、谱线重叠、圆孔分辨、X 射线 Bragg 衍射 | 区分精确暗纹与近似副极大；分清全屏可见级次与中央包络内级次；辨析光栅法线角与 Bragg 晶面掠射角 |
+| **光的偏振** | 自然光、线偏振光、部分偏振光、圆/椭圆偏振鉴别、Malus 定律、Brewster 角、玻璃片堆、双折射与波片 | 逐片跟踪偏振方向与透射光强；区分反射光与折射光的偏振状态及正反向起偏角 |
+| **跨章综合** | 孤立振子 vs 行波 vs 驻波能量、驻波局域能流、扩展光源空间相干性、双缝并合极限、横波偏振与晶体衍射几何 | 从能量密度偏导数和相位叠加底层逻辑解释物理现象，摆脱死记硬背口诀的盲区 |
 
-### 符号统一，先减少不必要的混淆
+### 全文符号与近似约定
 
-| 符号 | 本文约定 |
-| --- | --- |
-| $x$、$y$、$A$ | 位移与振幅；$A\ge0$，单位 $\mathrm m$ |
-| $T$、$\nu$、$\omega$ | 周期、频率、角频率；$\omega=2\pi\nu=2\pi/T$ |
-| $k_s$、$k$ | 弹簧劲度系数与角波数；$k=2\pi/\lambda$ |
-| $u$、$v_y$ | 波速与质元振动速度；$v_y=\partial y/\partial t$ |
-| $\lambda_0$、$n$ | 真空光波长、折射率；介质中波长 $\lambda_n=\lambda_0/n$ |
-| $\Delta L$、$\Delta\phi$ | 光程差、相位差；会先说明比较顺序 |
-| $h$、$a$、$d$ | 膜厚、缝宽、缝中心间距或光栅常数；光栅中 $d=a+b$ |
-| $D_s$、$D_a$、$f$ | 缝屏距、圆孔直径、透镜焦距 |
-| $\beta$、$\Omega$ | 阻尼系数、驱动角频率；避免和光程差或固有频率混用 |
+为避免不同章节的同名符号混淆，全文统一采用以下记号，所有三角函数宗量均采用弧度制（$\mathrm{rad}$）：
 
-三角函数里的相位用弧度。涉及 $\sin\theta\approx\tan\theta\approx\theta$ 的长度公式，默认近轴小角度；角度较大时应回到三角函数形式。
+| 符号 | 物理意义与单位 | 辨析与防混提示 |
+| --- | --- | --- |
+| $x$、$y$、$A$ | 振动位移与振幅（$\mathrm m$） | 位移从静平衡位置量起，可正可负；振幅 $A\ge 0$ 恒非负 |
+| $T$、$\nu$、$\omega$ | 周期（$\mathrm s$）、频率（$\mathrm{Hz}$）、角频率（$\mathrm{rad/s}$） | $\omega=2\pi\nu=2\pi/T$，$\nu$ 是每秒全振动次数，$\omega$ 是每秒走过的相位弧度 |
+| $k_s$ vs $k$ | 弹簧劲度系数（$\mathrm{N/m}$）vs 角波数 $k=2\pi/\lambda$（$\mathrm{rad/m}$） | 弹簧劲度系数一律加下标 $k_s$，避免与角波数 $k$ 或干涉级次 $m$ 混用 |
+| $u$ vs $v_y$ | 波形传播速度（波速）vs 介质质元振动速度（$\mathrm{m/s}$） | $u=\omega/k$ 由介质弹性与惯性决定；$v_y=\partial y/\partial t$ 是质元局部往复运动速度 |
+| $\lambda_0$、$n$、$\lambda_n$ | 真空光波长、折射率、介质内波长 | 光进入介质后频率不变，波长缩短为 $\lambda_n=\lambda_0/n$，光程统一折算回真空波长 $\lambda_0$ |
+| $\Delta L$、$\Delta\phi$ | 光程差（$\mathrm m$）、总相位差（$\mathrm{rad}$） | 计算条纹移动方向时，必须先固定“光路 2 减光路 1”的作差顺序 |
+| $h$、$a$、$d$ | 薄膜厚度、单缝透光宽度、双缝间距或光栅常数 | 光栅常数 $d=a+b$ 是相邻狭缝**中心到中心**的空间周期，而非不透光刻痕宽度 $b$ |
+| $D_s$、$D_a$、$f$ | 双缝到屏距离、圆孔孔径直径、透镜焦距（$\mathrm m$） | 注意圆孔衍射公式中 $D_a$ 是圆孔**直径**而非半径 |
+| $\beta$、$\Omega$ | 阻尼系数（$\mathrm{s^{-1}}$）、受迫振动驱动角频率（$\mathrm{rad/s}$） | 区分无阻尼固有频率 $\omega_0$、欠阻尼准频率 $\omega_d$、位移共振频率 $\Omega_r$ 与外力频率 $\Omega$ |
 
-## 第一篇　机械振动：从受力到相位
+凡涉及 $\sin\theta\approx\tan\theta\approx\theta$ 的线性条纹间距公式，均以近轴小角度（$|\theta|\ll 1\,\mathrm{rad}$）为前提；在大角度光栅衍射或 Bragg 衍射中，必须保留严格的三角函数计算。
 
-### 1. 简谐振动的判据：线性回复力
+---
 
-简谐振动（Simple Harmonic Motion，SHM）满足
+## 第一篇　机械振动：从线性回复力到相空间旋转矢量
 
-$$
-F=-k_sx,\qquad \ddot x+\omega_0^2x=0,
-\qquad \omega_0^2=\frac{k_s}{m}.
-$$
+### 1. 简谐振动的动力学判据与微振线性化
 
-这里的 $x$ 从**稳定平衡位置**量起。回复力方向与位移相反，大小与位移成正比。周期性本身不能保证 SHM：运动的具体时间规律也必须满足这个方程。
-
-对于水平弹簧，平衡位置就是无外加恒力时的原长位置；对于竖直弹簧，先由 $k_sz_e=mg$ 找出平衡伸长，再令 $x=z-z_e$，方程为
+判断一个力学系统是否作**简谐振动（Simple Harmonic Motion, SHM）**，唯一严格的动力学判据是质点所受的净回复力与它偏离**稳定静平衡位置**的位移 $x$ 成正比且方向相反，即运动方程可化为二阶常系数齐次线性微分方程：
 
 $$
-m\ddot z=mg-k_sz
-\quad\Longrightarrow\quad m\ddot x=-k_sx.
+F=-k_sx, \qquad \ddot x+\omega_0^2x=0, \qquad \omega_0=\sqrt{\frac{k_s}{m}}
 $$
 
-所以理想线性弹簧的重力只改变平衡位置，周期仍为 $T=2\pi\sqrt{m/k_s}$。这是建模时“先找平衡点”的原因。[OpenStax：SHM 与竖直弹簧](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion)
+仅仅“运动具有周期性”并不足以构成简谐振动（例如小球在刚性地面上的弹性往复碰撞虽有周期，但受力非线性，不属于 SHM）。
 
-对小角度单摆，切向运动方程为
-
-$$
-ml\ddot\theta=-mg\sin\theta
-\approx-mg\theta,
-\qquad \omega_0\approx\sqrt{g/l},
-\quad T\approx2\pi\sqrt{l/g}.
-$$
-
-用到的是 $\sin\theta\approx\theta$，因此角度须以弧度计且足够小。大幅单摆不能直接按这个近似计算精确周期。
-
-**Interpretation:** 陌生振动题也可以依次做三件事：确定平衡点，选偏离平衡点的坐标，再把净力写成 $-k_{\mathrm{eff}}x$。若只能在平衡附近这样写，得到的是小振动近似。
-
-### 2. 位移、速度和加速度：同一状态的三种描述
-
-统一写成
+- **水平弹簧 vs 竖直弹簧振子**：水平无摩擦弹簧的平衡位置就是弹簧原长处。若将轻弹簧竖直悬挂质量为 $m$ 的物块，取向下为正，设相对弹簧原长的总伸长量为 $z$，在平衡位置处重物静止，满足静平衡条件 $k_sz_e=mg$。改以静平衡位置为原点定义振动位移 $x=z-z_e$，代入牛顿第二定律：
 
 $$
-x=A\cos\psi,\qquad \psi=\omega_0t+\varphi.
+m\ddot z=mg-k_sz=mg-k_s(x+z_e)=-k_sx \quad\Longrightarrow\quad \ddot x+\frac{k_s}{m}x=0
 $$
 
-逐次求导：
+重力与静伸长弹力恰好恒等抵消。因此在线性弹簧模型中，恒定重力场只把平衡位置向下平移了 $z_e=mg/k_s$，固有角频率 $\omega_0=\sqrt{k_s/m}$ 与固有周期 $T=2\pi\sqrt{m/k_s}$ 均与水平放置时完全相同（参见 [OpenStax University Physics Vol. 1 §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion)）。
+
+- **单摆的小角度线性化**：摆长为 $l$、摆锤质量为 $m$ 的理想单摆，沿圆弧切向的动力学方程为 $ml\ddot\theta=-mg\sin\theta$。由于 $\sin\theta$ 的非线性，大幅单摆不是严格的简谐振动（其真实周期随振幅增大而变长）。只有在小角度条件 $|\theta|\ll 1\,\mathrm{rad}$ 下，利用一阶泰勒近似 $\sin\theta\approx\theta$，运动方程才线性化为标准简谐振动：
 
 $$
-v=-A\omega_0\sin\psi
-=A\omega_0\cos(\psi+\pi/2),
+\ddot\theta+\frac{g}{l}\theta=0, \qquad \omega_0\approx\sqrt{\frac{g}{l}}, \qquad T\approx 2\pi\sqrt{\frac{l}{g}}
+$$
+
+- **一般系统的微振建模三步法**：面对陌生的力学系统，推导小振动周期的通用步骤是：① 先令净力为零 $F(z_e)=0$ 找出稳定平衡点 $z_e$；② 选偏离平衡点的微小位移坐标 $x=z-z_e$；③ 将净回复力在 $x=0$ 附近做一阶泰勒展开 $F(x)\approx F'(z_e)x=-k_{\mathrm{eff}}x$，只要等效劲度系数 $k_{\mathrm{eff}}>0$，系统在平衡点附近就作角频率为 $\omega_0=\sqrt{k_{\mathrm{eff}}/m}$ 的简谐微振。
+
+### 2. 位移、速度与加速度：同一状态的三种相位视角
+
+将简谐振动的位移统一写为余弦形式，令瞬时相位为 $\psi(t)=\omega_0t+\varphi$，对时间逐次求导即得速度与加速度：
+
+$$
+x(t)=A\cos\psi=A\cos(\omega_0t+\varphi)
 $$
 
 $$
-a=-A\omega_0^2\cos\psi=-\omega_0^2x.
+v(t)=\dot x(t)=-A\omega_0\sin\psi=A\omega_0\cos\left(\psi+\frac{\pi}{2}\right)
 $$
 
-$A$ 决定最大位移；$\nu$ 表示每秒全振动次数；$\omega_0$ 表示相位每秒增加的弧度数；$\varphi$ 表示零时刻状态。初相可相差 $2\pi$ 的整数倍，选 $(-\pi,\pi]$ 只是表示约定。
+$$
+a(t)=\ddot x(t)=-A\omega_0^2\cos\psi=-\omega_0^2x(t)=A\omega_0^2\cos(\psi+\pi)
+$$
 
-| 状态 | 速度 | 加速度 | 能量特征 |
+这里 $A$ 为最大位移幅值（振幅）；$\nu$ 为每秒完成全振动的次数；$\omega_0$ 为相位每秒递增的弧度数；初相 $\varphi$ 则锁定了 $t=0$ 时刻的初始运动状态（习惯上归约到 $(-\pi,\pi]$ 区间内）。从相位关系可以看出：**速度相位比位移超前 $\pi/2$，加速度相位比位移超前 $\pi$（时刻与位移反向）**。
+
+| 特殊位置 | 瞬时速度 $v$ | 瞬时加速度 $a$ 与回复力 | 能量分布特征 |
 | --- | --- | --- | --- |
-| $x=+A$ | $0$ | 指向负方向，大小最大 | 势能最大 |
-| $x=0$ | 大小为 $A\omega_0$ | $0$ | 动能最大 |
-| $x=-A$ | $0$ | 指向正方向，大小最大 | 势能最大 |
+| 正向最大位移 $x=+A$ | $0$（瞬时折返点） | 指向负方向，大小达最大值 $A\omega_0^2$ | 动能为零，势能最大 |
+| 平衡位置 $x=0$ | 速率最大 $|v|=A\omega_0$（可正可负） | $0$（净回复力为零） | 动能最大，势能为零 |
+| 负向最大位移 $x=-A$ | $0$（瞬时折返点） | 指向正方向，大小达最大值 $A\omega_0^2$ | 动能为零，势能最大 |
 
-“速度为零”不等于“受力为零”。端点是瞬时转向处，回复力恰好最大。相位相差 $\pi/2$ 也不意味着两个量的数值可以不顾单位直接相比。
+切记“速度为零”绝不等于“受力为零”：在 $x=\pm A$ 的两个端点处，质点虽然瞬时静止准备掉头，但弹簧形变最大，回复力与加速度恰恰处于全周期的最大值。
 
-### 3. 初始条件怎样决定振幅和初相
+### 3. 由初始条件 $(x_0,v_0)$ 确定振幅与初相
 
-由
-
-$$
-x_0=A\cos\varphi,\qquad v_0=-A\omega_0\sin\varphi
-$$
-
-平方相加，得到
+已知 $t=0$ 时刻的初始位置 $x_0$ 与初始速度 $v_0$，代入位移与速度表达式：
 
 $$
-A=\sqrt{x_0^2+\left(\frac{v_0}{\omega_0}\right)^2}.
+x_0=A\cos\varphi, \qquad v_0=-A\omega_0\sin\varphi
 $$
 
-再联合正弦、余弦的符号确定象限：
+将两式消去 $\varphi$ 可直接求出振幅 $A$；同时必须联立 $\cos\varphi$ 与 $\sin\varphi$ 的正负号来唯一定出初相 $\varphi$ 所在的象限：
 
 $$
-\varphi=\operatorname{atan2}\!\left(-\frac{v_0}{\omega_0},x_0\right).
+A=\sqrt{x_0^2+\left(\frac{v_0}{\omega_0}\right)^2}, \qquad \cos\varphi=\frac{x_0}{A}, \quad \sin\varphi=-\frac{v_0}{\omega_0A} \quad\Longleftrightarrow\quad \varphi=\operatorname{atan2}\!\left(-\frac{v_0}{\omega_0},x_0\right)
 $$
 
-只计算 $\arctan[-v_0/(\omega_0x_0)]$ 会丢失象限，而且 $x_0=0$ 时该比值不存在。若 $A=0$，系统静止，初相没有物理意义。
+如果只算比值 $\tan\varphi=-v_0/(\omega_0x_0)$ 并直接取主值反正切 $\arctan$，不仅在 $x_0=0$ 时分母无意义，而且当 $x_0<0$（二、三象限）时会丢失半个周期的象限信息，导致初相错判 $\pi$（若 $x_0=0$ 且 $v_0=0$，则 $A=0$，质点始终静止，初相无物理意义）。
 
-::: note 例题 1｜用初值反求振动方程
-质量 $m=0.20\,\mathrm{kg}$，劲度系数 $k_s=20\,\mathrm{N/m}$。零时刻 $x_0=-0.030\,\mathrm m$、$v_0=+0.40\,\mathrm{m/s}$。
+::: note 例题 1｜用初值反求振动方程并做求导验算
+质量 $m=0.20\,\mathrm{kg}$ 的振子连在劲度系数 $k_s=20\,\mathrm{N/m}$ 的弹簧上。零时刻测得位移 $x_0=-0.030\,\mathrm m$、速度 $v_0=+0.40\,\mathrm{m/s}$，试写出振动方程。
 
-$\omega_0=10\,\mathrm{rad/s}$，$A=\sqrt{0.030^2+0.040^2}=0.050\,\mathrm m$。
-
-$\cos\varphi=-0.6$、$\sin\varphi=-0.8$，矢量在第三象限，可取 $\varphi=-2.2143$，所以
+**解答**：
+固有角频率为 $\omega_0=\sqrt{k_s/m}=\sqrt{20/0.20}=10\,\mathrm{rad/s}$。由初值公式得 $v_0/\omega_0=+0.040\,\mathrm m$，故振幅为：
 
 $$
-x=0.050\cos(10t-2.2143)\,\mathrm m.
+A=\sqrt{(-0.030)^2+0.040^2}=0.050\,\mathrm m
 $$
 
-回代求导检查 $v(0)=+0.40\,\mathrm{m/s}$，象限判断才算完成。
+再看三角函数符号：$\cos\varphi=x_0/A=-0.6<0$，$\sin\varphi=-v_0/(\omega_0A)=-0.8<0$。正弦、余弦同为负值，说明初相矢量位于**第三象限**，取 $\varphi=-\pi+\arcsin(0.8)\approx -2.2143\,\mathrm{rad}$，得运动方程：
+
+$$
+x(t)=0.050\cos(10t-2.2143)\,\mathrm m
+$$
+
+求导验算：$v(0)=-0.50\sin(-2.2143)=+0.40\,\mathrm{m/s}$，位置与速度方向均与题设吻合。
 :::
 
-### 4. 旋转矢量：把运动时间换成转角
+### 4. 旋转矢量法（Phasor）：把运动历时转化为圆周转角
 
-令长度为 $A$ 的辅助矢量以 $\omega_0$ 逆时针转动，其在水平轴的投影就是 $x=A\cos\psi$。辅助矢量在上半圆时，投影向左，$v<0$；在下半圆时投影向右，$v>0$。注意真实质点沿直线运动，圆周运动只是几何表示。
+为了直观追踪相位演化，我们在平面上构造一个模长为 $A$ 的辅助旋转矢量，令其以恒定角速度 $\omega_0$ 绕原点**逆时针匀速转动**，它在水平轴 $+x$ 上的投影正是 $x(t)=A\cos(\omega_0t+\varphi)$。注意真实质点始终沿直线往复运动，辅助圆只是追踪相位的几何工具。
 
-![旋转矢量与四个特殊相位](/images/physics-ppt-midterm/phasor.svg "先用位移和速度圈定矢量，再沿逆时针方向数转角")
+![旋转矢量与四个特殊相位](/images/physics-ppt-midterm/phasor.svg "先用位移和速度方向圈定旋转矢量所在象限，再沿逆时针方向数出转角")
 
-从状态 1 到状态 2，若相位按实际时间向前增加 $\Delta\psi>0$，则
+- **上半圆 vs 下半圆**：当旋转矢量位于上半圆（$\psi\in(0,\pi)$）时，水平投影向左移动，对应 **$v<0$**；位于下半圆（$\psi\in(-\pi,0)$）时，水平投影向右移动，对应 **$v>0$**。
+- **由转角算运动时间**：质点从状态 1 演化到状态 2 所经历的时间 $\Delta t$，等于旋转矢量沿逆时针方向转过的正角度 $\Delta\psi>0$ 除以角频率 $\omega_0$：
 
 $$
-\Delta t=\frac{\Delta\psi}{\omega_0}
-=\frac{\Delta\psi}{2\pi}T.
+\Delta t=\frac{\Delta\psi}{\omega_0}=\frac{\Delta\psi}{2\pi}T
 $$
 
-同一位置对应两个速度方向，不能只凭 $\cos\psi=x/A$ 选一支反余弦。所谓最短时间，是满足**目标位置和运动方向**的最小正转角。
+由于同一个水平坐标 $x\in(-A,A)$ 对应圆周上下对称的两个相位点（速度方向相反），审题时切忌仅凭 $\cos\psi=x/A$ 盲目取反余弦，而必须同时把**目标位置与目标速度方向**标在辅助圆上，再数出逆时针转过的最小正角。
 
-::: note 例题 2｜为什么同样走半个振幅，时间不一样
-从 $x=+A$ 静止释放。首次到 $x=A/2$ 时 $\psi=\pi/3$，故用时 $T/6$；再首次到平衡位置时 $\psi=\pi/2$，这一段只用 $T/12$。
+::: note 例题 2｜为什么同样走半个振幅，两段运动时间相差一倍？
+振子从正向端点 $x=+A$ 由静止释放。求它首次到达 $x=A/2$ 的时间，以及继续运动首次到达平衡位置 $x=0$ 的时间。
 
-两段路程同为 $A/2$，时间却不同，因为向平衡位置运动时速度逐渐增大。
+**解答**：
+释放时位于正端点 $\psi_0=0$。首次向左运动到 $x=A/2$（上半圆 $v<0$）时，相位为 $\psi_1=\pi/3$，转角 $\Delta\psi_1=\pi/3$，历时 $\Delta t_1=\frac{\pi/3}{2\pi}T=\frac{T}{6}$。
+继续向左首次到达平衡位置 $x=0$ 时，相位为 $\psi_2=\pi/2$，这后半段转角仅为 $\Delta\psi_2=\frac{\pi}{2}-\frac{\pi}{3}=\frac{\pi}{6}$，历时 $\Delta t_2=\frac{T}{12}$。
+两段路程同为 $A/2$，但越靠近平衡位置速率越大，因此后半段耗时仅为前半段的一半。
 :::
 
-### 5. 振动能量：参考点和周期要分清
+### 5. 简谐振动的能量：参考零点与变化周期
 
-以平衡位置的有效势能为零：
-
-$$
-E_p=\frac12k_sx^2=\frac12k_sA^2\cos^2\psi,
-\qquad E_k=\frac12mv^2=\frac12k_sA^2\sin^2\psi,
-$$
+选定静平衡位置处的有效势能为零（对于竖直弹簧振子，$\frac{1}{2}k_sx^2$ 是将弹性势能 $\frac{1}{2}k_s(z_e+x)^2$ 与重力势能 $-mg(z_e+x)$ 合并并略去常数项后的有效总势能，并非忽略了原长伸长），系统的势能、动能与总机械能分别为（参见 [OpenStax Vol. 1 §15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion)）：
 
 $$
-E=E_k+E_p=\frac12k_sA^2,
-\qquad \overline E_k=\overline E_p=\frac E2.
+E_p=\frac{1}{2}k_sx^2=\frac{1}{2}k_sA^2\cos^2\psi, \qquad E_k=\frac{1}{2}mv^2=\frac{1}{2}k_sA^2\sin^2\psi
 $$
 
-由于平方函数的周期为 $\pi$，两种能量的变化周期为 $T/2$。位移的周期是 $T$，不要把能量周期直接当成振动周期。
-
-竖直弹簧的 $\frac12k_sx^2$ 表示弹性势能与重力势能相加、去掉常数后的有效势能；它不是把弹簧相对原长的伸长量省略不管。
-
-[OpenStax：Energy in SHM](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 可用于核对上述能量图景。
-
-从能量还可以得到
-
 $$
-v^2=\omega_0^2(A^2-x^2),
-\qquad E_k=E_p\Longleftrightarrow |x|=\frac A{\sqrt2}.
+E=E_k+E_p=\frac{1}{2}k_sA^2=\frac{1}{2}m\omega_0^2A^2=\text{常量}, \qquad \overline E_k=\overline E_p=\frac{1}{2}E=\frac{1}{4}k_sA^2
 $$
 
-一个周期内共有四次动、势能相等，不是两次。以上代数关系也可用来避开求初相直接计算某处速率。
-
-### 6. 同向同频合成：相加的是矢量
-
-设 $x_j=A_j\cos(\omega t+\varphi_j)$。把余弦展开后，合位移为
+这里有两个高频考点：
+1. **能量的变化周期是 $T/2$**：因为 $\cos^2\psi=\frac{1}{2}(1+\cos 2\psi)$，动能和势能的振荡频率是位移频率的 $2$ 倍，变化周期为 $T/2$，切勿将能量周期直接当成振动周期 $T$。
+2. **相平面速率公式与等能点**：由能量守恒消去时间，可直接建立位置与速率的代数关系：
 
 $$
-x=C\cos\omega t-S\sin\omega t,
+v^2=\omega_0^2(A^2-x^2), \qquad E_k=E_p \Longleftrightarrow x^2=A^2-x^2 \Longleftrightarrow x=\pm\frac{A}{\sqrt 2}
 $$
 
-其中 $C=\sum_jA_j\cos\varphi_j$、$S=\sum_jA_j\sin\varphi_j$，故
+在一个完整周期 $T$ 内，振子往返经过 $x=+A/\sqrt 2$ 和 $x=-A/\sqrt 2$ 各两次，因此**每个周期内动能与势能相等的时刻共有 $4$ 次**（对应 $\psi=\pm\pi/4,\ \pm 3\pi/4$）。
+
+### 6. 同方向同频率简谐振动的合成：矢量求和
+
+设同一直线上有多个同角频率 $\omega$ 的简谐振动 $x_j(t)=A_j\cos(\omega t+\varphi_j)$。利用余弦和角公式展开后，合振动 $x(t)=\sum_j x_j(t)=A\cos(\omega t+\varphi)$ 依然是角频率为 $\omega$ 的简谐振动，其正交投影分量为：
 
 $$
-A=\sqrt{C^2+S^2},\qquad \varphi=\operatorname{atan2}(S,C).
+C=\sum_j A_j\cos\varphi_j, \qquad S=\sum_j A_j\sin\varphi_j \quad\Longrightarrow\quad A=\sqrt{C^2+S^2}, \quad \varphi=\operatorname{atan2}(S,C)
 $$
 
-对两个振动：
+对于两个同向同频振动的合成，旋转矢量构成的平行四边形给出余弦定理公式：
 
 $$
-A^2=A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1).
+A^2=A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)
 $$
 
-同相时 $A=A_1+A_2$；反相时 $A=|A_1-A_2|$；相差 $\pi/2$ 时 $A=\sqrt{A_1^2+A_2^2}$。只有等幅反相才完全抵消。
+- **同相（$\Delta\varphi=2m\pi$）**：合振幅最大，$A=A_1+A_2$；
+- **反相（$\Delta\varphi=(2m+1)\pi$）**：合振幅最小，$A=|A_1-A_2|$（只有当等幅 $A_1=A_2$ 且反相时，合振幅才完全抵消为零）；
+- **正交（$\Delta\varphi=\pm\pi/2$）**：$A=\sqrt{A_1^2+A_2^2}$。
 
-::: note 例题 3｜相差 120° 的两个等幅振动
-$x_1=0.020\cos\omega t$、$x_2=0.020\cos(\omega t+2\pi/3)$。两矢量和的长度为 $0.020\,\mathrm m$，方向为 $\pi/3$：
+::: note 例题 3｜相差 120° 的两个等幅简谐振动合成
+已知同方向同频率的两个振动 $x_1=0.020\cos\omega t\,\mathrm m$ 与 $x_2=0.020\cos(\omega t+2\pi/3)\,\mathrm m$，求合振动方程。
+
+**解答**：
+两个长度均为 $0.020\,\mathrm m$、夹角为 $120^\circ$ 的旋转矢量相加，构成两个拼接的等边三角形，合矢量长度仍等于分矢量长度 $A=0.020\,\mathrm m$，且方向位于角平分线 $\varphi=\pi/3$ 处（也可由公式 $A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(2\pi/3)}=0.020\,\mathrm m$ 算出）：
 
 $$
-x=0.020\cos(\omega t+\pi/3)\,\mathrm m.
+x(t)=0.020\cos\left(\omega t+\frac{\pi}{3}\right)\,\mathrm m
 $$
 
-合振幅既不是两者之和，也不是“不同相就减去”。
+可见合振幅既不是代数和 $0.040\,\mathrm m$，也不是代数差 $0$。
 :::
 
-### 7. 不同频率与拍：强弱变化的周期
+### 7. 同方向不同频率的合成与拍（Beats）
 
-等幅、同初相且频率接近的两振动满足
-
-$$
-x=2A\cos\!\left(\frac{\omega_2-\omega_1}{2}t\right)
-\cos\!\left(\frac{\omega_1+\omega_2}{2}t+\varphi\right).
-$$
-
-快速因子对应平均角频率 $\overline\omega=(\omega_1+\omega_2)/2$，非负振幅包络为
+当两个同向简谐振动的频率不同时，相位差随时间线性变化，合运动不再是恒定振幅的简谐振动。若两分振动振幅均为 $A$、初相均为 $\varphi$，且频率非常接近（$|\omega_2-\omega_1|\ll\omega_1+\omega_2$），由和差化积可得：
 
 $$
-A_{\mathrm{env}}(t)=2A\left|\cos\!\left(\frac{\omega_2-\omega_1}{2}t\right)\right|.
+x(t)=A\cos(\omega_1t+\varphi)+A\cos(\omega_2t+\varphi)=\left[2A\cos\left(\frac{\omega_2-\omega_1}{2}t\right)\right]\cos\left(\frac{\omega_1+\omega_2}{2}t+\varphi\right)
 $$
 
-因此
+这表现为角频率为平均角频率 $\overline\omega=(\omega_1+\omega_2)/2$ 的快速振荡，其振幅受到慢变因子的周期调制——这种合振动强弱周期性起伏的现象称为**拍**。由于物理振幅恒非负，瞬时振幅包络为：
 
 $$
-\nu_{\mathrm{beat}}=|\nu_2-\nu_1|,
-\qquad T_{\mathrm{beat}}=\frac1{|\nu_2-\nu_1|}.
+A_{\mathrm{env}}(t)=2A\left|\cos\left(\frac{\omega_2-\omega_1}{2}t\right)\right|
 $$
 
-绝对值使包络周期比带正负号的慢余弦周期小一半。若 $\nu_1=80\,\mathrm{Hz}$、$\nu_2=83\,\mathrm{Hz}$，每秒出现三轮强弱变化，拍周期为 $1/3\,\mathrm s$。这个合运动一般不能视为一个具有恒定振幅的 SHM。
-
-### 8. 正交合成与 Lissajous 图形
-
-令 $x=A_x\cos\omega t$、$y=A_y\cos(\omega t+\delta)$。消去时间得到
+取绝对值后，慢余弦函数每个周期内的正峰（$+2A$）和负峰（$-2A$）都会形成一次振幅极大值。因此包络起伏的频率——**拍频 $\nu_{\mathrm{beat}}$**——是慢余弦频率的两倍，恰好等于两分振动频率之差的绝对值：
 
 $$
-\frac{x^2}{A_x^2}+\frac{y^2}{A_y^2}
--\frac{2xy}{A_xA_y}\cos\delta=\sin^2\delta.
+\nu_{\mathrm{beat}}=|\nu_2-\nu_1|, \qquad T_{\mathrm{beat}}=\frac{1}{|\nu_2-\nu_1|}
 $$
 
-| 相位差 | 轨迹 | 如何判断 |
+例如频率为 $\nu_1=80\,\mathrm{Hz}$ 与 $\nu_2=83\,\mathrm{Hz}$ 的两个声源同时发声，每秒会出现 $3$ 轮强弱起伏，拍周期为 $T_{\mathrm{beat}}=1/3\,\mathrm s$。
+
+### 8. 正交振动合成与 Lissajous（利萨如）图形
+
+设质点在平面内同时参与两个相互垂直的同频简谐振动 $x=A_x\cos\omega t$、$y=A_y\cos(\omega t+\delta)$（其中相位差定义为 $\delta=\varphi_y-\varphi_x$）。将第二式按和角公式展开并利用 $\cos^2\omega t+\sin^2\omega t=1$ 消去时间 $t$，得到平面内的轨迹方程：
+
+$$
+\frac{x^2}{A_x^2}+\frac{y^2}{A_y^2}-\frac{2xy}{A_xA_y}\cos\delta=\sin^2\delta
+$$
+
+| 相位差 $\delta=\varphi_y-\varphi_x$ | 轨迹几何形状 | 轨迹方程与旋转方向判定（取 $+x$ 向右、$+y$ 向上） |
 | --- | --- | --- |
-| $0$ | 正斜率直线 | $y/A_y=x/A_x$ |
-| $\pi$ | 负斜率直线 | $y/A_y=-x/A_x$ |
-| $+\pi/2$ | 轴对齐椭圆；等幅时为圆 | 从 $(A_x,0)$ 出发向下，顺时针 |
-| $-\pi/2$ | 同形椭圆或圆 | 从 $(A_x,0)$ 出发向上，逆时针 |
-| 其他非退化值 | 一般倾斜椭圆 | 用上式，旋向再看一个点的速度 |
+| $\delta=0$ | 一、三象限对角直线段 | $y/A_y=+x/A_x$，过原点沿正斜率直线往返 |
+| $\delta=\pi$ | 二、四象限对角直线段 | $y/A_y=-x/A_x$，过原点沿负斜率直线往返 |
+| $\delta=+\pi/2$ | 正椭圆（当 $A_x=A_y$ 时为圆） | $\frac{x^2}{A_x^2}+\frac{y^2}{A_y^2}=1$；$t=0$ 时从最右端 $(A_x,0)$ 向下运动（$v_y<0$），**顺时针** |
+| $\delta=-\pi/2$ | 正椭圆（当 $A_x=A_y$ 时为圆） | $\frac{x^2}{A_x^2}+\frac{y^2}{A_y^2}=1$；$t=0$ 时从最右端 $(A_x,0)$ 向上运动（$v_y>0$），**逆时针** |
+| 其他非退化值 | 主轴倾斜的内接椭圆 | 嵌在 $[-A_x,A_x]\times[-A_y,A_y]$ 矩形内，旋向由特殊时刻的速度方向判定 |
 
-转向结论依赖 $\delta=\varphi_y-\varphi_x$ 的定义。若题目用正弦或交换相位顺序，要重新检查初始速度。
+注意表中顺、逆时针结论依赖于 $x,y$ 均写成余弦且 $\delta=\varphi_y-\varphi_x$；若题目中含有 $\sin\omega t$，只需直接代入 $t=0$ 检验最右端点 $(A_x,0)$ 处的纵向速度 $v_y(0)$ 正负，向上走即为逆时针、向下走即为顺时针，无需死背口诀。
 
-频率不同时形成 Lissajous 图形。若 $\omega_x/\omega_y=p/q$ 为最简正整数比，令 $\omega_x=p\Omega_c$、$\omega_y=q\Omega_c$，则两坐标经过 $2\pi/\Omega_c$ 后都回到原状态，轨迹闭合。频率比无理时无共同周期。依图数切点的口诀会受轴、相位及重合点影响；先写两个频率的共同周期更稳妥。
+当两个正交振动的频率不同时，合成轨迹称为 **Lissajous 图形**。若频率比为最简正整数比 $\omega_x/\omega_y=p/q$，可令 $\omega_x=p\Omega_c$、$\omega_y=q\Omega_c$，则经过最小公共周期 $T_c=2\pi/\Omega_c=pT_x=qT_y$ 后，$x$ 和 $y$ 同時回到初始运动状态，轨迹形成稳定的闭合曲线（若频率比为无理数，则无公共周期，轨迹永不闭合）。在一般非退化情形下，轨迹与水平边界、竖直边界的切点数之比等于 $\omega_y:\omega_x$，但当特殊初相使轨迹在顶点处原路折返重合时，切点数会减半，此时直接写出两坐标的频率与公共周期最为可靠。
 
-### 9. 阻尼：振幅衰减和能量衰减不一样
+### 9. 阻尼振动、能量衰减与黏滞小球 Stokes 模型
 
-线性黏滞阻力 $F_r=-C\dot x$ 导致
+当振子在流体或阻尼介质中以不太大的速度运动时，所受线性黏滞阻力与速度成正比 $F_r=-C\dot x$（$C>0$ 为阻力系数）。牛顿第二定律给出线性阻尼振动方程：
 
 $$
-\ddot x+2\beta\dot x+\omega_0^2x=0,
-\qquad \beta=\frac C{2m}.
+m\ddot x+C\dot x+k_sx=0 \quad\Longleftrightarrow\quad \ddot x+2\beta\dot x+\omega_0^2x=0, \qquad \beta=\frac{C}{2m}
 $$
 
-| 条件 | 响应形式 | 主要特征 |
+其中 $\beta$ 称为**阻尼系数**。按 $\beta$ 与无阻尼固有角频率 $\omega_0=\sqrt{k_s/m}$ 的大小关系，系统的解分为三类（参见 [OpenStax Vol. 1 §15.5](https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations)）：
+
+| 阻尼范围 | 位移响应形式 | 动力学行为特征 |
 | --- | --- | --- |
-| $0<\beta<\omega_0$ | $x=A_0e^{-\beta t}\cos(\omega_dt+\varphi)$ | 欠阻尼，$\omega_d=\sqrt{\omega_0^2-\beta^2}$ |
-| $\beta=\omega_0$ | $x=(c_1+c_2t)e^{-\beta t}$ | 临界阻尼，无持续往复振荡 |
-| $\beta>\omega_0$ | 两个衰减实指数之和 | 过阻尼，无持续往复振荡 |
+| **欠阻尼**（$0<\beta<\omega_0$） | $x(t)=A_0e^{-\beta t}\cos(\omega_dt+\varphi)$ | 作振幅按指数包络 $A_0e^{-\beta t}$ 衰减的准周期往复振荡，准角频率 $\omega_d=\sqrt{\omega_0^2-\beta^2}<\omega_0$，准周期 $T_d=2\pi/\omega_d$ 变长 |
+| **临界阻尼**（$\beta=\omega_0$） | $x(t)=(c_1+c_2t)e^{-\beta t}$ | 刚好消除持续往复振荡，在常规回稳条件下能最快地平缓复位（工程上用于指针仪表、减振器设计） |
+| **过阻尼**（$\beta>\omega_0$） | $x(t)=c_1e^{-r_1t}+c_2e^{-r_2t}\ (r_{1,2}>0)$ | 阻尼过强导致运动迟缓，无往复振荡，缓慢爬回平衡位置 |
 
-临界阻尼常用于兼顾快速回稳与抑制振荡；“最快”是针对给定系统及通常回稳条件的工程描述，并不表示任意初始速度下都不会穿越平衡点。[OpenStax：Damped Oscillations](https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations)
-
-精确的瞬时机械能满足
+**振幅衰减 vs 能量衰减**：对系统的瞬时机械能 $E=\frac{1}{2}m\dot x^2+\frac{1}{2}k_sx^2$ 求导，可得瞬时功率耗散率：
 
 $$
-\frac{\mathrm dE}{\mathrm dt}=-C\dot x^2\le0.
+\frac{\mathrm dE}{\mathrm dt}=\dot x(m\ddot x+k_sx)=-C\dot x^2\le 0
 $$
 
-它不必每一瞬间严格等于 $E_0e^{-2\beta t}$。弱阻尼下，周期平均能量近似按 $e^{-2\beta t}$ 衰减；相隔整周期的对应相位能量也有同样的指数比。振幅包络则严格为 $A_0e^{-\beta t}$。
+由于在端点处 $\dot x=0$、在平衡位置处 $|\dot x|$ 最大，瞬时机械能并非严格在每一瞬间都等于指数函数，而是呈波浪台阶状下降；但在弱阻尼（$\beta\ll\omega_0$）或比较相隔整数个准周期 $T_d$ 的对应相位点时，由于 $E\propto A^2(t)$，**振幅包络按 $e^{-\beta t}$ 衰减，而周期平均机械能则按 $e^{-2\beta t}$ 衰减（能量衰减率是振幅衰减率的 $2$ 倍）**。
 
-::: note 例题 4｜衰减时间怎样比较
-弱阻尼振动的振幅降为原来的 $80\%$ 用了 $60\,\mathrm s$。
+::: note 例题 4｜阻尼振幅衰减与能量衰减的时间换算
+某弱阻尼振子的振幅衰减为初始值的 $80\%$ 用了 $t_1=60\,\mathrm s$。求阻尼系数 $\beta$、周期平均能量衰减为初始值 $80\%$ 所需的时间 $t_2$，以及经过 $60\,\mathrm s$ 后剩余的能量百分比。
 
-$\beta=\ln(1/0.8)/60=3.719\times10^{-3}\,\mathrm{s^{-1}}$。同样降到 $80\%$ 的周期平均能量只需 $30\,\mathrm s$；而 $60\,\mathrm s$ 后能量约剩 $0.8^2=64\%$。区分“减少百分之几”和“剩下百分之几”。
+**解答**：
+由 $e^{-\beta t_1}=0.80$，解得阻尼系数：
+
+$$
+\beta=\frac{\ln(1/0.80)}{60}\approx 3.719\times 10^{-3}\,\mathrm{s^{-1}}
+$$
+
+由于周期平均能量按 $E(t)=E_0e^{-2\beta t}$ 衰减，指数因子多了一个 $2$，因此能量降到原来 $80\%$ 所需的时间恰好是振幅降到 $80\%$ 所用时间的一半：$t_2=t_1/2=30\,\mathrm s$。
+而经过 $t_1=60\,\mathrm s$ 后，剩余能量占初始能量的比例为 $(e^{-\beta t_1})^2=0.80^2=64\%$（即损失了 $36\%$ 的能量，审题时务必分清“剩余百分之几”与“减少百分之几”）。
 :::
 
-#### 黏滞小球模型怎样给出阻尼系数
+#### 黏滞流体中球形摆锤的 Stokes 阻尼系数推导
 
-纲要还用球形摆锤说明阻尼来源。低 Reynolds number 的 Stokes 模型中，$C=6\pi\eta r$，球质量 $m=(4/3)\pi r^3\rho_s$，所以
-
-$$
-\beta=\frac{C}{2m}=\frac{9\eta}{4\rho_sr^2}.
-$$
-
-$\eta$ 是流体动力黏度，$\rho_s$ 是球的密度。先检验模型的低速、低 Reynolds number 条件，再由 $\beta/\omega_0$ 判断是否弱阻尼。空气阻力不总是线性，不能把这个表达式当成任意摆速下的通式。
-
-### 10. 受迫振动和共振：区分三个频率
-
-外力 $F_0\cos\Omega t$ 对应
+PPT 纲要特别以流体中的球形摆锤为例展示阻尼系数 $\beta$ 的微观物理来源。在低速、低雷诺数（Reynolds number）的层流条件下，半径为 $r$ 的圆球在动力黏度为 $\eta$ 的流体中运动时，所受 Stokes 黏滞阻力为 $F_r=-6\pi\eta r\dot x$，即阻力系数 $C=6\pi\eta r$。设球体材料的密度为 $\rho_s$，则球的质量为 $m=\frac{4}{3}\pi r^3\rho_s$，代入 $\beta=C/(2m)$ 立得：
 
 $$
-\ddot x+2\beta\dot x+\omega_0^2x=\frac{F_0}{m}\cos\Omega t.
+\beta=\frac{6\pi\eta r}{2\times\frac{4}{3}\pi r^3\rho_s}=\frac{9\eta}{4\rho_sr^2}
 $$
 
-瞬态衰减后，稳态可写成 $x=B\cos(\Omega t-\delta_f)$：
+由此可见：流体黏度 $\eta$ 越大、摆球密度 $\rho_s$ 越小或半径 $r$ 越小，阻尼系数 $\beta$ 越大，自由振荡衰减越快。算出 $\beta$ 后，通过对比 $\beta$ 与单摆固有角频率 $\omega_0=\sqrt{g/l}$ 即可判断摆锤是否满足弱阻尼条件 $\beta\ll\omega_0$。
+
+### 10. 受迫振动与共振：严格区分三种特征频率
+
+对阻尼振子施加周期性简谐驱动力 $F(t)=F_0\cos\Omega t$，运动方程为：
 
 $$
-B(\Omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2+4\beta^2\Omega^2}},
+\ddot x+2\beta\dot x+\omega_0^2x=\frac{F_0}{m}\cos\Omega t
+$$
+
+通解由“按 $e^{-\beta t}$ 衰减的暂态自由振动”与“等幅持续的稳态受迫振动”叠加而成。暂态过程消失后，系统进入**稳态受迫振动**，其振动频率严格由外部驱动力决定（角频率恒为 $\Omega$）：
+
+$$
+x(t)=B(\Omega)\cos(\Omega t-\delta_f)
 $$
 
 $$
-\delta_f=\operatorname{atan2}(2\beta\Omega,\omega_0^2-\Omega^2).
+B(\Omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2+4\beta^2\Omega^2}}, \qquad \delta_f=\operatorname{atan2}(2\beta\Omega,\,\omega_0^2-\Omega^2)\in(0,\pi)
 $$
 
-稳态频率由驱动决定。低频位移近同相，高频近反相，在 $\Omega=\omega_0$ 时落后 $\pi/2$。通过让分母平方对 $\Omega$ 的导数为零，可以得到非零的位移共振峰位置：
+- **相频响应特征**：低频驱动（$\Omega\ll\omega_0$）时 $\delta_f\to 0$，位移与驱动力几乎同相；高频驱动（$\Omega\gg\omega_0$）时 $\delta_f\to\pi$，位移与驱动力几乎反相；当驱动频率恰好等于固有频率（**$\Omega=\omega_0$**）时，**位移严格落后驱动力 $\delta_f=\pi/2$**，此时振子速度 $v(t)$ 与驱动力完全同相，外力在全周期内时刻做正功。
+- **位移共振峰 vs 速度/功率共振峰**：令位移振幅 $B(\Omega)$ 根号内的分母平方 $g(\Omega)=(\omega_0^2-\Omega^2)^2+4\beta^2\Omega^2$ 对 $\Omega$ 求导：
 
 $$
-\Omega_r=\sqrt{\omega_0^2-2\beta^2},
-\qquad \beta<\frac{\omega_0}{\sqrt2}.
+\frac{\mathrm dg}{\mathrm d\Omega}=4\Omega(\Omega^2-\omega_0^2+2\beta^2)=0 \quad\Longrightarrow\quad \Omega_r=\sqrt{\omega_0^2-2\beta^2} \qquad \left(\text{要求 }\beta<\frac{\omega_0}{\sqrt 2}\right)
 $$
 
-若不满足这个条件，没有非零频率的位移峰。固有频率 $\omega_0$、欠阻尼频率 $\omega_d$、位移共振频率 $\Omega_r$ 各有定义，弱阻尼时才数值接近。在线性模型中，速度振幅与平均吸收功率的峰位为 $\Omega=\omega_0$。[OpenStax：Forced Oscillations](https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations)
+只有当阻尼满足 **$\beta<\omega_0/\sqrt 2$** 时，才存在非零正频率处的位移共振峰 $\Omega_r$；若 $\beta\ge\omega_0/\sqrt 2$，位移振幅 $B(\Omega)$ 从 $\Omega=0$ 起单调递减，无非零共振峰。反之，若考察**速度振幅** $v_{\max}(\Omega)=\Omega B(\Omega)$ 或外力**平均输入功率**，其极值位置恒严格落在 **$\Omega=\omega_0$** 处（速度共振与功率共振，参见 [OpenStax Vol. 1 §15.6](https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations)）。
+- **三种特征频率与品质因数**：无阻尼固有频率 $\omega_0$、欠阻尼自由振荡频率 $\omega_d=\sqrt{\omega_0^2-\beta^2}$ 与位移共振频率 $\Omega_r=\sqrt{\omega_0^2-2\beta^2}$ 满足 $\Omega_r<\omega_d<\omega_0$。弱阻尼下常用**品质因数** $Q\approx\frac{\omega_0}{2\beta}$ 衡量耗散慢快与共振峰尖锐程度：$Q$ 越大，共振峰越窄越高，三种频率在数值上也越接近（注意在完全无阻尼 $\beta=0$ 且 $\Omega=\omega_0$ 的理想极限下，振幅随时间线性增长发散，不存在有限振幅的稳态解）。
 
-**Interpretation:** 这里的峰位差异可以直接由上面的响应函数求导验证。若题目只说“共振”，应先确认它问的是位移、速度还是吸收功率。
+---
 
-弱阻尼品质因数 $Q\approx\omega_0/(2\beta)$ 衡量衰减慢、共振峰尖锐的程度。$\beta\to0$ 的理想共振极限要谨慎：恰好共振且完全无阻尼时，响应随时间增长，不存在有限振幅的稳态解。
+## 第二篇　机械波：相位在连续介质中的传播与叠加
 
-## 第二篇　机械波：让相位在空间传播
+### 11. 机械波的产生机制、横纵波模式与波速公式
 
-### 11. 波的产生、横波纵波与波速
+机械波的形成必须同时具备**作机械振动的波源**和**能够通过弹性相互作用传递局部形变的连续介质**。波在介质中行进时，各个介质质元仅在各自的平衡位置附近作局部往复运动，真正向远处传播的是**振动状态（相位）、波形与机械能**，绝不能把波峰的平移误认为质元随波迁移。
 
-机械波需要扰动源以及能把扰动传给邻近位置的介质。介质质元主要在各自平衡位置附近运动，向远处传递的是扰动和能量；不能把波峰的移动当成同一个质元迁移。
-
-横波的质元振动方向垂直于传播方向，纵波则平行。绷紧弦上的小振幅波是横波，流体中的体声波是纵波；不能由此断言液体表面不存在横向运动，表面波有自己的边界机制。
-
-波的三个基本量满足
+- **横波与纵波**：质元振动方向垂直于波传播方向的称为**横波**（依赖剪切弹性，如张紧柔绳上的小振幅波）；质元振动方向平行于波传播方向的称为**纵波**（依赖体积或拉伸弹性，表现为疏密相间的体声波）。注意流体内部虽不能承受静态剪切力从而只传播纵波，但液体自由表面的水波受重力与表面张力共同支配，属于兼具横向与纵向运动分量的界面波。
+- **波速、波长与频率的关系**：
 
 $$
-u=\lambda\nu=\frac\lambda T,\qquad k=\frac{2\pi}{\lambda},\qquad \omega=uk.
+u=\lambda\nu=\frac{\lambda}{T}, \qquad k=\frac{2\pi}{\lambda}, \qquad \omega=uk
 $$
 
-这里左侧的 $u$ 是波速。波通过静止介质界面时，稳态驱动频率通常保持不变，波速变了，波长随之改变。理想弦波的 $u=\sqrt{F_T/\mu}$，其中 $F_T$ 为张力、$\mu$ 为线密度；流体小振幅声速为 $u=\sqrt{B/\rho}$，$B$ 为体积弹性模量。不同模型的弹性参数不能互换。
+小振幅机械波的波速 $u$ 完全由介质的弹性参数与惯性密度决定：张力为 $F_T$、线密度为 $\mu$ 的理想柔绳横波波速为 $u=\sqrt{F_T/\mu}$；体积弹性模量为 $B$、体密度为 $\rho$ 的流体声速为 $u=\sqrt{B/\rho}$（杨氏模量为 $Y$ 的细长固体杆纵波波速为 $u=\sqrt{Y/\rho}$）。当波穿过两种静止介质的分界面时，界面两侧质元同步受迫振动，因此**频率 $\nu$（及 $\omega$）跨界面严格保持不变**，而波长 $\lambda=u/\nu$ 随波速 $u$ 成正比缩放。
 
-### 12. 从传播延迟写出波函数
+### 12. 从传播延迟建立平面简谐行波函数
 
-参考点在 $x=x_0$，振动为 $y(x_0,t)=A\cos(\omega t+\varphi_0)$。向右传播时，右侧位置收到的是参考点更早的状态：
-
-$$
-y(x,t)=y\!\left(x_0,t-\frac{x-x_0}{u}\right)
-=A\cos[\omega t-k(x-x_0)+\varphi_0].
-$$
-
-向左传播则是
+设在已知参考点 $x=x_0$ 处，质元的简谐振动方程为 $y(x_0,t)=A\cos(\omega t+\varphi_0)$。若波在无吸收均匀介质中以波速 $u$ 沿 $+x$ 方向（向右）传播，则空间位置 $x$ 处在时刻 $t$ 的振动状态，正是参考点 $x_0$ 在早先时刻 $t'=t-\frac{x-x_0}{u}$ 的状态。直接做时间延迟替换，即得沿 $+x$ 方向传播的行波函数：
 
 $$
-y(x,t)=A\cos[\omega t+k(x-x_0)+\varphi_0].
+y(x,t)=y\!\left(x_0,t-\frac{x-x_0}{u}\right)=A\cos\left[\omega t-k(x-x_0)+\varphi_0\right]
 $$
 
-在时间项写成 $+\omega t$ 的约定下，空间项负号对应右行，正号对应左行。更通用的判断是保持相位不变：$\mathrm d\psi=0$，解出相位位置的 $\mathrm dx/\mathrm dt$。[OpenStax：Mathematics of Waves](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves)
-
-如果波源从某一时刻才开始运动，波前尚未到达的位置不能无条件套用已经建立的周期波函数。上述形式描述波已经到达后的理想稳态区域。
-
-::: note 例题 5｜波源不在原点
-$x_0=0.40\,\mathrm m$ 处的振动为 $y=0.010\cos(20\pi t+\pi/6)\,\mathrm m$，波以 $u=2.0\,\mathrm{m/s}$ 向右传播。
-
-$\nu=10\,\mathrm{Hz}$，$\lambda=0.20\,\mathrm m$，$k=10\pi\,\mathrm{rad/m}$。波函数为
+若波沿 $-x$ 方向（向左）传播，位置 $x$ 处的状态比 $x_0$ 超前 $\frac{x-x_0}{u}$，波函数为：
 
 $$
-y=0.010\cos[20\pi t-10\pi(x-0.40)+\pi/6]\,\mathrm m.
+y(x,t)=y\!\left(x_0,t+\frac{x-x_0}{u}\right)=A\cos\left[\omega t+k(x-x_0)+\varphi_0\right]
 $$
 
-$x=0.45\,\mathrm m$ 比参考点落后 $k(0.05)=\pi/2$，所以当地初相为 $-\pi/3$。若直接把 $x$ 写成原点距离，会遗漏参考点相位。
+判别传播方向的通用法则是追踪等相位面：令相位 $\psi=\omega t\mp kx+\varphi=\text{常数}$，微分得 $\mathrm d\psi=\omega\,\mathrm dt\mp k\,\mathrm dx=0$，相速度 $\frac{\mathrm dx}{\mathrm dt}=\pm\frac{\omega}{k}=\pm u$——**时间项 $t$ 与空间项 $x$ 系数异号对应沿 $+x$ 传播，同号对应沿 $-x$ 传播**（参见 [OpenStax Vol. 1 §16.2](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves)）。此外，若波源从某时刻才开始起振，上述周期波函数仅在波前已经到达的区域内成立，波前尚未抵达的远处质元仍保持静止。
+
+::: note 例题 5｜波源不在原点时的行波函数构建
+已知 $x_0=0.40\,\mathrm m$ 处的质元振动规律为 $y=0.010\cos(20\pi t+\pi/6)\,\mathrm m$，波以 $u=2.0\,\mathrm{m/s}$ 沿 $+x$ 方向传播。写出波函数，并求 $x=0.45\,\mathrm m$ 处质元的初相。
+
+**解答**：
+由 $\omega=20\pi\,\mathrm{rad/s}$ 得频率 $\nu=\omega/(2\pi)=10\,\mathrm{Hz}$，波长 $\lambda=u/\nu=2.0/10=0.20\,\mathrm m$，角波数 $k=2\pi/\lambda=10\pi\,\mathrm{rad/m}$。
+波向右传播，以 $x_0=0.40\,\mathrm m$ 为参考点代入传播延迟：
+
+$$
+y(x,t)=0.010\cos\left[20\pi t-10\pi(x-0.40)+\frac{\pi}{6}\right]\,\mathrm m
+$$
+
+在 $x=0.45\,\mathrm m$ 处，质元比参考点滞后了 $k(x-x_0)=10\pi\times 0.05=\pi/2$ 的相位，因此当地初相为 $\varphi(0.45)=\frac{\pi}{6}-\frac{\pi}{2}=-\frac{\pi}{3}$。若漏写 $-x_0$ 直接用 $-kx$，就会错把参考点的初相安到原点 $x=0$ 上。
 :::
 
-### 13. 波形图、振动图和质元速度
+### 13. 波形图、振动图与质元运动速度的斜率法则
 
-| 图或物理量 | 固定什么 | 横轴或计算方式 |
+波函数 $y(x,t)$ 同时依赖空间位置 $x$ 和时间 $t$，必须严格区分两类截面图像与两种速度：
+
+| 图像或物理量 | 固定哪个变量 | 横轴与物理读取规则 |
 | --- | --- | --- |
-| 波形图 $y(x,t_0)$ | 时刻 | 横轴是位置，读出空间周期 $\lambda$ |
-| 振动图 $y(x_0,t)$ | 位置 | 横轴是时间，读出时间周期 $T$ |
-| 质元速度 $v_y$ | 某位置，随时间求导 | $v_y=\partial_ty$ |
-| 质元加速度 $a_y$ | 同上 | $a_y=\partial_t^2y=-\omega^2y$ |
-| 波速 $u$ | 追踪同一相位 | $u=\omega/k$，与 $v_y$ 含义不同 |
+| **波形图 $y(x,t_0)$** | 固定时刻 $t=t_0$（空间快照） | 横轴为位置 $x$，相邻同相波峰间距读出**空间周期（波长 $\lambda$）** |
+| **振动图 $y(x_0,t)$** | 固定质元 $x=x_0$（时间录像） | 横轴为时间 $t$，相邻同相波峰间距读出**时间周期 $T$** |
+| **质元速度 $v_y$** | 固定 $x$，对时间 $t$ 求偏导 | $v_y=\partial_t y=-\omega A\sin\psi$，随时间周期变化，最大值为 $\omega A$ |
+| **质元加速度 $a_y$** | 固定 $x$，对时间 $t$ 求二阶偏导 | $a_y=\partial_t^2 y=-\omega^2 y$，永远指向平衡位置 $y=0$ |
+| **波速 $u$** | 追踪同一相位面 $\mathrm d\psi=0$ | $u=\omega/k=\lambda/T$，在均匀介质中为恒定常数，与 $v_y$ 物理意义完全不同 |
 
-右行波 $y=f(x-ut)$ 满足
+对单向行波求一阶偏导数，即可建立质元振动速度 $\partial_t y$ 与波形图局部切线斜率 $\partial_x y$ 之间的桥梁：
+- **右行波 $y=f(x-ut)$**：满足 **$\partial_t y=-u\,\partial_x y$**。在波形图的上升斜坡处（$\partial_x y>0$），质元此刻向下运动（$v_y<0$）；在下降斜坡处（$\partial_x y<0$），质元此刻向上运动（$v_y>0$），即“**右行波：上坡下，下坡上**”。
+- **左行波 $y=f(x+ut)$**：满足 **$\partial_t y=+u\,\partial_x y$**，规律反过来，“**左行波：上坡上，下坡下**”。
 
-$$
-\partial_ty=-u\partial_xy;
-$$
+![右行波的两张快照与固定质元](/images/physics-ppt-midterm/traveling-wave.svg "同一个横坐标上的质元只做上下往复运动，而整条波形随时间向右平移")
 
-左行波则为 $\partial_ty=+u\partial_xy$。所以右行波在波形图的上升斜坡处，质元此刻向下；下降斜坡处，质元向上。
+在波峰与波谷处，波形切线水平（$\partial_x y=0$），故 $v_y=0$，但位移最大使得回复加速度 $|a_y|=\omega^2 A$ 最大；在平衡位置处 $y=0$，故 $a_y=0$，但波形斜率最陡，质元速率 $|v_y|$ 最大。由波形图反写波函数时，单张静态波形图只能读出 $A$ 与 $\lambda$，必须再结合波速 $u$ 及传播方向（或某一质元的瞬时速度方向）才能唯一确定时间演化。
 
-![右行波的两张快照与固定质元](/images/physics-ppt-midterm/traveling-wave.svg "同一个横坐标上的点上下运动，整条波形向右平移")
+### 14. 时空相位差与一维波动微分方程
 
-波峰处 $v_y=0$，但 $a_y$ 向下且大小最大；平衡位置处 $a_y=0$，但 $|v_y|$ 最大。区分“波峰向哪里走”和“此处质元往哪里动”是图像题的核心。
-
-从波形反写方程时，可以先读 $A$、$\lambda$，用 $u$ 求 $\omega$，选传播方向符号，最后用某点位移与速度确定初相。只有单张波形图、没有传播方向或速度信息时，通常不能唯一确定时间演化。
-
-### 14. 时空相位差：用一条式子统一
-
-右行简谐波 $\psi=\omega t-kx+\varphi$ 的两事件相位差为
+对于沿 $+x$ 传播的简谐波 $\psi(x,t)=\omega t-kx+\varphi$，任意两个时空事件 $(x_1,t_1)$ 与 $(x_2,t_2)$ 之间的相位差可以由一条通式统一计算：
 
 $$
-\Delta\psi=\omega(t_2-t_1)-k(x_2-x_1).
+\Delta\psi=\psi(x_2,t_2)-\psi(x_1,t_1)=\omega(t_2-t_1)-k(x_2-x_1)
 $$
 
-同一位置只剩 $\omega\Delta t$；同一时刻只剩 $-k\Delta x$；沿波以 $\Delta x=u\Delta t$ 跟随同一相位时，差为零。沿右行波向右走，相位在同一时刻递减，也就是离参考波源更远的点滞后。
+- **同一位置比较不同时刻（$x_2=x_1$）**：$\Delta\psi=\omega\Delta t=\frac{2\pi}{T}\Delta t$；
+- **同一时刻比较不同位置（$t_2=t_1$）**：$\Delta\psi=-k\Delta x=-\frac{2\pi}{\lambda}(x_2-x_1)$。在同一时刻沿右行波向右看，离波源越远的点相位越小（相位滞后）。同一行波在同一时刻两点同相要求 $|\Delta x|=m\lambda$，反相要求 $|\Delta x|=(m+1/2)\lambda$；
+- **跟随同一波前移动（$\Delta x=u\Delta t$）**：$\Delta\psi=0$，相位保持不变。
 
-两点同相要求 $\Delta x=m\lambda$，反相要求 $\Delta x=(m+1/2)\lambda$，但这两个距离条件是针对**同一时刻、同一行波**而言。
-
-补充：波函数是具体解；波动方程是介质的演化规律。理想一维波满足
-
-$$
-\partial_t^2y=u^2\partial_x^2y.
-$$
-
-$A\cos(\omega t-kx+\varphi)$ 只有在 $\omega=uk$ 时满足这个方程。驻波也是该方程的解，不能把“满足波动方程”直接等同于“是单向行波”。
-
-### 15. 行波能量：为何动能和势能同时最大
-
-先用弦模型看清能量来源。小振幅弦波的单位长度动、势能为
+**波函数与波动微分方程的区别**：一维理想线性非色散介质的动力学演化规律是二阶偏微分方程（波动方程）：
 
 $$
-\varepsilon_k=\frac12\mu(\partial_ty)^2,
-\qquad \varepsilon_p=\frac12F_T(\partial_xy)^2.
+\frac{\partial^2 y}{\partial t^2}=u^2\frac{\partial^2 y}{\partial x^2}
 $$
 
-取 $y=A\cos(\omega t-kx)$，并用 $F_T=\mu u^2$、$\omega=uk$：
+简谐行波 $y=A\cos(\omega t-kx+\varphi)$ 在满足色散关系 $\omega=uk$ 时是该偏微分方程的一个特解；而后面讨论的驻波同样满足这一线性偏微分方程，因此“满足波动微分方程”涵盖了反向波的叠加，并不局限于单向行波。
+
+### 15. 行波能量：为什么微元的动能与势能同相达到最大？
+
+在孤立弹簧振子中，动能最大时势能为零，两者反相消长；但在一列**单向传播的简谐行波**中，任意介质微元的动能与弹性势能却完全同相！我们可以通过张紧柔绳模型看清这一物理实质：设绳张力为 $F_T$、线密度为 $\mu$，单位长度绳段的动能密度 $\varepsilon_k$ 与由局部拉伸斜率 $\partial_x y$ 决定的弹性势能密度 $\varepsilon_p$ 分别为：
 
 $$
-\varepsilon_k=\varepsilon_p
-=\frac12\mu\omega^2A^2\sin^2(\omega t-kx).
+\varepsilon_k=\frac{1}{2}\mu(\partial_t y)^2, \qquad \varepsilon_p=\frac{1}{2}F_T(\partial_x y)^2
 $$
 
-因此对这种**单向简谐行波**，动能与弹性势能同相，质元过平衡位置时都最大，在位移极值处都为零。这与单个弹簧振子不同：弦上势能来自相邻点的相对形变 $\partial_xy$，不是来自当地的位移平方 $y^2$。[OpenStax：Energy and Power of a Wave](https://openstax.org/books/university-physics-volume-1/pages/16-4-energy-and-power-of-a-wave)
-
-**Interpretation:** 当地微元并不封闭，邻近弦段不断对它做功。微元能量变化来自能流差，所以当地能量不守恒与整个理想系统能量守恒并不矛盾。这个结论不能无条件推广为驻波或任意多波叠加场的动、势能处处相等。
-
-相应的体积描述中，若 $A$ 为介质位移振幅，理想平面简谐行波有
+代入右行简谐波 $y=A\cos(\omega t-kx)$，并利用 $F_T=\mu u^2$ 与 $\omega=uk$，立得（参见 [OpenStax Vol. 1 §16.4](https://openstax.org/books/university-physics-volume-1/pages/16-4-energy-and-power-of-a-wave)）：
 
 $$
-\overline w=\frac12\rho\omega^2A^2,
-\qquad I=\overline wu=\frac12\rho\omega^2A^2u,
-\qquad \overline P=IS.
+\varepsilon_k=\varepsilon_p=\frac{1}{2}\mu\omega^2A^2\sin^2(\omega t-kx)
 $$
 
-$w$ 单位 $\mathrm{J/m^3}$，$I$ 单位 $\mathrm{W/m^2}$，$P$ 单位 $\mathrm W$。弦的线密度 $\mu$ 则给出 $\overline P=\frac12\mu\omega^2A^2u$，它是功率而不是每平方米的强度。
+1. **为什么与孤立振子不同？** 因为连续介质微元的弹性势能来自**相邻质元之间的相对形变（斜率 $\partial_x y$）**，而不是质元偏离平衡线的绝对位移 $y$。当质元经过平衡位置（$y=0$）时，不仅振动速率 $|\partial_t y|$ 最大（动能最大），而且此处绳子倾斜最陡 $|\partial_x y|$ 最大、局部拉伸形变最剧烈（势能也最大）；而在波峰和波谷处（$y=\pm A$），速率为零且切线水平无拉伸（$\partial_x y=0$），**动能与势能同时降为零**。
+2. **为什么当地微元机械能不守恒？** 因为波动中的每个微元都不是孤立封闭系统，上游相邻弦段时刻对下游弦段做功，使机械能以波速 $u$ 源源不断地向前传输（细绳传输的平均功率为 $\overline P=\frac{1}{2}\mu\omega^2A^2u$，单位 $\mathrm W$）。注意“当地动能等于势能”是**单向行波**的性质，在驻波或多波干涉场中并不成立。
 
-### 16. 球面扩散、声强级与超声
-
-无吸收、各向同性点源辐射时，总功率穿过各半径球面保持不变：
-
-$$
-I(r)=\frac{\overline P}{4\pi r^2},
-\qquad \frac{I_2}{I_1}=\frac{r_1^2}{r_2^2},
-\qquad A(r)\propto\frac1r.
-$$
-
-平面波理想化中不发生这样的几何扩散，不能一见波动就套 $1/r^2$。实际介质若存在吸收，还需另计衰减。
-
-声强级定义为
+在体密度为 $\rho$ 的三维连续介质中，理想平面简谐行波的平均能量密度 $\overline w$（单位 $\mathrm{J/m^3}$）、**波强（平均能流密度）$I$**（单位 $\mathrm{W/m^2}$）与穿过面积 $S$ 的平均功率 $\overline P$（单位 $\mathrm W$）分别为：
 
 $$
-L_I=10\log_{10}\!\left(\frac I{I_{\mathrm{ref}}}\right)\,\mathrm{dB},
-\qquad I_{\mathrm{ref}}=10^{-12}\,\mathrm{W/m^2}.
+\overline w=\frac{1}{2}\rho\omega^2A^2, \qquad I=\overline w u=\frac{1}{2}\rho\omega^2A^2u, \qquad \overline P=IS
 $$
 
-两处声强级的差为 $\Delta L_I=10\log_{10}(I_2/I_1)$。同介质、同频率下 $I\propto A^2$，也可写 $\Delta L_I=20\log_{10}(A_2/A_1)$。独立非相干声源先加声强再取对数，不能把 dB 数字直接相加。[OpenStax：Sound Intensity](https://openstax.org/books/university-physics-volume-1/pages/17-3-sound-intensity)
+### 16. 球面波扩散、声强级（dB）与次声/超声
 
-::: note 例题 6｜距离和分贝如何相连
-同一球面声波在 $r_1=2.0\,\mathrm m$ 处为 $70\,\mathrm{dB}$。忽略吸收，到 $r_2=8.0\,\mathrm m$ 时声强为原来的 $1/16$，声强级下降 $10\log_{10}16=12.04\,\mathrm{dB}$，约为 $57.96\,\mathrm{dB}$。
+- **球面波的几何衰减**：对于无吸收、各向同性点波源发出的球面波，穿过任意半径 $r$ 球面的总平均功率 $\overline P=4\pi r^2I(r)$ 保持守恒，因此波强按距离平方反比衰减，振幅按距离反比衰减：
 
-反过来，两台独立等强声源同时工作，声强翻倍，只增加约 $3.01\,\mathrm{dB}$。
+$$
+I(r)=\frac{\overline P}{4\pi r^2}, \qquad \frac{I_2}{I_1}=\frac{r_1^2}{r_2^2}, \qquad A(r)\propto\frac{1}{r}
+$$
+
+（理想平面波的波前面积不随传播距离扩张，在无吸收介质中波强 $I$ 与振幅 $A$ 保持恒定，不适用 $1/r^2$ 规律。）
+
+- **声强级（Sound Intensity Level）**：由于人耳对声音强弱的感知跨越十几个数量级，声学中以听觉下限参考声强 $I_{\mathrm{ref}}=10^{-12}\,\mathrm{W/m^2}$ 为基准，定义对数标度的**声强级 $L_I$**（单位：分贝 $\mathrm{dB}$，参见 [OpenStax Vol. 1 §17.3](https://openstax.org/books/university-physics-volume-1/pages/17-3-sound-intensity)）：
+
+$$
+L_I=10\log_{10}\!\left(\frac{I}{I_{\mathrm{ref}}}\right)\,\mathrm{dB}, \qquad I_{\mathrm{ref}}=10^{-12}\,\mathrm{W/m^2}
+$$
+
+两状态之间的声强级差值为 $\Delta L_I=L_{I2}-L_{I1}=10\log_{10}(I_2/I_1)$；在同种介质、相同频率下因 $I\propto A^2$，也可写作 $\Delta L_I=20\log_{10}(A_2/A_1)$。当多个独立非相干声源同时发声时，**空间总声强等于各声源声强的代数和 $I_{\mathrm{tot}}=\sum I_j$，必须先将声强 $I$ 相加再代入对数求分贝**，绝不能把分贝数值直接相加！
+
+::: note 例题 6｜球面扩散距离与多声源叠加的分贝换算
+（1）同一球面声波在距声源 $r_1=2.0\,\mathrm m$ 处的声强级为 $70\,\mathrm{dB}$。忽略介质吸收，求传播到 $r_2=8.0\,\mathrm m$ 处的声强级。
+（2）若两台独立且声强级均为 $70\,\mathrm{dB}$ 的声源在同一点同时发声，合成后的总声强级是多少？
+
+**解答**：
+（1）距离扩大为 $r_2/r_1=4$ 倍，球面波声强降为原来的 $I_2/I_1=(1/4)^2=1/16$。声强级変化量为 $\Delta L_I=10\log_{10}(1/16)=-10\times 1.2041=-12.04\,\mathrm{dB}$，故 $r_2=8.0\,\mathrm m$ 处的声强级为 $70-12.04=57.96\,\mathrm{dB}$。
+（2）两台独立等强声源同时工作使总声强翻倍（$I_{\mathrm{tot}}=2I_1$），声强级仅增加 $10\log_{10}2\approx 3.01\,\mathrm{dB}$，即总声强级为 $73.01\,\mathrm{dB}$（而非 $140\,\mathrm{dB}$）。
 :::
 
-通常把低于约 $20\,\mathrm{Hz}$ 称为次声、高于约 $20\,\mathrm{kHz}$ 称为超声，中间是人耳常用可闻范围。超声在同介质中波长短，给定孔径下更易形成窄波束；但“频率高”本身不能保证功率更大或穿透更强，后两者还取决于振幅、介质吸收和工作条件。
+- **次声波、可闻声波与超声波**：按频率划分，人耳可闻声波范围约为 $20\,\mathrm{Hz}\sim 20\,\mathrm{kHz}$；低于 $20\,\mathrm{Hz}$ 的称为**次声波**，高于 $20\,\mathrm{kHz}$ 的称为**超声波**。超声波在同种介质中的波长 $\lambda=u/\nu$ 极短，在给定发射孔径下衍射发散角小，极易汇聚成定向性优良的窄波束（常用于超声探伤、B 超成像与声呐测速）；但“频率高”本身并不代表发射功率一定大，也不意味着在所有介质中穿透距离更远（事实上高频声波在介质中的黏滞吸收衰减往往更强）。
 
-### 17. 两波干涉：初相差必须跟传播相位一起算
+### 17. 两列波的相干叠加：初相差必须与波程差联立
 
-若波源到观察点的距离分别为 $r_1,r_2$，取
-
-$$
-\Delta\phi=\phi_2(P)-\phi_1(P)
-=(\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1).
-$$
-
-这条式子先算出两束波**抵达同一点时**的相位差，再决定如何叠加：
+当两列频率相同、振动方向平行（或具有非正交投影分量；严格正交的横波分量不产生干涉交叉项）、相位差恒定的**相干波**在空间相遇时，设波源 $S_1,S_2$ 的初相分别为 $\varphi_1,\varphi_2$，到观察点 $P$ 的距离分别为 $r_1,r_2$，则两束波抵达 $P$ 点时的总相位差为：
 
 $$
-A_P^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\phi,
+\Delta\phi=\phi_2(P)-\phi_1(P)=(\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1)
 $$
 
-$$
-I_P=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi.
-$$
-
-后式用于相干、同偏振或同振动方向、同介质的标量叠加模型。稳定图样要求频率相同、相对相位稳定；横波还需要可相互投影的振动分量，正交偏振分量不产生通常的干涉交叉项。
-
-相长：$\Delta\phi=2m\pi$；相消极小：$\Delta\phi=(2m+1)\pi$。只有 $I_1=I_2$ 时极小强度才为零。若两波源不同初相，即使波程差为整数波长，也不必相长。
-
-::: note 例题 7｜有初相差的两波相遇
-$\lambda=0.80\,\mathrm m$，波源 2 初相超前波源 1 为 $\pi/2$，到观察点的路程多 $0.20\,\mathrm m$。
+该点的合振幅与合波强由同频相量合成直接给出：
 
 $$
-\Delta\phi=\frac\pi2-\frac{2\pi}{0.80}(0.20)=0.
+A_P^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\phi, \qquad I_P=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi
 $$
 
-两束波抵达时同相。若该点分振幅为 $2.0\,\mathrm{mm}$ 与 $3.0\,\mathrm{mm}$，合振幅为 $5.0\,\mathrm{mm}$。源初相超前与传播多走的相位滞后恰好抵消。
+- **相长干涉（加强）**：$\Delta\phi=2m\pi\ (m\in\mathbb Z)$，此时 $A_P=A_1+A_2$，$I_{\max}=(\sqrt{I_1}+\sqrt{I_2})^2$；
+- **相消干涉（减弱）**：$\Delta\phi=(2m+1)\pi\ (m\in\mathbb Z)$，此时 $A_P=|A_1-A_2|$，$I_{\min}=(\sqrt{I_1}-\sqrt{I_2})^2$（只有当 $I_1=I_2$ 时，相消点强度才严格为零）。
+- **切忌只看波程差**：只有当两波源同相（$\varphi_1=\varphi_2$）时，才能简化为“波程差 $r_2-r_1=m\lambda$ 加强、$(m+1/2)\lambda$ 减弱”；一旦波源本身存在初相差，必须按总相位差 $\Delta\phi$ 判定。
+
+::: note 例题 7｜有源初相差的两列机械波干涉判据
+同种均匀介质中两相干波源波长为 $\lambda=0.80\,\mathrm m$，波源 2 的初相超前波源 1 为 $\varphi_2-\varphi_1=\pi/2$，且波源 2 到观察点 $P$ 的路程比波源 1 多 $r_2-r_1=0.20\,\mathrm m$。若两波传到 $P$ 点的分振幅分别为 $2.0\,\mathrm{mm}$ 与 $3.0\,\mathrm{mm}$，求 $P$ 点的合振幅。
+
+**解答**：
+计算两波抵达 $P$ 点时的总相位差：
+
+$$
+\Delta\phi=(\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1)=\frac{\pi}{2}-\frac{2\pi}{0.80}\times 0.20=\frac{\pi}{2}-\frac{\pi}{2}=0
+$$
+
+波源 2 的初相超前 $\pi/2$ 恰好补偿了它在路途中多走 $\lambda/4$ 所滞后的相位，两列波在 $P$ 点同相相遇加强，合振幅为 $A_P=2.0+3.0=5.0\,\mathrm{mm}$。
 :::
 
-### 18. 驻波：固定波节与分段相位
+### 18. 驻波：固定节腹与“分段同相、跨节反相”
 
-两列反向、同频、等幅相干波
-
-$$
-y_1=A\cos(\omega t-kx),\qquad y_2=A\cos(\omega t+kx)
-$$
-
-叠加为
+当两列**同频率、等振幅、沿相反方向传播**的相干简谐波 $y_1=A\cos(\omega t-kx)$ 与 $y_2=A\cos(\omega t+kx)$ 在同一直线上叠加时，利用和差化积可得**驻波方程**：
 
 $$
-y=2A\cos kx\cos\omega t.
+y(x,t)=y_1+y_2=2A\cos(kx)\cos(\omega t)
 $$
 
-空间因子给出振幅 $A_s(x)=2A|\cos kx|$。对这个选定原点的表达式：
+驻波把空间分布因子 $2A\cos kx$ 与时间振荡因子 $\cos\omega t$ 彻底解耦：
+1. **波腹与波节的位置**：各处的振幅为 $A_s(x)=2A|\cos kx|$。对于 $\cos kx$ 型驻波：
 
 $$
-x_{\mathrm{antinode}}=m\lambda/2,
-\qquad x_{\mathrm{node}}=(2m+1)\lambda/4.
+x_{\mathrm{antinode}}=m\frac{\lambda}{2} \quad (\text{波腹，振幅 }2A), \qquad x_{\mathrm{node}}=\left(m+\frac{1}{2}\right)\frac{\lambda}{2}=(2m+1)\frac{\lambda}{4} \quad (\text{波节，振幅 }0)
 $$
 
-若采用 $2A\sin kx\cos\omega t$，原点就是波节，位置公式随之改变。**间距规律不变**：相邻节或相邻腹相距 $\lambda/2$，相邻节与腹相距 $\lambda/4$。
+若坐标原点选在波节处，方程写为 $y=2A\sin(kx)\cos(\omega t)$，则波节在 $m\lambda/2$、波腹在 $(2m+1)\lambda/4$。但无论原点如何选取，**间距规律恒定不变：相邻两波节（或相邻两波腹）相距 $\lambda/2$，相邻波节与波腹相距 $\lambda/4$**。
+2. **相位分布特征**：在**同一对相邻波节之间**的开区间内，空间因子 $\cos kx$ 保持同号，所有质元同起同落，**振动相位完全相同**；而**跨过一个波节**两侧的质元，$\cos kx$ 变号，一个向上走时另一个必向下走，**相位相差 $\pi$（反相）**。波节本身振幅恒为零，始终静止，不定义振动初相。
 
-同一对相邻波节之间，空间因子同号，各点同相；跨越一个波节，因子变号，相位相差 $\pi$。波节振幅恒为零，不能赋予它一个可观测的振动初相。
+### 19. 驻波能量：周期平均无净输运，半波长内瞬时往返
 
-### 19. 驻波能量：平均无净输运，瞬时仍有能流
-
-**Interpretation:** 直接把驻波代入弦的能量表达式，可以比“能量集中在波节”这句话看得更清楚：
+把驻波 $y=2A\cos kx\cos\omega t$ 代入弦的线动能密度 $\varepsilon_k=\frac{1}{2}\mu(\partial_t y)^2$ 与线势能密度 $\varepsilon_p=\frac{1}{2}F_T(\partial_x y)^2$，可以直接看清驻波的能量分布与转化图景：
 
 $$
-\varepsilon_k=2\mu A^2\omega^2\cos^2kx\sin^2\omega t,
+\varepsilon_k(x,t)=2\mu A^2\omega^2\cos^2(kx)\sin^2(\omega t)
 $$
 
 $$
-\varepsilon_p=2\mu A^2\omega^2\sin^2kx\cos^2\omega t.
+\varepsilon_p(x,t)=2\mu A^2\omega^2\sin^2(kx)\cos^2(\omega t)
 $$
 
-位移幅度最大的一瞬间，全弦速度为零，能量为弹性势能，势能密度在波节附近最大；全弦通过平衡线时，弹性势能为零，动能密度在波腹附近最大。“集中”说的是分布峰值，不是能量变成孤立的点状物。
-
-弦上的瞬时功率为
-
-$$
-P(x,t)=-F_T(\partial_xy)(\partial_ty)
-=-F_TA^2k\omega\sin(2kx)\sin(2\omega t).
-$$
-
-它的周期平均值为零，但一般时刻并非处处为零。能量在局部来回交换；节点处该能流恒为零。等幅对向行波输入相等而相反的平均功率，解释了驻波没有单向的平均净能流。
-
-### 20. 反射边界与允许模态
-
-理想固定端必须满足 $y=0$，位移反射波相对入射波反相，形成波节；理想自由端的小振幅弦满足斜率为零，位移反射不反相，形成波腹。若是有限阻抗的两介质界面，通常既反射又透射，不一定形成理想的完全波节或波腹。[^reflection]
-
-两端固定、长 $L$ 的弦，边界要求
+- **为什么势能集中在波节附近，而动能集中在波腹附近？**
+  当全弦达到最大位移瞬间（$\sin\omega t=0,\ \cos^2\omega t=1$），所有质元速度为零，总能量全部转化为弹性势能 $\varepsilon_p\propto\sin^2 kx$——此时**波腹处切线水平（$\partial_x y=0$），局部势能密度为零**；而**波节处两侧弦段反向拉扯，斜率倾角最大（$|\partial_x y|$ 最大），局部弹性势能密度达到峰值**！再过四分之一个周期，当全弦同时穿过平衡线（$\cos\omega t=0,\ \sin^2\omega t=1$）时，整条弦伸直无形变（势能为零），能量全部转化为以**波腹为中心**的动能 $\varepsilon_k\propto\cos^2 kx$。
+- **驻波的瞬时局域能流**：弦上任意截面的瞬时传输功率为：
 
 $$
-L=n\lambda_n/2,
-\qquad \nu_n=\frac{nu}{2L},\quad n=1,2,3,\ldots
+P(x,t)=-F_T(\partial_x y)(\partial_t y)=-F_TA^2k\omega\sin(2kx)\sin(2\omega t)
 $$
 
-$n=1$ 是基频，具有一个波腹和两个端点波节。第 $n$ 个模态有 $n$ 个波腹、$n+1$ 个波节。补充：一端固定一端自由时 $L=(2n-1)\lambda_n/4$，只允许奇数倍基频。
+对时间取一个周期的平均有 $\overline P(x)=0$，且在所有波节（$kx=(m+1/2)\pi$）与波腹（$kx=m\pi$）处瞬时功率 $P(x,t)$ 恒为零。这表明**能量绝不跨越波节向外做单向净输运**，但在任意一般时刻（$\sin 2\omega t\ne 0$），每个半波长区间内部的瞬时能流并不为零，而是在相邻波腹与波节之间每半个周期来回交换一次。
 
-![两端固定弦的前三个驻波模态](/images/physics-ppt-midterm/standing-waves.svg "判断模态先用边界条件，再数完整的半波长")
+### 20. 反射边界、半波损失与驻波允许模态
 
-::: note 例题 8｜从驻波图反推张力
-弦长 $1.20\,\mathrm m$，线密度 $0.0050\,\mathrm{kg/m}$。某驻波有三个波腹，频率为 $150\,\mathrm{Hz}$。
-
-$n=3$，$\lambda=2L/3=0.80\,\mathrm m$，$u=\lambda\nu=120\,\mathrm{m/s}$，因此张力
+- **理想固定端 vs 理想自由端**：在理想固定端边界上，总位移必须恒为零（$y=0$），因此反射位移波在端点处与入射波反相（相位跃变 $\pi$，即**半波损失**），端点成为永久**波节**；在理想自由端边界上，横向切应力为零（斜率 $\partial_x y=0$），反射位移波与入射波同相（无半波损失），端点成为永久**波腹**。[^reflection]
+- **有限弦长的驻波本征模态（简正模）**：对于两端固定、长度为 $L$ 的张紧弦，两端必须同时为波节，即弦长 $L$ 必须恰好容纳整数个半波长：
 
 $$
-F_T=\mu u^2=72\,\mathrm N.
+L=n\frac{\lambda_n}{2} \quad\Longrightarrow\quad \lambda_n=\frac{2L}{n}, \qquad \nu_n=\frac{u}{\lambda_n}=n\frac{u}{2L} \qquad (n=1,2,3,\ldots)
 $$
 
-图中相邻两个波节是半个波长，不是一个波长。
+其中 $n=1$ 称为**基频（第一谐波）**，具有 $1$ 个波腹和两端 $2$ 个波节；第 $n$ 个本征模态（$n$ 次谐波）共有 **$n$ 个波腹、$n+1$ 个波节**（若是一端固定、一端自由的边界，则要求 $L=(2n-1)\lambda_n/4$，只允许基频的奇数倍谐波存在）。
+
+![两端固定弦的前三个驻波模态](/images/physics-ppt-midterm/standing-waves.svg "判断驻波模态先看两端边界条件，再数弦长内容纳了几个完整的半波长")
+
+::: note 例题 8｜由驻波模态图反推琴弦张力
+一根长 $L=1.20\,\mathrm m$、线密度 $\mu=0.0050\,\mathrm{kg/m}$ 的两端固定琴弦上激发出具有 $3$ 个波腹的稳定驻波，驱动频率为 $\nu=150\,\mathrm{Hz}$，求此时琴弦所受的张力 $F_T$。
+
+**解答**：
+两端固定弦上有 $3$ 个波腹，对应 $n=3$ 的三次谐波（$3$ 个半波长），故波长为：
+
+$$
+\lambda=\frac{2L}{3}=\frac{2.40}{3}=0.80\,\mathrm m
+$$
+
+（切记相邻两波节间距是 $\lambda/2=0.40\,\mathrm m$，而非一个完整波长。）由此求出横波波速 $u=\lambda\nu=0.80\times 150=120\,\mathrm{m/s}$，再由 $u=\sqrt{F_T/\mu}$ 反推张力：
+
+$$
+F_T=\mu u^2=0.0050\times 120^2=72\,\mathrm N
+$$
 :::
 
-### 21. Doppler：观察者改变遇波速度，波源改变波长
+### 21. 经典声波的 Doppler 效应：波源改波长，观察者改迎速
 
-对经典声波，以静止介质为参考系，取从波源指向接收者的传播方向为正。源和接收者沿该方向的有符号速度为 $v_S,v_O$，则
-
-$$
-\lambda_{\mathrm{front}}=\frac{u-v_S}{\nu_S},
-\qquad \nu_O=\frac{u-v_O}{\lambda_{\mathrm{front}}}
-=\frac{u-v_O}{u-v_S}\nu_S.
-$$
-
-源向接收者运动时 $v_S>0$，分母变小；接收者迎着波运动时 $v_O<0$，分子变大。这同时解释了通常的“靠近升频”。若改用速度大小与加减号的写法，仍应逐项还原这个物理过程。[OpenStax：Doppler Effect](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)
-
-公式适用于这里的均匀介质、经典运动和相应亚声速情形。斜向运动只取相关传播方向的分量；真空光不能直接照搬这个机械介质公式。
-
-::: note 例题 9｜源和接收者同时运动
-声速 $u=340\,\mathrm{m/s}$，源以 $20\,\mathrm{m/s}$ 朝右侧的接收者移动，接收者以 $10\,\mathrm{m/s}$ 迎向声源，源频率 $800\,\mathrm{Hz}$。
-
-取向右为正，则 $v_S=+20$、$v_O=-10$：
+对于依赖静止介质传播的经典声波，必须以**静止介质为参考系**分别考察波源运动与观察者运动的不同物理机制（参见 [OpenStax Vol. 1 §17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect)）：
+1. **规定坐标正方向**：取**从波源 $S$ 指向观察者 $O$ 的波传播方向为正方向**，设波源和观察者相对于静止介质沿该方向的有符号速度分别为 $v_S$ 和 $v_O$。
+2. **波源运动改变介质中的真实波长**：波源在发射周期 $T_S=1/\nu_S$ 内向前追赶了 $v_ST_S$，使前方的空间波长变为 $\lambda_{\mathrm{front}}=\frac{u-v_S}{\nu_S}$。
+3. **观察者运动改变相对迎波速率**：波前相对于观察者的速率为 $u'=u-v_O$，故观察者每秒接收到的波峰频率为：
 
 $$
-\nu_O=\frac{340-(-10)}{340-20}\,800=875\,\mathrm{Hz}.
+\nu_O=\frac{u-v_O}{\lambda_{\mathrm{front}}}=\frac{u-v_O}{u-v_S}\nu_S
 $$
 
-两者都向对方靠近，结果应高于 $800\,\mathrm{Hz}$，可用来检查符号。
+- 当波源朝观察者运动时，$v_S>0$，分母 $(u-v_S)$ 变小使频率升高；
+- 当观察者迎向波源运动时，$v_O<0$，分子 $(u-v_O)=u+|v_O|$ 变大也使频率升高。
+若改用速率大小 $|v_s|,|v_o|$ 表示，即为“**相互靠近时分子加、分母减；相互远离时分子减、分母加**”（若运动方向不在连线上，只取连线方向的速度投影分量）。
+
+::: note 例题 9｜波源与接收者同时相向运动的 Doppler 频移
+静止空气中声速 $u=340\,\mathrm{m/s}$。位于左侧的声源以 $20\,\mathrm{m/s}$ 的速率朝右侧接收者移动，发出频率为 $\nu_S=800\,\mathrm{Hz}$ 的声波；同时右侧接收者以 $10\,\mathrm{m/s}$ 的速率迎向声源运动，求接收者听到的频率。
+
+**解答**：
+取从声源指向接收者（向右）为正方向，则有符号速度分别为 $v_S=+20\,\mathrm{m/s}$、$v_O=-10\,\mathrm{m/s}$，代入公式：
+
+$$
+\nu_O=\frac{340-(-10)}{340-20}\times 800=\frac{350}{320}\times 800=875\,\mathrm{Hz}
+$$
+
+两者相互靠近，接收频率高于 $800\,\mathrm{Hz}$，符号核验无误。
 :::
 
-### 22. 回波测速、光 Doppler 与马赫锥
+### 22. 双程回波测速、光的一维相对论 Doppler 与马赫锥
 
-固定发射器向迎面接近、速率为 $v$ 的目标发出超声。目标先作为运动接收者，再作为反射波的运动波源：
+#### （1）运动反射靶体的超声回波测速（双次频移）
 
-$$
-\nu_1=\frac{u+v}{u}\nu_0,
-\qquad \nu_{\mathrm{echo}}=\frac{u}{u-v}\nu_1
-=\frac{u+v}{u-v}\nu_0.
-$$
-
-所以
+静止在介质中的声呐或超声测速仪发出频率为 $\nu_0$ 的超声波，照射以速率 $v$ 迎面靠近的运动目标并接收反射回波。这一过程经历**两次连续的 Doppler 转换**：
+- **第一步（目标作运动接收者）**：目标迎着超声波运动，接收到的波前频率为 $\nu_1=\frac{u+v}{u}\nu_0$；
+- **第二步（目标作运动波源）**：目标以频率 $\nu_1$ 将声波反射回发射器，由于目标正朝发射器靠近，回波波长被进一步压缩，发射器收到的最终回波频率为：
 
 $$
-v=u\frac{\nu_{\mathrm{echo}}-\nu_0}{\nu_{\mathrm{echo}}+\nu_0}.
+\nu_{\mathrm{echo}}=\frac{u}{u-v}\nu_1=\frac{u+v}{u-v}\nu_0 \quad\Longrightarrow\quad v=u\frac{\nu_{\mathrm{echo}}-\nu_0}{\nu_{\mathrm{echo}}+\nu_0}
 $$
 
-例如 $u=340\,\mathrm{m/s}$、$\nu_0=40.0\,\mathrm{kHz}$、$\nu_{\mathrm{echo}}=44.0\,\mathrm{kHz}$，得到 $v=16.19\,\mathrm{m/s}$。这两步是声学回波模型；若题目说电磁雷达，传播机制和相对论修正要另行处理。
+例如当声速 $u=340\,\mathrm{m/s}$、发射频率 $\nu_0=40.0\,\mathrm{kHz}$、测得迎面回波频率 $\nu_{\mathrm{echo}}=44.0\,\mathrm{kHz}$ 时，直接解出目标速率 $v=340\times\frac{44.0-40.0}{44.0+40.0}\approx 16.19\,\mathrm{m/s}$。
 
-纲要还涉及真空光的一维纵向 Doppler。相对靠近速率为 $v$ 时
+#### （2）真空光的一维纵向相对论 Doppler 效应
 
-$$
-\nu_R=\nu_S\sqrt{\frac{1+v/c}{1-v/c}}.
-$$
-
-远离时将 $v$ 改成负值。横向情况与宇宙学红移不能不加条件地代入这条纵向公式。
-
-波源超过声速时，先前发出的球面波前形成包络锥面。稳态超声速几何模型的马赫锥半角满足 $\sin\mu_M=u/v_S=1/M$。这属于纲要中的概念联系，不能再用上述亚声速的前方波长公式解释全部空间。
-
-## 第三篇　光的干涉：先追光路，再数条纹
-
-### 23. 相干光从哪里来
-
-两束光在探测时间内保持可预测的相位关系，才会留下稳定干涉条纹。相同平均频率是基本条件，偏振还须有共同分量。独立普通光源的相位随机变化，交叉项在长时间平均后消失，通常只能看到光强相加。
-
-常见做法是把同一束光分成两路：**分波面法**从同一波面选取不同区域，如 Young 双缝、Fresnel 双面镜、Lloyd 镜；**分振幅法**通过反射、透射分光，如薄膜、劈尖、牛顿环和 Michelson 干涉仪。光源是否独立不能代替具体的相干性判断，特殊锁相光源需另作分析。
-
-对于两束同偏振光，相干叠加仍遵循
+电磁波（光）在真空中传播不需要介质，不存在“相对于以太运动”的分子分母不对称性，频移仅取决于光源与接收者之间的相对速度，同时包含狭义相对论的时间膨胀修正。当光源与接收者沿连线方向以相对速率 $v$ **相互靠近**时，接收频率为（参见 [OpenStax Vol. 3 §5.7](https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light)）：
 
 $$
-I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi.
+\nu_R=\nu_S\sqrt{\frac{1+v/c}{1-v/c}} \qquad (\text{若相互远离，将 }v\text{ 替换为 }-v)
 $$
 
-两束强度相等、同相时，局部光强是单束的四倍；这来自空间中光能的重新分布。暗纹处的“少”与亮纹处的“多”相对应，不能凭局部极大声称产生了额外能量。[OpenStax：Mathematics of Interference](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)
+#### （3）超声速运动与马赫锥（激波）
 
-### 24. 光程与反射相位：一套统一记账方法
-
-均匀介质中光程 $L=ns$；分段介质为 $L=\sum_jn_js_j$，连续介质可写 $L=\int n\,\mathrm ds$。使用真空波长 $\lambda_0$ 后，传播相位为 $2\pi L/\lambda_0$。
-
-固定比较“光路 2 减光路 1”，并使用 $\cos(\omega t-2\pi L/\lambda_0+\varphi)$ 的时间约定：
+当机械波源在介质中的运动速率超过声速（$v_S>u$）时，波源跑到自己早先发出的球面波前前面， 앞서提到的亚声速前方波长公式不再适用。此时历次发出的球面波前外包络面形成一个圆锥形的激波面——**马赫锥（Mach cone）**。在时间 $t$ 内，波源前进了 $v_St$，而 $t=0$ 时刻发出的球面波半径扩展为 $ut$，由直角三角形几何关系立得马赫锥半顶角 $\mu_M$ 与马赫数 $M=v_S/u$ 的关系（参见 [OpenStax Vol. 1 §17.8](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves)）：
 
 $$
-\Delta\phi=\Delta\varphi_{\mathrm{source}}
--\frac{2\pi}{\lambda_0}(L_2-L_1)
-+\Delta\varphi_{\mathrm{reflection}}.
+\sin\mu_M=\frac{u}{v_S}=\frac{1}{M}
 $$
 
-判明暗用 $\cos\Delta\phi$，所以整体换号不会改变明暗；但是条纹的移动方向依赖你对坐标、光路顺序的定义，不能半途换符号。
+---
 
-::: tip 光学题的四步
-画出实际参与干涉的两束光；比较光程而不是只比较几何长度；加入反射相位差；最后把相位条件和几何关系联立。若只问条纹变化，常能直接用 $|\Delta N|=|\Delta(\Delta L)|/\lambda_0$。
+## 第三篇　光的干涉：光程记账、薄膜条纹与迈克耳孙干涉仪
+
+### 23. 相干光的获取途径：分波面法与分振幅法
+
+光波是高频电磁横波（可见光频率高达 $10^{14}\,\mathrm{Hz}$ 量级）。要在探测时间内观察到空间稳定的明暗干涉条纹，相遇的两束光必须满足**相干条件**：**频率相同、电场偏振方向有共同分量（非正交）、相位差保持恒定**。普通独立光源（或同一热光源的不同发光点）由大量原子随机自发辐射构成，初相差在 $10^{-8}\,\mathrm s$ 量级内随机剧烈跳变，干涉交叉项在时间平均下归零，宏观上只表现为光强简单相加。
+
+因此，光学实验总是将**同一发光点发出的同一束光**拆分成两路，使随机初相涨落在两路中同步抵消：
+1. **分波面法（Wavefront splitting）**：从同一初级波面的不同空间位置截取两束子波，典型装置有 **Young 双缝、Fresnel 双面镜、Lloyd（洛埃）镜**（要求光源空间尺寸足够小以保证空间相干性）。
+2. **分振幅法（Amplitude splitting）**：利用介质分界面的部分反射与部分透射将同一束光分成两路，典型装置有**等倾/等厚薄膜、劈尖、牛顿环、Michelson（迈克耳孙）干涉仪**（可使用一定大小的扩展光源）。
+
+两束同偏振相干光叠加的光强分布遵循：
+
+$$
+I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi
+$$
+
+当两束光等强（$I_1=I_2=I_0$）时，明纹峰值光强为 $I_{\max}=4I_0$，暗纹光强为 $I_{\min}=0$。亮处的 $4I_0$ 并非凭空创造了能量，而是暗纹处消失的光能被相位干涉重新分配到了亮纹区域，全空间总光能严格守恒（参见 [OpenStax Vol. 3 §3.2](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)）。
+
+### 24. 光程与反射相位：一套统一的相位记账法则
+
+光在折射率为 $n$ 的介质中传播时，频率 $\nu$ 不变，波速降为 $v=c/n$，介质内波长缩短为 $\lambda_n=\lambda_0/n$。光在折射率为 $n$ 的介质中走过几何路程 $s$ 所积累的相位变化为 $\frac{2\pi}{\lambda_n}s=\frac{2\pi}{\lambda_0}(ns)$——这说明介质中的路程 $s$ 折合到真空波长 $\lambda_0$ 下的等效路程就是**光程（Optical Path Length）$L$**：
+
+$$
+L=ns \quad (\text{均匀介质}), \qquad L=\sum_j n_js_j \quad (\text{分段介质}), \qquad L=\int n\,\mathrm ds \quad (\text{连续变折射率介质})
+$$
+
+固定比较“光路 2 减光路 1”（采用 $\cos(\omega t-2\pi L/\lambda_0+\varphi)$ 的时间约定），两束光在观察点的总相位差由三部分共同组成：
+
+$$
+\Delta\phi=\Delta\varphi_{\mathrm{source}}-\frac{2\pi}{\lambda_0}(L_2-L_1)+\Delta\varphi_{\mathrm{reflection}}
+$$
+
+::: tip 光学干涉题的标准四步法
+1. **画光路**：标出实际参与干涉的两束光各自经过的介质折射率与几何长度；
+2. **算光程差**：将每段几何长度乘上对应折射率，求出传播光程差 $\Delta L=L_2-L_1$；
+3. **查反射相变**：逐一核对两束光在反射界面是否发生 $\pi$ 相位突变（半波损失）；
+4. **列极值或移纹方程**：联立总相位差与几何坐标求解位置；若只求条纹移过多少条，直接用变化量公式 $|\Delta N|=|\Delta(\Delta L)|/\lambda_0$。
 :::
 
-透镜的作用也需这样理解：理想薄透镜将同方向的平行光聚到焦平面同一点，等相位参考面到该焦点的总光程按成像条件相配。它不意味着“任意两条光经过透镜，透镜都不改变相位差”。
+**理想薄透镜的等光程性**：在双缝、单缝或光栅后常放置会聚透镜将同一倾角的平行光束聚焦到焦平面同一点。根据费马原理，从透镜前垂直于平行光束的等相面到焦平面汇聚点的各条光线，虽然穿过透镜中心的部分几何路程短、穿过边缘的部分几何路程长，但中心玻璃更厚（折射率 $n>1$ 补偿了光程），因此**理想薄透镜把同方向平行光汇聚到焦点时不引入任何附加光程差**。
 
-### 25. 相干时间、相干长度与条纹可见度
+### 25. 时间相干性、相干长度 $L_c$ 与条纹可见度
 
-时间相干性描述同一场相隔一段时间后相位关系还能维持多久。谱线越窄，通常相干时间越长。数量级关系为
-
-$$
-\tau_c\sim\frac1{\Delta\nu},
-\qquad L_c=c\tau_c\sim\frac{c}{\Delta\nu}
-\approx\frac{\lambda_0^2}{\Delta\lambda}.
-$$
-
-最后一步需要相对谱宽较小。具体常数依赖谱线形状和相干时间的定义，不能把所有关系都当成无条件的精确等号。两路光程差远大于相干长度时，时间平均后的条纹对比度通常很低；相干长度不是普适的突然截止边界。[UNSW：Coherence Length](https://www.animations.physics.unsw.edu.au/jw/light/coherence-length.html)
-
-::: note 例题 10｜谱宽能容许多大光程差
-中心波长 $600\,\mathrm{nm}$、谱宽 $0.20\,\mathrm{nm}$。估算
+真实光源发出的都不是绝对单频的无限长余弦波，而是具有一定频率宽度 $\Delta\nu$（对应波长谱宽 $\Delta\lambda$）的有限波列。同一束光在相隔时间 $\tau$ 后还能保持确定相位关系的最大时间尺度称为**相干时间 $\tau_c$**，其在真空中对应的空间波列长度称为**相干长度 $L_c$**（参见 [UNSW Coherence Length](https://www.animations.physics.unsw.edu.au/jw/light/coherence-length.html)）：
 
 $$
-L_c\sim\frac{(600\,\mathrm{nm})^2}{0.20\,\mathrm{nm}}
-=1.8\,\mathrm{mm}.
+\tau_c\sim\frac{1}{\Delta\nu}, \qquad L_c=c\tau_c\sim\frac{c}{\Delta\nu}\approx\frac{\lambda_0^2}{\Delta\lambda} \qquad (\Delta\lambda\ll\lambda_0)
 $$
 
-若 Michelson 两臂长度差为 $2.0\,\mathrm{mm}$，往返光程差约为 $4.0\,\mathrm{mm}$，已超过这一相干长度量级。比较时要记住往返因子 2。
+（由 $\nu=c/\lambda_0$ 取微分大小 $|\Delta\nu|\approx\frac{c}{\lambda_0^2}\Delta\lambda$ 即得最后一步。）物理意义非常直观：谱线越窄（单色性越好，$\Delta\lambda$ 越小），相干长度 $L_c$ 越长（如稳频激光可达数十米乃至上千米，而普通钠黄光仅毫米至厘米量级）。当干涉装置两路的光程差 $|\Delta L|$ 远大于相干长度 $L_c$ 时，同一发光事件分出的两个波列在探测点已经错开不再重叠（或者说谱宽内不同波长的明暗条纹彻底错位抵消），条纹对比度就会降至零。
+
+::: note 例题 10｜由光谱线宽估算相干长度并校核干涉仪臂差
+某准单色光源的中心波长为 $\lambda_0=600\,\mathrm{nm}$、谱线宽度为 $\Delta\lambda=0.20\,\mathrm{nm}$。估算其相干长度 $L_c$；若将该光源用于 Michelson 干涉仪，且两臂反射镜距分光板的几何长度相差 $\Delta l=2.0\,\mathrm{mm}$，能否观察到高对比度的干涉条纹？
+
+**解答**：
+估算相干长度数量级：
+
+$$
+L_c\approx\frac{\lambda_0^2}{\Delta\lambda}=\frac{(600\,\mathrm{nm})^2}{0.20\,\mathrm{nm}}=1.8\times 10^6\,\mathrm{nm}=1.8\,\mathrm{mm}
+$$
+
+在 Michelson 干涉仪中，光束在两臂中**往返传播**，两臂几何长度差 $\Delta l=2.0\,\mathrm{mm}$ 对应的实际光程差为 $\Delta L=2\Delta l=4.0\,\mathrm{mm}$。由于 $\Delta L=4.0\,\mathrm{mm}>L_c=1.8\,\mathrm{mm}$，已超出该光源的相干长度量级，因此条纹对比度极低，无法看到清晰条纹。
 :::
 
-补充：可见度定义为
+衡量干涉条纹明暗反差鲜明程度的定量指标是**条纹可见度（对比度）$V$**：
 
 $$
-V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}.
+V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}
 $$
 
-完全相干、同偏振时 $V=2\sqrt{I_1I_2}/(I_1+I_2)$，即使相干性很好，强度悬殊也会让条纹不鲜明。部分相干时还要乘以相干度的模。
+对于完全相干、同偏振的两束光，$V=\frac{2\sqrt{I_1I_2}}{I_1+I_2}$；可见即便两束光相干性极佳，若两路光强悬殊（$I_1\gg I_2$），暗纹底色也很亮，可见度 $V$ 依然很低。若光束仅部分相干，可见度还会乘上相干度的模 $|\gamma_{12}(\Delta L)|$，随 $|\Delta L|/L_c$ 增大而平滑衰减。
 
-### 26. Young 双缝：位置、间距和白光
+### 26. Young 双缝干涉：位置、间距与白光彩带
 
-在空气中，缝中心距为 $d$、屏距为 $D_s$，取上缝 $S_1$、下缝 $S_2$，屏幕坐标 $X$ 向上。近轴时
-
-$$
-L_2-L_1\approx\frac{dX}{D_s}.
-$$
-
-两缝同相且无其他相位差时
+在空气（$n\approx 1$）中，设双缝 $S_1$（上）、$S_2$（下）中心间距为 $d$，双缝到观察屏距离为 $D_s$，屏上坐标 $X$ 向上为正。在近轴远场条件（$D_s\gg d,\ |X|\ll D_s$）下，两缝到屏上点 $P(X)$ 的光程差为：
 
 $$
-X_{m,\mathrm{bright}}=m\frac{\lambda_0D_s}{d},
-\quad
-X_{m,\mathrm{dark}}=(m+1/2)\frac{\lambda_0D_s}{d},
-\quad m\in\mathbb Z,
+\Delta L=L_2-L_1\approx d\sin\theta\approx d\tan\theta=\frac{dX}{D_s}
+$$
+
+当两缝同相且无其他附加相位差时，屏上明纹位置、暗纹位置与相邻同类条纹间距 $\Delta X$ 分别为：
+
+$$
+X_{m,\mathrm{bright}}=m\frac{\lambda_0D_s}{d}, \qquad X_{m,\mathrm{dark}}=\left(m+\frac{1}{2}\right)\frac{\lambda_0D_s}{d} \qquad (m\in\mathbb Z)
 $$
 
 $$
-\Delta X=\frac{\lambda_0D_s}{d}.
+\Delta X=\frac{\lambda_0D_s}{d}
 $$
 
-长波长条纹较宽，屏移远条纹较宽，缝距增大条纹变密。若装置整体浸入折射率 $n_0$ 的均匀介质，替换为介质波长 $\lambda_0/n_0$，间距缩小为原来的 $1/n_0$。
+- **参数依赖与浸液变化**：波长 $\lambda_0$ 越长、屏距 $D_s$ 越远、缝距 $d$ 越小，条纹越宽越疏。若将整套双缝装置浸入折射率为 $n_0$ 的均匀透明液体中，光在液体中的波长变为 $\lambda_0/n_0$，中央零级明纹仍在 $X=0$ 不动，但条纹间距缩小为原来的 **$1/n_0$**（即 $\Delta X'=\frac{\lambda_0D_s}{n_0d}$）。
+- **白光双缝干涉图样**：改用包含各种可见波长的白光照明时，唯有正中央 $X=0$（$m=0$）处对所有波长均满足 $\Delta L=0$ 同相加强，形成一条**白色中央明纹**；两侧同一非零级次 $m\ne 0$ 处，因紫光波长短（$X_m$ 小）、红光波长长（$X_m$ 大），分化出**内紫外红**的彩色条纹带，更高级次则因不同级次的彩带相互交叠而重新混成均匀白光背景。
 
-白光中中央零光程差处各波长共同加强，呈白色；两侧同一级通常短波长在内、长波长在外，较高级次相互重叠后不再是清楚分开的彩色线。
+### 27. 双缝插片移纹与 Lloyd（洛埃）镜实验
 
-### 27. 薄片移纹与 Lloyd 镜
+#### （1）单缝后插入平行透明薄片
 
-若在下缝 $S_2$ 光路加入厚度 $t$、折射率 $n$ 的薄片，替代同厚空气，该路新增光程 $(n-1)t$：
-
-$$
-\Delta L=\frac{dX}{D_s}+(n-1)t.
-$$
-
-原零级明纹继续要求 $\Delta L=0$，所以
+若在空气双缝的下缝 $S_2$ 光路中垂直插入一块厚度为 $t$、折射率为 $n$ 的均匀透明薄片，薄片替代了原本厚度为 $t$ 的空气，使下路光程增加了 $(n-1)t$（若原装置浸在折射率 $n_0$ 的介质中，则新增光程为 $(n-n_0)t$）：
 
 $$
-X_0=-\frac{D_s}{d}(n-1)t,
-\quad |\Delta N|=\frac{(n-1)t}{\lambda_0}.
+\Delta L=L_2-L_1=\frac{dX}{D_s}+(n-1)t
 $$
 
-负号就是向下、向放片的缝移动。薄片均匀、近轴条件下它增加常量光程差，因此移动整个条纹系，间距不变；若替代的是折射率 $n_0$ 的介质，增加量改为 $(n-n_0)t$。
+由于 $(n-1)t$ 是与坐标 $X$ 无关的常数，**插入均匀薄片只平移整套条纹，相邻条纹间距 $\Delta X=\frac{\lambda_0D_s}{d}$ 保持不变**。原中央零级明纹继续要求总光程差 $\Delta L=0$，因此新的零级明纹中心平移到：
 
-::: note 例题 11｜把“几条”换成“多远”
-$\lambda_0=500\,\mathrm{nm}$，$d=0.25\,\mathrm{mm}$，$D_s=1.50\,\mathrm m$。下缝放入 $n=1.50$、$t=4.0\,\mu\mathrm m$ 薄片。
+$$
+X_0=-\frac{D_s}{d}(n-1)t, \qquad |\Delta N|=\frac{|X_0|}{\Delta X}=\frac{(n-1)t}{\lambda_0}
+$$
 
-条纹间距为 $3.0\,\mathrm{mm}$；增加光程 $2.0\,\mu\mathrm m$，相当于四个波长；原零级明纹向下移 $12\,\mathrm{mm}$。用四倍间距也能复核。
+$X_0<0$ 说明**哪一条缝后插入了高折射率薄片，整套干涉条纹就向哪一条缝所在的一侧平移**（用缩短该侧的几何路程来抵消薄片新增的光程）。
+
+::: note 例题 11｜把“移过几条纹”换算成“平移多远”
+双缝实验使用 $\lambda_0=500\,\mathrm{nm}$ 单色光，缝距 $d=0.25\,\mathrm{mm}$，屏距 $D_s=1.50\,\mathrm m$。现于下缝 $S_2$ 后放入折射率 $n=1.50$、厚度 $t=4.0\,\mathrm{\mu m}$ 的云母薄片，求条纹间距、移过的条纹数及零级明纹平移的物理距离。
+
+**解答**：
+相邻明纹间距为 $\Delta X=\frac{\lambda_0D_s}{d}=\frac{500\times 10^{-9}\times 1.50}{0.25\times 10^{-3}}=3.0\,\mathrm{mm}$。
+薄片新增光程 $(n-1)t=(1.50-1)\times 4.0\,\mathrm{\mu m}=2.0\,\mathrm{\mu m}$，折合波长数（即移过的条纹数）为：
+
+$$
+|\Delta N|=\frac{(n-1)t}{\lambda_0}=\frac{2.0\,\mathrm{\mu m}}{0.50\,\mathrm{\mu m}}=4\,\text{条}
+$$
+
+因此原中央零级明纹向下（朝放薄片的 $S_2$ 侧）平移 $4\Delta X=12\,\mathrm{mm}$。
 :::
 
-Lloyd 镜把一条直达光和一条镜面反射光叠加，可等效成真实光源与镜中虚像的双源干涉。反射相位会改变通常的中心明暗关系；在课程采用的半波损失模型下，几何路程相等处反而是暗纹。这个例子提醒我们：等几何路程并不必然等相位。
+#### （2）Lloyd（洛埃）镜实验：等几何路程为何反而相消？
 
-### 28. 薄膜：不要机械追加半个波长
+Lloyd 镜让点光源 $S$ 发出的一束直达光与另一束以接近 $90^\circ$ 掠射角经平面镜反射的光在屏上叠加，几何上等效于实光源 $S$ 与镜中虚像 $S'$ 构成的双源干涉。然而，反射光在从空气（光疏）射向镜面（光密）反射时发生了 **$\pi$ 相位跃变（半波损失）**，导致明暗条件与普通同相双缝完全互换——特别是当观察屏与镜面边缘接触时，接触点处两束光的**几何路程差虽然严格为零，但因相差 $\pi$ 的反射相变而呈现为暗纹**！这一经典实验直接证实了界面反射半波损失的物理实在性。
 
-设入射介质、膜、基底的折射率依次为 $n_1,n_2,n_3$，膜厚 $h$，膜内折射角 $r$。参与干涉的两束反射光，其传播光程差大小为
+### 28. 平行薄膜干涉：传播光程差与两界面反射相位表
+
+设入射介质、薄膜与基底介质的折射率依次为 $n_1,n_2,n_3$，薄膜厚度为 $h$，光线以入射角 $i$ 从 $n_1$ 射入膜内，折射角为 $r$（满足 $n_1\sin i=n_2\sin r$）。经薄膜上下表面反射的两束相干光，归算到同一出射波前上的**纯传播光程差**为（参见 [OpenStax Vol. 3 §3.4](https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films)）：
 
 $$
-\Delta L_{\mathrm{prop}}=2n_2h\cos r
-=2h\sqrt{n_2^2-n_1^2\sin^2i}.
+\Delta L_{\mathrm{prop}}=2n_2h\cos r=2h\sqrt{n_2^2-n_1^2\sin^2 i}
 $$
 
-再分别看两界面的电场反射相位。在近法向、透明非磁介质的通常模型下，从低折射率到高折射率反射发生 $\pi$ 相变，反向则无此相变。全反射、吸收介质和一般斜入射需更完整的 Fresnel 系数，不能不加条件地只看 $n$ 大小。[OpenStax：Thin-Film Interference](https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films)
+接下来绝不能不看两侧介质就机械地加上 $\lambda_0/2$，而必须分别检查**上表面（$n_1\to n_2$）**和**下表面（$n_2\to n_3$）**的反射相位变化：在近法向入射的透明非磁性介质界面上，**光从低折射率（光疏）射向高折射率（光密）界面反射时电场发生 $\pi$ 相位反转（半波损失），从高折射率射向低折射率界面反射时则无相位反转**。
 
-| 两束反射光之间的额外相位差 | 反射明纹条件 | 反射暗纹条件 |
-| --- | --- | --- |
-| $\pi$，仅一次相位反转 | $2n_2h\cos r=(m+1/2)\lambda_0$ | $2n_2h\cos r=m\lambda_0$ |
-| $0$，两次都反转或都不反转 | $2n_2h\cos r=m\lambda_0$ | $2n_2h\cos r=(m+1/2)\lambda_0$ |
+| 折射率排列类型 | 两界面反射相位反转情况 | 两反射光之间的额外相位差 | 反射光明纹（加强）条件 | 反射光暗纹（减弱）条件 |
+| --- | --- | --- | --- | --- |
+| **中间夹心型**（$n_1<n_2>n_3$ 或 $n_1>n_2<n_3$，如空气中肥皂膜、玻璃间空气层） | 仅有一个界面发生 $\pi$ 相位反转 | **$\pi$**（等效附加 $\pm\lambda_0/2$ 光程） | $2n_2h\cos r=\left(m+\frac{1}{2}\right)\lambda_0$ | $2n_2h\cos r=m\lambda_0$ |
+| **单调阶梯型**（$n_1<n_2<n_3$ 或 $n_1>n_2>n_3$，如玻璃镜头上的单层增透膜） | 两个界面都发生反转，或都不发生反转 | **$0$**（两次反转互相抵消） | $2n_2h\cos r=m\lambda_0$ | $2n_2h\cos r=\left(m+\frac{1}{2}\right)\lambda_0$ |
 
-$m$ 取使膜厚非负的整数。$n_1<n_2>n_3$ 或 $n_1>n_2<n_3$ 属于第一行；单调升序或降序属于第二行。简并的无反射界面另论。
+（表中整数 $m$ 取使膜厚 $h>0$ 的非负整数；在无吸收理想薄膜中，透射光干涉图样与反射光干涉图样明暗严格互补。）
+- **等倾干涉 vs 等厚干涉**：当薄膜厚度 $h$ 处处均匀、由不同倾角 $i$（即不同折射角 $r$）的光束在透镜焦平面上汇聚成同心圆环时，称为**等倾干涉**；当用平行光近法向照明（$\cos r\approx 1$）、由空间不同位置处的厚度变化 $h(X,Y)$ 决定明暗条纹（条纹定域在薄膜表面附近）时，称为**等厚干涉**。
 
-均匀膜厚、不同入射角形成**等倾干涉**；近法向照明、膜厚随位置变化形成**等厚干涉**。前者比较角度，后者比较厚度，观察面也不同。
+### 29. 光学增透膜：相位相消条件与振幅匹配条件
 
-### 29. 增透膜：相位对上，还要振幅匹配
-
-空气—膜—玻璃满足 $n_1<n_2<n_3$，两束反射光都反相，彼此没有额外 $\pi$ 差。反射相消的最小正膜厚为
+在空气（$n_1=1.00$）中的玻璃镜头（$n_3$）表面镀一层折射率介于两者之间的透明薄膜（$n_1<n_2<n_3$），属于**单调阶梯型**，上下表面反射均发生 $\pi$ 相变，彼此无额外相位差。在正入射（$\cos r=1$）下，要使设计波长 $\lambda_0$ 的反射光干涉相消（从而最大限度增强透射），需满足 $2n_2h=(m+1/2)\lambda_0$，对应最小非零正膜厚（四分之一介质波长膜）：
 
 $$
 h_{\min}=\frac{\lambda_0}{4n_2}
 $$
 
-（法向入射、设计波长）。例如 $\lambda_0=550\,\mathrm{nm}$、$n_2=1.38$，最薄厚度为 $99.64\,\mathrm{nm}$。
+例如对 $\lambda_0=550\,\mathrm{nm}$ 的黄绿光，采用折射率 $n_2=1.38$ 的氟化镁（$\mathrm{MgF_2}$）薄膜，最薄增透厚度为 $h_{\min}=\frac{550}{4\times 1.38}\approx 99.64\,\mathrm{nm}$。
 
-这保证相位条件；理想单层膜想在设计波长实现完全消反，还要求折射率匹配 $n_2^2=n_1n_3$。常见膜材料未必精确满足，所以应说降低反射，而不自动宣称反射严格为零。单层的相长条件也不等于能制造任意高反射率的镜子，多层膜设计还涉及多束叠加。
+这正是前面“相位决定加减、振幅决定能否完全抵消”原则在光学中的体现：$h=\lambda_0/(4n_2)$ 保证了上下两束反射光**反相**；若还想让两束反射光**等振幅从而使反射率严格降为零**，则上下界面的 Fresnel 反射率必须相等，即额外要求折射率满足几何平均匹配条件 **$n_2=\sqrt{n_1n_3}$**。由于工程上常用的坚固镀膜材料（如 $n_2=1.38$，$n_2^2\approx 1.90$）未必与普通光学玻璃（$n_3\approx 1.52$）精确满足 $n_2^2=n_1n_3$，单层膜通常是将反射率大幅压低，而不必宣称反射光强严格等于零。
 
-**Interpretation:** 这些条件都来自“相位决定加减、振幅决定能否完全抵消”的同一原则，和前面的不等幅机械波干涉完全一致。
+### 30. 劈尖干涉：把微米级厚度差放大为毫米级条纹间距
 
-### 30. 劈尖：把厚度差变成水平距离
-
-取膜厚 $h(X)\approx\alpha X$，$\alpha\ll1$，膜折射率 $n$；反射光恰有一次相位反转。法向入射时暗纹满足
+两块平板玻璃一端接触（棱边 $X=0$），另一端夹入薄片形成极小楔角 $\alpha\ll 1\,\mathrm{rad}$，内部充满折射率 $n<n_{\mathrm{glass}}$ 的薄层介质（中间夹心型，反射光恰有一次相位反转）。正入射下距棱边 $X$ 处的膜厚为 $h(X)=X\tan\alpha\approx\alpha X$，反射光暗纹与明纹条件分别为：
 
 $$
-2nh=m\lambda_0.
+2nh=m\lambda_0 \quad (\text{暗纹},\ m=0,1,2,\ldots), \qquad 2nh=\left(m+\frac{1}{2}\right)\lambda_0 \quad (\text{明纹},\ m=0,1,2,\ldots)
 $$
 
-于是相邻同类条纹对应
+- **棱边与条纹间距**：接触棱边 $h=0$ 处恒为 $m=0$ 暗纹。相邻两条同类条纹（明纹或暗纹）对应的薄膜**厚度差恒为 $\Delta h=\frac{\lambda_0}{2n}$**，折算到水平方向上的**相邻条纹间距 $\Delta X$** 为：
 
 $$
-\Delta h=\frac{\lambda_0}{2n},
-\qquad \Delta X=\frac{\lambda_0}{2n\alpha}.
+\Delta h=\frac{\lambda_0}{2n}, \qquad \Delta X=\frac{\Delta h}{\alpha}=\frac{\lambda_0}{2n\alpha}
 $$
 
-接触棱边 $h=0$ 为暗纹。若劈尖长为 $L$，末端厚度为 $H$，$\alpha\approx H/L$，则
+若劈尖总长为 $L$，末端所夹细丝直径（或垫片厚度）为 $H$，利用 $\alpha\approx H/L$ 即可由条纹间距反推微米级的待测厚度：
 
 $$
-H=\frac{\lambda_0L}{2n\Delta X}.
+H=\frac{\lambda_0L}{2n\Delta X}
 $$
 
-::: note 例题 12｜用条纹测细丝直径
-空气劈尖长 $L=5.0\,\mathrm{cm}$，入射波长 $600\,\mathrm{nm}$，相邻暗纹间距 $0.50\,\mathrm{mm}$。
+::: note 例题 12｜用劈尖干涉条纹测定细丝直径及注液变化
+空气劈尖长 $L=5.0\,\mathrm{cm}$，用波长 $\lambda_0=600\,\mathrm{nm}$ 的单色光垂直照射，测得相邻暗纹间距 $\Delta X=0.50\,\mathrm{mm}$，求末端细丝直径 $H$。若保持几何夹角 $\alpha$ 不变，向间隙中注满折射率 $n=1.50$ 的透明液体（设两侧玻璃折射率大于 $1.50$），相邻同类条纹间距变为多少？
 
-$H=30\,\mu\mathrm m$。如果原来保持几何夹角不变，向间隙填入折射率 $1.50$ 的液体，同类条纹间距变为 $0.333\,\mathrm{mm}$。改变的是薄层介质，不是外部玻璃板的折射率。
+**解答**：
+空气劈尖中 $n=1.00$，细丝直径为：
+
+$$
+H=\frac{\lambda_0L}{2n\Delta X}=\frac{600\times 10^{-9}\times 0.050}{2\times 1.00\times 0.50\times 10^{-3}}=3.0\times 10^{-5}\,\mathrm m=30\,\mathrm{\mu m}
+$$
+
+注入 $n=1.50$ 的液体后，薄层介质波长缩短，相邻同类条纹间距与薄层折射率 $n$ 成反比缩小：$\Delta X'=\frac{\Delta X}{n}=\frac{0.50}{1.50}\approx 0.333\,\mathrm{mm}$（注意公式中的 $n$ 始终是劈尖夹层介质的折射率，而非上下玻璃板的折射率）。
 :::
 
-平面度检测题中，某条纹向哪边弯要先定义膜厚增长方向。保持同一暗纹级次，要求该处总厚度不变：表面凸起若使间隙减小，就需要移向原本更厚的位置补偿。不要脱离装置图背“凸向哪边”。
+- **利用劈尖检测工件表面平面度（凹陷 vs 凸起判据）**：每一条等厚干涉条纹都严格对应着一条**空气层厚度 $h$ 相等的等高线**。当下板待检工件表面出现局部**凹陷**时，该处空气膜变厚，为了找回原来同一级条纹所需的较薄空气层厚度 $h_m$，条纹必须向原本更薄的一侧——即**朝劈尖棱边方向弯曲**；反之，若工件表面有局部**凸起**使空气间隙变薄，条纹就必须向原本更厚的**劈尖开口方向弯曲**。根据弯曲偏移量 $\delta X$ 与条纹间距 $\Delta X$ 的比值，还可直接算出凹凸深度 $\delta h=\frac{\delta X}{\Delta X}\frac{\lambda_0}{2n}$。
 
-### 31. 牛顿环：等半径不是等间距
+### 31. 牛顿环：等差的是半径平方 $r^2$，而非半径 $r$
 
-平凸透镜与平板之间的薄层厚度为
-
-$$
-h(r)=h_0+R-\sqrt{R^2-r^2}
-\approx h_0+\frac{r^2}{2R}.
-$$
-
-近似要求 $r\ll R$。通常空气薄层、反射观察、恰一次反射相位反转，且理想接触 $h_0=0$：
+将曲率半径很大（$R\gg r$）的平凸透镜凸面朝下置于平板玻璃上，设中心处可能存在微小未接触间隙 $h_0$（理想接触时 $h_0=0$）。在傍轴近似 $r\ll R$ 下，距中心半径 $r$ 处的薄层厚度由几何弦切关系展开为：
 
 $$
-r_{m,\mathrm{dark}}^2=mR\lambda_0,
-\qquad r_{m,\mathrm{bright}}^2=(m+1/2)R\lambda_0,
-\quad m=0,1,2,\ldots
+h(r)=h_0+R-\sqrt{R^2-r^2}\approx h_0+\frac{r^2}{2R}
 $$
 
-中心为暗斑，环向外越来越密；等差的是 $r^2$，不是 $r$。如果用第一个明环编号为 1，则明环式应改写为 $(m-1/2)R\lambda_0$，只是编号不同。
-
-![劈尖直条纹与牛顿环的几何对照](/images/physics-ppt-midterm/thin-films.svg "同一等厚干涉条件，线性厚度给直条纹，平方厚度给同心环")
-
-若薄层折射率为 $n$，暗环为 $r_m^2=mR\lambda_0/n$。利用两环消去未知零级偏移：
+当薄层折射率 $n$ 低于上下玻璃时，反射光存在一次半波损失。在理想接触（$h_0=0$）且垂直入射下，反射暗环与明环半径平方满足：
 
 $$
-R=\frac{n(r_{m+p}^2-r_m^2)}{p\lambda_0}
-=\frac{n(D_{m+p}^2-D_m^2)}{4p\lambda_0}.
+r_{m,\mathrm{dark}}^2=\frac{mR\lambda_0}{n}, \qquad r_{m,\mathrm{bright}}^2=\left(m+\frac{1}{2}\right)\frac{R\lambda_0}{n} \qquad (m=0,1,2,\ldots)
 $$
 
-**Interpretation:** $D_m$ 是环的直径，平方后必须除以 4。只要中心间隙 $h_0$ 对各环相同，其常量项可通过平方差消去；局部严重形变仍需避开。
+（注：此处明环从 $m=0$ 开始编号；若部分题目将第一条明环记作第 $k=1$ 级，则对应写为 $(k-1/2)R\lambda_0/n$，物理位置完全一致。）
 
-::: note 例题 13｜利用环直径平方差
-空气膜中两暗环相隔五级，测得 $D_{m+5}^2-D_m^2=12.0\,\mathrm{mm^2}$，波长 $600\,\mathrm{nm}$。
+![劈尖直条纹与牛顿环的几何对照](/images/physics-ppt-midterm/thin-films.svg "同一等厚干涉条件：线性厚度分布给出等距直条纹，平方厚度分布给出内疏外密的同心圆环")
+
+1. **内疏外密特征**：理想接触时中心 $m=0$ 为暗斑；向外相邻暗环的**半径平方差 $\Delta(r^2)=R\lambda_0/n$ 为常数**，因此半径本身按 $\sqrt m$ 增长，圆环越往外越密集。
+2. **用环直径平方差消去未知中心间隙 $h_0$**：实际实验中中心往往存在灰尘或形变导致的未知常数偏移 $h_0\ne 0$，此时 $2n(h_0+r_m^2/2R)=m\lambda_0$。取第 $m+p$ 级与第 $m$ 级暗环的半径平方作差（或直接测量圆环**直径 $D_m=2r_m$** 作平方差），即可彻底消去未知的 $h_0$：
 
 $$
-R=\frac{12.0\times10^{-6}}{4\times5\times600\times10^{-9}}
-=1.00\,\mathrm m.
+R=\frac{n\left(r_{m+p}^2-r_m^2\right)}{p\lambda_0}=\frac{n\left(D_{m+p}^2-D_m^2\right)}{4p\lambda_0}
 $$
 
-用 $\mathrm{mm^2}$ 换为 $\mathrm{m^2}$ 时因子为 $10^{-6}$。
+务必注意：**用直径 $D_m$ 代入时，分母必须多除以一个因子 $4$**！
+3. **动态抬升透镜时的缩环现象**：若缓慢将平凸透镜向上提起使中心间隙 $h_0$ 增大，同一级次 $m$ 的暗环为保持总厚度 $h_m=m\lambda_0/(2n)$ 不变，其半径平方 $r_m^2=R(m\lambda_0/n-2h_0)$ 必然减小——**所有圆环向中心收缩，并随着 $h_0$ 每增加 $\lambda_0/(2n)$ 在环心逐个吞没消失**；反之向下压紧透镜时，圆环从中心向外扩张涌出。
+
+::: note 例题 13｜利用暗环直径平方差求透镜曲率半径
+在空气牛顿环实验中，用波长 $\lambda_0=600\,\mathrm{nm}$ 的单色光垂直照射，测得相隔 $p=5$ 级的两个暗环直径平方差为 $D_{m+5}^2-D_m^2=12.0\,\mathrm{mm^2}$，求透镜的曲率半径 $R$。
+
+**解答**：
+注意面积单位换算 $1\,\mathrm{mm^2}=10^{-6}\,\mathrm{m^2}$，代入直径平方差公式（含分母因子 $4$）：
+
+$$
+R=\frac{D_{m+5}^2-D_m^2}{4p\lambda_0}=\frac{12.0\times 10^{-6}}{4\times 5\times 600\times 10^{-9}}=1.00\,\mathrm m
+$$
 :::
 
-若提起透镜，$h_0$ 增大。对同一暗环级次，$r_m^2=R(m\lambda_0/n-2h_0)$ 减小，环向中心收缩，最终从中心消失；压近时反向运动。中心有非零间隙时明暗由 $2nh_0$ 决定，不能再断言中心永远暗。无吸收理想系统的透射与反射图样明暗互补。
+### 32. Michelson（迈克耳孙）干涉仪：往返双程光程是核心
 
-### 32. Michelson 干涉仪：往返光程是关键
+Michelson 干涉仪利用半透半反分光板将入射光分成相互垂直的两臂，分别经平面反射镜 $M_1$、$M_2$ 反射后重新合束干渉；光路中平行放置一块与分光板等厚、同折射率的**补偿板**，用于平衡两束光穿过分光板玻璃的次数，消除附加玻璃光程差及色散。几何上，$M_2$ 经分光板反射成的虚像 $M_2'$ 与 $M_1$ 之间构成了一层**等效空气薄膜**：当 $M_1$ 与 $M_2'$ 严格平行时形成等倾同心圆环，当两者存在微小倾角时形成近似等厚的平行直条纹（参见 [OpenStax Vol. 3 §3.5](https://openstax.org/books/university-physics-volume-3/pages/3-5-the-michelson-interferometer)）。
 
-分光板把入射光分成两臂，分别经镜面反射后合束；补偿板用于平衡两路经过玻璃的厚度及相关色散。等效图景是两反射镜经分光映射后构成的空气层：等效面平行时可形成等倾圆环，略有夹角时可形成近似等厚直条纹。
-
-沿法向移动一面镜子 $\Delta l$，光走过去又回来，因此光程差改变 $2\Delta l$：
+- **反射镜移动与条纹计数**：当把其中一面反射镜沿法向平移 $\Delta l$ 时，由于光线在臂内**一去一回走双程**，总光程差的变化量为 $\Delta(\Delta L)=2\Delta l$。因此视场中移过的同类条纹数目 $|\Delta N|$ 为：
 
 $$
-|\Delta N|=\frac{2|\Delta l|}{\lambda_0},
-\qquad |\Delta l|=|\Delta N|\frac{\lambda_0}{2}.
+|\Delta N|=\frac{2|\Delta l|}{\lambda_0} \quad\Longleftrightarrow\quad |\Delta l|=|\Delta N|\frac{\lambda_0}{2}
 $$
 
-若某臂中长 $L$ 的气室折射率从 $n_a$ 变成 $n_b$，双程通过气室产生
+**镜面每移动半个波长 $\lambda_0/2$，视场中就移过一条明纹（或暗纹）**。
+- **单臂气室测定气体折射率**：若保持反射镜不动，在其中一臂放置长为 $L$ 的透明气室，当气室内气体折射率从 $n_a$ 变为 $n_b$ 时，光线往返穿过气室两次，引起光程差改变 $2L|n_b-n_a|$，移过的条纹数为：
 
 $$
-|\Delta N|=\frac{2L|n_b-n_a|}{\lambda_0}.
+|\Delta N|=\frac{2L|n_b-n_a|}{\lambda_0}
 $$
 
-这些式子计算变化量，装置中固定反射相位只改变初始条纹位置，不改变每条纹对应的镜移量。[OpenStax：Michelson Interferometer](https://openstax.org/books/university-physics-volume-3/pages/3-5-the-michelson-interferometer)
+注意对比：**Young 双缝插片是单程穿过，光程改变量为 $(n-1)t$；Michelson 气室是往返双程穿过，光程改变量为 $2(n-1)L$**。
 
-::: note 例题 14｜镜移和折射率测量
-使用 $500\,\mathrm{nm}$ 光，某镜移动使十字线处有 120 条明纹依次通过，则镜移 $30\,\mu\mathrm m$。
+![Michelson 双臂往返光路](/images/physics-ppt-midterm/michelson.svg "反射镜平移或单臂气室充气时，光程差变化与单程几何量之间均差一个往返因子 2")
 
-保持镜面不动，若长 $5.0\,\mathrm{cm}$ 的单臂气室从真空充气时移过 60 条，则 $n-1=60\lambda_0/(2L)=3.0\times10^{-4}$，得到 $n=1.00030$。双缝插片通常单程，Michelson 气室通常双程，应分别画光路。
+::: note 例题 14｜Michelson 干涉仪的镜移测长与气室折射率测定
+Michelson 干涉仪使用波长 $\lambda_0=500\,\mathrm{nm}$ 的单色光。
+（1）缓慢平移反射镜 $M_1$，观察到视场十字叉丝处有 $120$ 条明纹依次移过，求反射镜移动的距离 $\Delta l$。
+（2）保持镜面不动，在单臂中放入长 $L=5.0\,\mathrm{cm}$ 的抽空气室（真空 $n_a=1$），缓慢充入待测气体至常压，此过程中视场移过 $60$ 条条纹，求该气体的折射率 $n$。
+
+**解答**：
+（1）由往返光程关系得镜面位移：
+
+$$
+\Delta l=|\Delta N|\frac{\lambda_0}{2}=120\times\frac{500\times 10^{-9}}{2}=3.0\times 10^{-5}\,\mathrm m=30\,\mathrm{\mu m}
+$$
+
+（2）由气室双程公式 $2L(n-1)=|\Delta N|\lambda_0$ 得：
+
+$$
+n-1=\frac{|\Delta N|\lambda_0}{2L}=\frac{60\times 500\times 10^{-9}}{2\times 0.050}=3.0\times 10^{-4} \quad\Longrightarrow\quad n=1.00030
+$$
 :::
 
-![Michelson 双臂往返光路](/images/physics-ppt-midterm/michelson.svg "镜移与光程变化之间差一个往返因子 2")
+### 33. 扩展光源与空间相干性：为什么双缝怕宽光源而薄膜不怕？
 
-### 33. 扩展光源：为什么双缝易模糊，薄膜有时仍清晰
+前面第 25 节讨论了由光源谱宽 $\Delta\lambda$ 决定的**时间相干性**，而光源的有限空间尺寸则决定了**空间相干性**（参见 [TU Delft Interference and Coherence](https://interactivetextbooks.tudelft.nl/tn2421/content/Chap5_Interference/InterferenceCoherence_2022_01Clean.html)）：
+- **为什么分波面双缝干涉要求狭窄光源？** 扩展光源由许多彼此独立的发光点源组成。每个点源虽然都能通过双缝 $S_1,S_2$ 产生自己的一套干涉条纹，但不同点源之间互不相干，屏上的总光强是**各点源干涉强度图样的非相干叠加**。若扩展光源对双缝张开的角宽度为 $\Delta\alpha$，则边缘点源到达双缝的初始光程差变化约为 $d\Delta\alpha$。一旦 $d\Delta\alpha$ 接近半个到一个波长 $\lambda_0$，不同点源在屏上产生的明纹和暗纹就会横向错位、彼此填平，导致条纹彻底模糊。因此双缝实验必须满足空间相干条件 **$d\Delta\alpha\ll\lambda_0$**（即必须先经过狹窄的单缝限制光源宽度）。
+- **为什么分振幅薄膜干涉可以使用扩展光源？** 在薄膜干涉（如等倾圆环或劈尖、牛顿环）中，相干的两束反射光是由**同一局部入射光线**在薄膜上下表面直接分振幅产生的。只要通过眼睛瞳孔或透镜将特定方向（或薄膜表面同一局部位置）的光束汇聚成像，来自扩展光源不同发光点的条纹就能在定域面上精确重合，不仅不会互相抹平，反而能大幅提高干涉图样的整体亮度（参见 [St Andrews Thin-Film Interference](https://www.st-andrews.ac.uk/~bds2/optics/lec12.html)）。
 
-扩展光源可看成许多彼此不相干的点源。每个点源能与自身分出的两束光干涉，但不同点源的**强度图样相加**。如果各自条纹横向错开，叠在一起就会抹平明暗；这解释了双缝对空间相干性的要求。[TU Delft：Interference and Coherence](https://interactivetextbooks.tudelft.nl/tn2421/content/Chap5_Interference/InterferenceCoherence_2022_01Clean.html)
+---
 
-**Interpretation:** 对角宽约 $\Delta\alpha$ 的光源，双缝两路的附加光程差随入射方向变化约为 $d\Delta\alpha$。若它接近一个波长，条纹已可能明显错位；要保持良好对比，通常需 $d\Delta\alpha\ll\lambda_0$ 的量级条件。时间相干性则另要求每个点源对应两路的光程差不要远超 $L_c$，两者不能互相替代。
+## 第四篇　光的衍射：受限波前的连续相量叠加与分辨极限
 
-薄膜干涉中两路由同一局部入射束分出，适当薄膜厚度、照明角范围和观察面可让不同点源产生的条纹较好重合，因此可以使用一定扩展度的光源。它不意味着任意宽角度照明、任意膜厚、任意观察位置都无损对比；还须考虑 $2nh\cos r$ 随角度的变化。[St Andrews：Michelson 与 Thin-Film Interference](https://www.st-andrews.ac.uk/~bds2/optics/lec12.html)
+### 34. Huygens–Fresnel 原理与 Fraunhofer 远场近似
 
-## 第四篇　光的衍射：有限波面的相位叠加
+**Huygens–Fresnel（惠更斯—菲涅耳）原理**指出：波前上的每一个面元都可以看作发出次级球面子波的新波源，空间任意观察点的光振动是波前上所有未被障碍物遮挡的面元所发出的次波在该点的**相干叠加**。从物理本质上看，**干涉与衍射遵循完全相同的相干叠加原理**：干涉通常处理有限束分立光路的叠加，而衍射则是对受孔径限制的连续波前作无穷多子波的相量积分（孔径越窄，波前截断越剧烈，远场衍射展宽反而越宽）。
 
-### 34. 衍射与干涉，共用一个叠加原理
+- **Fresnel 近场衍射 vs Fraunhofer 远场衍射**：当光源或观察屏距孔径有限远、必须考虑球面波前曲率时称为 **Fresnel 衍射**；当入射光与衍射出射光均可作平行光处理时称为 **Fraunhofer 远场衍射**（在实验室中，常借助焦距为 $f$ 的会聚透镜将衍射角为 $\theta$ 的平行光汇聚到后焦平面 $X=f\tan\theta$ 上进行观察）。
 
-Huygens–Fresnel 原理把波面上各点视为次波源，观察点的场是各次波的相干叠加。孔径截断了波面，传播后相位在不同方向以不同方式相加，就形成衍射图样。
+### 35. 单缝衍射的半波带法：暗纹精确，副极大近似
 
-干涉常从有限条可区分光路出发，衍射常从连续孔径上的许多微小区域出发；两者在数学上都要加振幅，再取模平方求强度。孔径越窄，其远场图样通常越宽，这不是边缘把光粒子机械撞散。
+设单缝透光宽度为 $a$，单色平行光（波长 $\lambda_0$）垂直入射。考察衍射角为 $\theta$ 的远场方向，单缝上下两边缘发出的光线之间的最大光程差为 $\Delta=a\sin\theta$（参见 [OpenStax Vol. 3 §4.1](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction)）。
 
-Fraunhofer 衍射使用远场近似：可把入射与出射视为平行光，再用透镜在焦平面观察；无透镜时，传播距离须足够大。Fresnel 衍射则保留波面曲率，不能把所有近场问题直接按以下远场公式处理。[OpenStax：Single-Slit Diffraction](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction)
-
-### 35. 单缝半波带：暗纹精确，副极大近似
-
-缝宽 $a$，法向入射、衍射角 $\theta$。缝边缘两点到同一远场方向的光程差为 $a\sin\theta$。
-
-若 $a\sin\theta=m\lambda_0$、$m=1,2,\ldots$，整个缝宽可分成 $2m$ 个半波带；相邻带的对应点相位差 $\pi$，两两抵消：
+1. **精确暗纹条件（偶数个半波带成对抵消）**：当边缘光程差恰好为波长的非零整数倍，即 $a\sin\theta=\pm m\lambda_0\ (m=1,2,3,\ldots)$ 时，可将整个单缝等分为 $2m$ 个宽度相等的**Fresnel 半波带**，相邻两个半波带之间对应点的光程差恒为 $\lambda_0/2$（相位差 $\pi$），在远场两两严格完全抵消，合振幅精确为零：
 
 $$
-a\sin\theta_m=\pm m\lambda_0,\qquad m=1,2,3,\ldots
+a\sin\theta_m=\pm m\lambda_0 \qquad (m=1,2,3,\ldots\text{ 为单缝精确暗纹；}m=0\text{ 为中央主极大})
 $$
 
-这就是单缝暗纹。$m=0$ 不是暗纹，正中央各点同相，反而最亮。
-
-奇数半波带意味着有未成对抵消的贡献，可估计副亮纹位置约在
+2. **近似副极大条件（奇数个半波带剩余一带）**：当 $a\sin\theta\approx\pm(m+1/2)\lambda_0\ (m=1,2,3,\ldots)$ 时，单缝可划分为 $2m+1$（奇数）个半波带，前 $2m$ 个带两两抵消后还剩下一个半波带的贡献未被抵消，从而形成第 $m$ 级次亮纹（副极大）：
 
 $$
-a\sin\theta\approx\pm(m+1/2)\lambda_0,
-\qquad m=1,2,3,\ldots
+a\sin\theta\approx\pm\left(m+\frac{1}{2}\right)\lambda_0 \qquad (m=1,2,3,\ldots\text{ 仅为副极大近似位置})
 $$
 
-这个式子是近似，不能称为精确副极大条件。原理上的差别是：偶数带可严格配对抵消，剩一个带并不保证对角度的强度导数恰好为零。
+为什么暗纹公式是严格等号，而副极大公式只能写约等号？因为偶数个半波带配对相消时合矢量严格闭合为零；而在连续改变角度 $\theta$ 的过程中，“剩下一个半波带”不仅宽度随 $\theta$ 改变，各微元相量的卷曲弧度也在变，并不保证光强对角度的导数在 $(m+1/2)\lambda_0$ 处恰好为零。
 
-### 36. 单缝强度与中央亮纹宽度
+### 36. 单缝衍射光强积分与中央亮纹宽度
 
-**Interpretation:** 把缝内等振幅次波积分，便能把上述近似边界说清。令
-
-$$
-\gamma=\frac{\pi a\sin\theta}{\lambda_0},
-\qquad
-E(\theta)\propto\int_{-a/2}^{a/2}
- e^{i(2\pi/\lambda_0)\xi\sin\theta}\,\mathrm d\xi,
-$$
-
-得到
+将单缝 $[-a/2,a/2]$ 内的连续次波按相位积分，令单缝边缘相对于中心的半相位差为 $\gamma=\frac{\pi a\sin\theta}{\lambda_0}$，可得单缝 Fraunhofer 衍射的精确光强分布（参见 [OpenStax Vol. 3 §4.2](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)）：
 
 $$
-\frac{I(\theta)}{I(0)}=\left(\frac{\sin\gamma}{\gamma}\right)^2.
+E(\theta)\propto\int_{-a/2}^{a/2}e^{\mathrm i(2\pi/\lambda_0)\xi\sin\theta}\,\mathrm d\xi=a\frac{\sin\gamma}{\gamma} \quad\Longrightarrow\quad \frac{I(\theta)}{I(0)}=\left(\frac{\sin\gamma}{\gamma}\right)^2, \qquad \gamma=\frac{\pi a\sin\theta}{\lambda_0}
 $$
 
-在 $\gamma=0$ 处取连续极限 1。非零副极大满足 $\tan\gamma=\gamma$，第一个正根约 $4.4934$，并非 $3\pi/2$；因此对应 $a\sin\theta\approx1.4303\lambda_0$，强度约为中央的 $4.72\%$。[OpenStax：Intensity in Single-Slit Diffraction](https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction)
-
-焦平面坐标为 $X=f\tan\theta$，中央亮纹从负一阶暗纹跨到正一阶暗纹，全宽为
+- **精确副极大峰值**：对 $(\sin\gamma/\gamma)^2$ 求导并令其为零，得到超越方程 **$\tan\gamma=\gamma$**。其第一个非零正根为 $\gamma_1\approx 4.4934\,\mathrm{rad}=1.4303\pi$（略小于 $1.5\pi\approx 4.7124\,\mathrm{rad}$），即第一级副极大的精确位置在 **$a\sin\theta\approx 1.4303\lambda_0$** 处，峰值强度约为中央主极大的 $4.72\%$（若代入半波带估算点 $\gamma=3\pi/2$，则相对强度为 $4/(9\pi^2)\approx 4.50\%$）。
+- **中央亮纹宽度是各级副亮纹宽度的 $2$ 倍**：在焦距为 $f$ 的透镜后焦平面上，坐标为 $X=f\tan\theta$。中央亮纹定义为两侧第一级暗纹（$m=-1$ 到 $m=+1$）之间的区域，其全宽度为：
 
 $$
-W_0=2f\tan\!\left[\arcsin\!\left(\frac{\lambda_0}{a}\right)\right]
-\approx\frac{2f\lambda_0}{a}.
+W_0=2f\tan\!\left[\arcsin\!\left(\frac{\lambda_0}{a}\right)\right]\approx\frac{2f\lambda_0}{a} \qquad (\lambda_0\ll a)
 $$
 
-后面的近似须 $\lambda_0/a\ll1$。近轴相邻暗纹距离约 $f\lambda_0/a$，中央亮纹是它的两倍；其他亮纹若按“相邻暗纹间的区域”定义，宽度约为这个值。暗纹本身是理想零强度的位置，不应把它说成具有同样的有限线宽。
+而其余相邻两条暗纹之间的副亮纹宽度均为 $\Delta X\approx\frac{f\lambda_0}{a}$，故 **$W_0=2\Delta X$**（注意暗纹本身是理想零强度的几何线位置，不是具有有限宽度的色带）。
 
-::: note 例题 15｜单缝变窄，中央亮纹怎样变
-$a=0.10\,\mathrm{mm}$，$f=0.50\,\mathrm m$，$\lambda_0=500\,\mathrm{nm}$，则 $W_0\approx5.0\,\mathrm{mm}$。缝宽减半，中央亮纹约变为 $10\,\mathrm{mm}$。
+::: note 例题 15｜单缝变窄与上下平移对衍射图样的不同影响
+单缝宽 $a=0.10\,\mathrm{mm}$，透镜焦距 $f=0.50\,\mathrm m$，垂直入射波长 $\lambda_0=500\,\mathrm{nm}$ 的平行光。求中央亮纹线宽度 $W_0$；若将缝宽减半，中央亮纹宽度如何变化？若保持垂直平行光照明，将单缝在自身平面内上下平移（仍在透镜通光孔径内），焦平面上的衍射图样是否跟着平移？
 
-均匀平行照明、孔径始终位于有效光束内时，平移单缝只改变远场振幅的相位因子，焦平面强度图样不随之平移；改变入射角则会改变图样中心。不要把两种操作混为一谈。
+**解答**：
+初始中央亮纹全宽为：
+
+$$
+W_0\approx\frac{2f\lambda_0}{a}=\frac{2\times 0.50\times 500\times 10^{-9}}{0.10\times 10^{-3}}=5.0\,\mathrm{mm}
+$$
+
+当缝宽 $a$ 减半为 $0.050\,\mathrm{mm}$ 时，衍射展宽加剧，中央亮纹宽度翻倍为 **$10\,\mathrm{mm}$**。
+若在均匀平面波照明下仅将单缝上下平移，由于透镜将同一衍射角 $\theta$ 的平行光始终汇聚到后焦平面的同一点 $X=f\tan\theta$（平移单缝只给远场总复振幅乘上一个模为 $1$ 的公共相位因子），**焦平面上的强度图样中心固定在主光轴焦点处完全不动**；只有改变入射光的倾角，才会使衍射图样在焦平面上发生整体平移。
 :::
 
-### 37. 有限缝宽的双缝：细条纹乘上宽包络
+### 37. 有限缝宽的双缝与“双缝并合”极限证明
 
-两个同宽狭缝的中心距离为 $d$、宽度为 $a$。远场强度可写为
-
-$$
-I(\theta)=4I_{1,0}
-\left(\frac{\sin\gamma}{\gamma}\right)^2
-\cos^2\eta,
-\qquad \eta=\frac{\pi d\sin\theta}{\lambda_0}.
-$$
-
-其中 $I_{1,0}$ 是单条缝在中央的强度。$\cos^2\eta$ 给细密的双缝干涉，$\operatorname{sinc}^2\gamma$ 给单缝包络。即使双缝干涉本来想加强，若方向正好落在单缝暗纹，强度仍为零。[OpenStax：Double-Slit Diffraction](https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction)
-
-![单缝包络、双缝与多缝光栅](/images/physics-ppt-midterm/interference-diffraction.svg "细条纹由缝间相位关系决定，包络由每条缝自身的有限宽度决定")
-
-**Interpretation:** 纲要提出的“双缝并合”可以用恒等式直接检验。当 $d\to a$，中间不透光的间隙消失，两个宽 $a$ 的孔径合成一个宽 $2a$ 的单缝。此时 $\eta=\gamma$，所以
+当双缝的每条狭缝具有有限透光宽度 $a$、两缝中心间距为 $d$ 时，远场光强等于**双缝干涉因子 $\cos^2\eta$** 与**单缝衍射包络因子 $(\sin\gamma/\gamma)^2$** 的乘积（参见 [OpenStax Vol. 3 §4.3](https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction)）：
 
 $$
-4\left(\frac{\sin\gamma}{\gamma}\right)^2\cos^2\gamma
-=4\left(\frac{\sin2\gamma}{2\gamma}\right)^2.
+I(\theta)=4I_{1,0}\left(\frac{\sin\gamma}{\gamma}\right)^2\cos^2\eta, \qquad \gamma=\frac{\pi a\sin\theta}{\lambda_0}, \quad \eta=\frac{\pi d\sin\theta}{\lambda_0}
 $$
 
-右边就是宽 $2a$ 单缝的图样与正确的中央强度比例。这不是原先一条宽 $a$ 的单缝，而是总透光宽度加倍后的单缝。
+其中 $I_{1,0}$ 为单条狭缝独立存在时的中央峰值光强。$\cos^2\eta$ 给出细密的等间距干涉条纹，而 $\operatorname{sinc}^2\gamma$ 作为慢变包络限制了各干涉峰的高度；一旦某个干涉主极大方向恰好落在单缝衍射暗纹（$\gamma=p\pi,\ p\ne 0$）上，该级条纹强度即被包络压制为零。
 
-### 38. 光栅：主极大、包络与缺级
+![单缝包络、双缝与多缝光栅](/images/physics-ppt-midterm/interference-diffraction.svg "细密条纹由缝间中心距 d 决定，外包络由单条狭缝的有限透光宽度 a 决定")
 
-光栅常数 $d=a+b$，$a$ 为透光宽度、$b$ 为不透光间隙。法向入射时主极大条件为
+#### PPT 核心思考题：当两缝中间的不透光隔障消失（$d\to a$）时会发生什么？
 
-$$
-d\sin\theta=m\lambda_0,\qquad m\in\mathbb Z.
-$$
-
-$N$ 条同样的缝，在主极大处场振幅为单缝同方向振幅的 $N$ 倍，强度为其 $N^2$ 倍；峰变窄使能量分布相应集中，并不违反总能量守恒。[OpenStax：Diffraction Gratings](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)
-
-补充的完整形式为
+设双缝中间的不透光宽度为 $b=d-a$。当令 $b\to 0$（即 $d\to a$）时，两条宽为 $a$ 的狭缝无缝并合为**一条总宽度为 $2a$ 的单缝**。将 $\eta=\gamma$ 代入上式，并利用二倍角恒等式 $\sin\gamma\cos\gamma=\frac{1}{2}\sin(2\gamma)$：
 
 $$
-I=I_{1,0}\left(\frac{\sin\gamma}{\gamma}\right)^2
-\left(\frac{\sin N\eta}{\sin\eta}\right)^2,
-\qquad \eta=\frac{\pi d\sin\theta}{\lambda_0}.
+I(\theta)=4I_{1,0}\left(\frac{\sin\gamma}{\gamma}\right)^2\cos^2\gamma=4I_{1,0}\left(\frac{\sin 2\gamma}{2\gamma}\right)^2, \qquad 2\gamma=\frac{\pi(2a)\sin\theta}{\lambda_0}
 $$
 
-$\eta=m\pi$ 处不能直接把 $0/0$ 当成零，应取极限 $N^2$。
+右端恰好就是**缝宽为 $2a$ 的单缝 Fraunhofer 衍射光强公式**！因为透光面积翻倍，中央零级振幅变为单条宽 $a$ 狭缝的 $2$ 倍、中央光强变为 $4I_{1,0}$，同时第一级暗纹角宽度缩小为原来的 $1/2$。这一三角恒等式完美验证了双缝干涉—衍射公式在并合极限下的自洽性。
 
-缺级要求同一方向同时满足
+### 38. 衍射光栅：主极大方程、多缝锐化与缺级条件
 
-$$
-d\sin\theta=m\lambda_0,
-\qquad a\sin\theta=p\lambda_0,\quad p\ne0.
-$$
-
-因此 $m=(d/a)p$。若 $d/a=q$ 为整数，每逢非零 $q$ 的整数倍级次就缺级。若 $d/a=P/Q$ 为最简有理数，须令 $p$ 为 $Q$ 的倍数，才得到整数缺级 $m=\pm P,\pm2P,\ldots$。零级中央峰不缺。
-
-### 39. 谱线条数：先限制范围，再排除缺级
-
-要观察到某一级，首先需要 $|m\lambda_0/d|\le1$。在有限平面屏上，掠射的 $|\sin\theta|=1$ 对应无穷远位置，一般实际计数取严格小于；若题目把数学允许方向也算进去，应说明端点约定。
-
-**Interpretation:** 计数最可靠的顺序是先枚举满足角度范围的整数 $m$，再去掉满足缺级关系的非零级次，最后根据题意数单侧或双侧。只凭 $2m_{\max}+1$ 容易漏掉缺级或端点问题。
-
-若只问单缝中央包络内的主极大，范围为 $|a\sin\theta|<\lambda_0$，代入光栅式得到
+由大量（$N$ 条）等宽、等间距平行狭缝构成的**衍射光栅**，其光栅常数定义为相邻两缝中心之间的周期距离 **$d=a+b$**（$a$ 为透光缝宽，$b$ 为不透光刻痕宽度）。$N$ 条缝相干叠加的完整远场光强分布为（参见 [OpenStax Vol. 3 §4.4](https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings)）：
 
 $$
-|m|<\frac da.
+I(\theta)=I_{1,0}\left(\frac{\sin\gamma}{\gamma}\right)^2\left(\frac{\sin N\eta}{\sin\eta}\right)^2, \qquad \gamma=\frac{\pi a\sin\theta}{\lambda_0}, \quad \eta=\frac{\pi d\sin\theta}{\lambda_0}
 $$
 
-这个严格不等式已把位于第一暗纹边界的缺级排除，但还须满足整体可传播角度条件。
+1. **光栅主极大条件（光栅方程）**：当相邻两缝的光程差为波长整数倍（$\eta=m\pi$）时，多缝干涉因子取极限 $\lim_{\eta\to m\pi}\left(\frac{\sin N\eta}{\sin\eta}\right)^2=N^2$，各缝子波完全同相加强，峰值光强达到单缝同方向强度的 $N^2$ 倍（谱线极窄极亮，总能量依然守恒）：
 
-::: note 例题 16｜总谱线与中央包络不是一个问题
-$a=2.0\,\mu\mathrm m$，$d=6.0\,\mu\mathrm m$，$\lambda_0=0.50\,\mu\mathrm m$，双侧有限屏观察。
+$$
+d\sin\theta=m\lambda_0 \qquad (m=0,\pm 1,\pm 2,\ldots)
+$$
 
-允许级次先取 $|m|<12$，即 $-11$ 到 $11$ 共 23 个。$d/a=3$，排除 $m=\pm3,\pm6,\pm9$，还剩 17 条。
+2. **缺级现象（Missing Orders）**：当某个衍射角方向既满足多缝干涉主极大条件，**又同时满足单缝衍射暗纹条件**时，单缝包络因子 $\sin\gamma/\gamma=0$ 将该级主极大彻底抹平，称为**缺级**：
 
-只看单缝中央包络则要求 $|m|<3$，实际为 $m=0,\pm1,\pm2$，共 5 条。题目中的“中央明纹内”是重要限制。
+$$
+\begin{cases} d\sin\theta=m\lambda_0 \\ a\sin\theta=p\lambda_0 \quad (p=\pm 1,\pm 2,\ldots,\ p\ne 0) \end{cases} \quad\Longrightarrow\quad m=\frac{d}{a}p=\frac{a+b}{a}p
+$$
+
+- 若 $d/a=q$ 为整数，则所有非零 $q$ 的整数倍级次 **$m=\pm q,\pm 2q,\ldots$** 均缺级；
+- 若 $d/a=P/Q$ 为最简既约分数（$P,Q$ 互质），由于主极大级次 $m$ 必须是整数，单缝暗纹级次 $p$ 必须取 $Q$ 的非零整数倍，故缺级级次为 **$m=\pm P,\pm 2P,\pm 3P,\ldots$**（切记 $p\ne 0$，中央零级 $m=0$ 永远不会缺级）。
+
+### 39. 光栅谱线计数、中央包络限制与光谱重叠
+
+做光栅条纹计数题时，必须看清题目问的是**“全屏可见主极大总数”**还是**“单缝中央衍射明纹（中央包络）内的主极大总数”**：
+
+1. **全屏可见主极大总数**：首先由几何传播条件 $|\sin\theta|=\frac{|m|\lambda_0}{d}\le 1$ 确定级次范围。对于有限大的平面接收屏，$|\sin\theta|=1$（即 $\theta=\pm 90^\circ$）对应平行于光栅面的掠射光，无法落到有限平面屏上，故平面屏严格取 **$|m|<\frac{d}{\lambda_0}$**；列出该开区间内的全部整数 $m$（含 $0$ 和正负级次）后，**逐一划去落入其中的缺级级次**，剩余个数即为全屏可见条纹总数。
+2. **单缝中央包络内的主极大总数**：单缝中央亮纹的范围由两侧第一级单缝暗纹 $|a\sin\theta|<\lambda_0$ 界定。将光栅方程 $d\sin\theta=m\lambda_0$ 代入，立得简明判据：
+
+$$
+|m|<\frac{d}{a}
+$$
+
+（严格不等号已经自动把位于单缝第一暗纹边界上的缺级级次 $m=\pm d/a$ 排除在外，同时仍需核验 $|m|<d/\lambda_0$。）
+
+::: note 例题 16｜区分“全屏可见总条数”与“中央单缝包络内条数”
+光栅透光缝宽 $a=2.0\,\mathrm{\mu m}$，光栅常数 $d=6.0\,\mathrm{\mu m}$，用波长 $\lambda_0=0.50\,\mathrm{\mu m}$ 的单色光垂直照射，在双侧有限大的平面屏上观察。求：（1）全屏实际可见的主极大谱线总数；（2）单缝中央衍射明纹包络内的主极大谱线总数。
+
+**解答**：
+（1）**全屏计数**：由 $\frac{d}{\lambda_0}=\frac{6.0}{0.50}=12$，有限平面屏要求 $|m|<12$，即候选整数级次为 $m\in\{-11,-10,\ldots,0,\ldots,10,11\}$，共 $23$ 个。
+再查缺级：$\frac{d}{a}=\frac{6.0}{2.0}=3$，缺级级次为 $m=\pm 3,\pm 6,\pm 9,\ldots$ 在 $(-12,12)$ 区间内共有 $m=\pm 3,\pm 6,\pm 9$ 共 $6$ 条缺级。因此全屏实际可见谱线总数为 $23-6=17\,\text{条}$。
+（2）**中央包络内计数**：要求 $|m|<\frac{d}{a}=3$，故仅有 $m=0,\pm 1,\pm 2$，共 **$5\,\text{条}$** 主极大（$m=\pm 3$ 恰好落在第一级单缝暗纹边界上缺级消失）。
 :::
 
-谱线重叠要求 $m_1\lambda_1=m_2\lambda_2$；例如 $2\times600\,\mathrm{nm}=3\times400\,\mathrm{nm}$，二级红光可与三级紫光同向。还要核验该方向能传播且没有缺级。
-
-补充：固定级次的角分散率为 $\mathrm d\theta/\mathrm d\lambda_0=m/(d\cos\theta)$；理想光栅分辨本领 $R_g=\lambda_0/\Delta\lambda_0=|m|N$。色散强调不同波长分开多少，分辨本领还考虑峰有多窄，两者不是同一个量。
-
-### 40. 圆孔与 Rayleigh 判据
-
-直径为 $D_a$ 的理想圆孔形成 Airy 图样。第一暗环的角半径满足
+- **复合光（白光）的谱线重叠**：当入射光包含不同波长 $\lambda_1,\lambda_2$ 时，若第 $m_1$ 级 $\lambda_1$ 与第 $m_2$ 级 $\lambda_2$ 出现在同一衍射角 $\theta$ 方向，则满足：
 
 $$
-\sin\theta_1\approx1.22\frac{\lambda_0}{D_a},
-\qquad \theta_1\approx1.22\frac{\lambda_0}{D_a}
+d\sin\theta=m_1\lambda_1=m_2\lambda_2 \quad\Longrightarrow\quad \frac{m_1}{m_2}=\frac{\lambda_2}{\lambda_1}
 $$
 
-（通常的小角度情形）。焦平面中央明斑半径 $r_A\approx1.22f\lambda_0/D_a$，直径为它的两倍。
+例如可见光中二级红光（$m_1=2,\ \lambda_1=600\,\mathrm{nm}$）与三级紫光（$m_2=3,\ \lambda_2=400\,\mathrm{nm}$）满足 $2\times 600=3\times 400=1200\,\mathrm{nm}$，只要该方向可传播且未缺级，两条谱线就会在屏上同位置重叠。
+- **角色散率与色分辨本领**：固定级次 $m$ 对光栅方程求导，得**角色散率** $D_\theta=\frac{\mathrm d\theta}{\mathrm d\lambda_0}=\frac{m}{d\cos\theta}$（衡量单位波长差张开的角度）；而根据 Rayleigh 判据，光栅恰好能分辨两条相近谱线的**色分辨本领**为 $R_g=\frac{\lambda_0}{\Delta\lambda_{\min}}=|m|N$（其中 $N$ 为光束实际照亮的总刻线数，衡量谱线峰有多细锐）。
 
-Rayleigh 判据将两个等强非相干点源刚好可分辨的角距取为
+### 40. 圆孔衍射 Airy 斑与光学仪器的 Rayleigh 分辨判据
+
+平行光穿过直径为 $D_a$ 的理想圆孔后，在透镜焦平面上形成中央最亮的圆斑——**Airy 斑（艾里斑）**——外围环绕同心明暗环。在小角度近似下，第一暗环对应的**角半径** $\theta_1$ 与焦平面上的**线半径** $r_A$ 为（参见 [OpenStax Vol. 3 §4.5](https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution)）：
 
 $$
-\theta_{\min}\approx1.22\frac{\lambda_0}{D_a}.
+\sin\theta_1\approx\theta_1\approx 1.22\frac{\lambda_0}{D_a}, \qquad r_A\approx 1.22\frac{f\lambda_0}{D_a}
 $$
 
-它是实际点源之间的最小角距，也是单个 Airy 斑的第一暗环角半径，不能多乘 2。物体距仪器 $L$ 时，小角度最小横向间距约为 $s_{\min}=L\theta_{\min}$。[OpenStax：Circular Apertures and Resolution](https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution)
+（注意 $D_a$ 是圆孔**直径**，而公式算出的 $\theta_1$ 和 $r_A$ 是中央亮斑的**角半径**和**线半径**；若问中央亮斑的直径，需乘以 $2$，即 $2.44f\lambda_0/D_a$。）
 
-::: note 例题 17｜放大图像能否代替增大孔径
-$D_a=5.0\,\mathrm{cm}$，$\lambda_0=500\,\mathrm{nm}$，得到 $\theta_{\min}=1.22\times10^{-5}\,\mathrm{rad}$。在 $1.0\,\mathrm{km}$ 处，对应约 $1.22\,\mathrm{cm}$ 的横向间距。
+**Rayleigh（瑞利）空间分辨判据**：对于两个等强非相干的远场点光源，当一个点源的 Airy 斑中心恰好落在另一个点源的 Airy 斑第一级暗环上时，规定这两个点源刚好可分辨。此时两点源对物镜张开的**最小分辨角 $\theta_{\min}$** 恰好等于单个 Airy 斑的第一暗环角半径：
 
-单纯把已有图像放大不会改变这个角分辨极限；增大有效孔径或缩短波长才能改善此理想衍射限制。
+$$
+\theta_{\min}\approx 1.22\frac{\lambda_0}{D_a}, \qquad s_{\min}=L\theta_{\min}\approx 1.22\frac{L\lambda_0}{D_a}
+$$
+
+其中 $s_{\min}$ 为距离物镜 $L$ 远处刚好能分辨的两点间最小横向线间距。
+
+::: note 例题 17｜放大图像能否代替增大物镜孔径？
+望远镜物镜通光孔径直径为 $D_a=5.0\,\mathrm{cm}$，接收波长 $\lambda_0=500\,\mathrm{nm}$ 的光波。求该物镜的最小分辨角 $\theta_{\min}$，以及对距离 $L=1.0\,\mathrm{km}$ 远处的目标所能分辨的最小横向间距 $s_{\min}$。
+
+**解答**：
+最小分辨角与 $1.0\,\mathrm{km}$ 处的最小可分辨线间距分别为：
+
+$$
+\theta_{\min}\approx 1.22\frac{\lambda_0}{D_a}=1.22\times\frac{500\times 10^{-9}}{0.050}=1.22\times 10^{-5}\,\mathrm{rad}
+$$
+
+$$
+s_{\min}=L\theta_{\min}=1000\times 1.22\times 10^{-5}=0.0122\,\mathrm m=1.22\,\mathrm{cm}
+$$
+
+物理辨析：如果两个物点间距小于 $1.22\,\mathrm{cm}$，它们的 Airy 斑在物镜焦面上已经混叠成一团，单纯把后续目镜或数码图像的放大倍数调大（“空放大”）并不能拆分已重叠的衍射斑；只有**增大有效物镜孔径 $D_a$** 或**缩短工作波长 $\lambda_0$**，才能真正突破衍射分辨极限。
 :::
 
-### 41. X 射线与 Bragg：角是从晶面量起的
+### 41. X 射线晶体衍射与 Bragg（布拉格）公式：角是从晶面量起的！
 
-X 射线波长可以与晶面间距同量级，晶体的周期结构能产生明显的衍射方向选择。Bragg 模型比较来自相邻平行晶面的散射波：其中一束多走入射和出射各一段，两段光程差相加得到
+可见光波长（$400\sim 700\,\mathrm{nm}$）远大于固体中的原子间距，无法直接探测晶格；而 X 射线的波长（约 $0.01\sim 1\,\mathrm{nm}$）恰好与晶体内部相邻平行晶面的间距 $d_c$ 处于同一数量级，三维周期性排列的晶格便成为 X 射线的天然立体衍射光栅（参见 [OpenStax Vol. 3 §4.6](https://openstax.org/books/university-physics-volume-3/pages/4-6-x-ray-diffraction)）。
 
-$$
-\Delta L=2d_c\sin\theta_B.
-$$
-
-加强条件为
+在 **Bragg 晶面反射模型**中：
+1. 同一层原子晶面上的各原子散射波在满足镜面反射方向（入射波与晶面夹角等于出射波与晶面夹角，均记为 $\theta_B$）时同相加强；
+2. 相邻两层平行晶面（晶面间距为 $d_c$）反射的两束平行射线之间，下一层射线在晶面间多走了入射段 $d_c\sin\theta_B$ 和出射段 $d_c\sin\theta_B$，总光程差为 $\Delta L=2d_c\sin\theta_B$。令其等于波长的整数倍，即得著名的 **Bragg 公式**：
 
 $$
-2d_c\sin\theta_B=m\lambda_0,
-\qquad m=1,2,3,\ldots
+2d_c\sin\theta_B=m\lambda_0 \qquad (m=1,2,3,\ldots)
 $$
 
-$d_c$ 是晶面间距，**$\theta_B$ 是射线与晶面的夹角**；入射和衍射束的夹角通常为 $2\theta_B$。它与透射光栅中从光栅法线量起的 $\theta$ 不同。[OpenStax：X-Ray Diffraction](https://openstax.org/books/university-physics-volume-3/pages/4-6-x-ray-diffraction)
+![Bragg 晶面与角度定义](/images/physics-ppt-midterm/bragg.svg "Bragg 掠射角 θ_B 是射线与晶面本身的夹角，仪器测量的散射偏转角通常是 2θ_B")
 
-::: note 例题 18｜仪器读数 2θ，代公式时要除以二
-波长 $\lambda_0=0.150\,\mathrm{nm}$ 的 X 射线，一级峰出现在 $2\theta_B=60^\circ$，则
-
-$$
-d_c=\frac{0.150}{2\sin30^\circ}\,\mathrm{nm}=0.150\,\mathrm{nm}.
-$$
-
-若误把 $60^\circ$ 当作 $\theta_B$，就会得到错误的晶面间距。
+::: warning 考场最易失分的角度陷阱
+1. **$\theta_B$ 是掠射角（射线与晶面的夹角）**：在透射光学光栅 $d\sin\theta=m\lambda_0$ 中，$\theta$ 是光线与**光栅法线**的夹角；而在 Bragg 公式 $2d_c\sin\theta_B=m\lambda_0$ 中，**$\theta_B$ 是入射 X 射线与晶面本身的夹角**（与常规法线入射角互余）！
+2. **仪器散射角读数是 $2\theta_B$**：X 射线衍射仪探测的是出射衍射束相对于原始入射束延伸方向的偏转角（散射角），由几何关系可知该偏转角等于 **$2\theta_B$**，代入 Bragg 公式前必须先将散射角除以 $2$。
 :::
 
-**Interpretation:** Bragg 条件是允许方向的几何条件，真实晶体某个反射是否出现还受原子排列的结构因子等影响。入门题未给晶体结构信息时按该条件求解即可，不要把晶面间距直接等同于任何方向的晶格常数。
+::: note 例题 18｜仪器读数 $2\theta_B$ 代入 Bragg 公式前先除以二
+用波长 $\lambda_0=0.150\,\mathrm{nm}$ 的单色 X 射线照射某未知晶体，测得第一级（$m=1$）Bragg 衍射峰对应的散射偏转角为 $2\theta_B=60^\circ$，求该晶面族的晶面间距 $d_c$。
 
-![Bragg 晶面与角度定义](/images/physics-ppt-midterm/bragg.svg "Bragg 角从晶面量起，散射角读数通常是它的两倍")
-
-## 第五篇　偏振：波的方向也参与计算
-
-### 42. 自然光、线偏振与部分偏振
-
-光在各向同性介质中作为横波传播，电场在垂直传播方向的平面内变化；偏振描述这个横向电场的方向规律。
-
-| 光的状态 | 电场方向的规律 | 经过可旋转理想线检偏器 |
-| --- | --- | --- |
-| 自然光 | 统计上无优势方向，可分成两个等强、互不相干的正交分量 | 平均透射强度为入射的一半，转动不变 |
-| 线偏振光 | 沿固定横向直线振动 | 明暗按 $\cos^2$ 变化，正交时消光 |
-| 部分偏振光 | 随机部分之外有一定方向性 | 通常随转角变化，但不完全消光 |
-| 圆偏振光（补充辨析） | 等幅正交分量相差 $\pi/2$，矢量端点画圆 | 透射强度也可不随转角变化 |
-| 椭圆偏振光（补充辨析） | 端点画椭圆，线偏振和圆偏振是特殊情况 | 可随转角变化，一般不完全消光 |
-
-因此仅凭“转动线检偏器，亮度不变”不能唯一确定是自然光，圆偏振也是可能。需要波片等进一步鉴别。[OpenStax：Polarization](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)
-
-**Interpretation:** 纵波只有沿传播方向的位移，不存在同一传播方向下可选择的多个横向振动方向；偏振现象由横向自由度解释。圆、椭圆偏振的类比正对应前面的正交 SHM 合成，不能把“完全偏振光”只当作线偏振光的同义词。
-
-### 43. Malus 定律：每一片都重新定义出射方向
-
-强度为 $I_{\mathrm{in}}$ 的线偏振光，其电场与检偏器透振轴夹角为 $\alpha$。通过投影，场振幅乘 $\cos\alpha$，强度为
+**解答**：
+由 $2\theta_B=60^\circ$ 先折算出晶面掠射角 $\theta_B=30^\circ$，再代入 $m=1$ 的 Bragg 公式：
 
 $$
-I_{\mathrm{out}}=I_{\mathrm{in}}\cos^2\alpha.
+d_c=\frac{m\lambda_0}{2\sin\theta_B}=\frac{1\times 0.150\,\mathrm{nm}}{2\sin 30^\circ}=\frac{0.150\,\mathrm{nm}}{2\times 0.50}=0.150\,\mathrm{nm}
 $$
 
-理想自然光经过第一片偏振片先变为强度 $I_0/2$ 的线偏振光。后续每过一片，出射方向都沿着**当前片**的透振轴：
-
-$$
-I_{\mathrm{final}}=\frac{I_0}{2}
-\prod_{j=2}^{N}\cos^2(\alpha_j-\alpha_{j-1}).
-$$
-
-若入射本来已经是线偏振光，首片也用 Malus 定律，不自动除以 2。半强度来自对自然光的统计平均，不是所有偏振片的固定损耗率。
-
-![三片偏振片逐级投影](/images/physics-ppt-midterm/polarizers.svg "自然光依次过 0°、45°、90°，强度依次为 I₀/2、I₀/4、I₀/8")
-
-对于首末正交的三片，中间片与第一片夹角 $\alpha$：
-
-$$
-I_3=\frac{I_0}{2}\cos^2\alpha\sin^2\alpha
-=\frac{I_0}{8}\sin^2(2\alpha).
-$$
-
-$\alpha=45^\circ$ 时最大，为 $I_0/8$。插入中间片能使本来正交消光的两片组合出现透射，因为中间片改变了接下来入射光的偏振方向。
-
-::: note 例题 19｜检查入射类型和相邻夹角
-自然光依次经过 $0^\circ$、$20^\circ$、$90^\circ$ 三片：
-
-$$
-\frac{I_3}{I_0}=\frac12\cos^220^\circ\cos^270^\circ
-=\frac18\sin^240^\circ\approx0.05165.
-$$
-
-末片比较的是 $90^\circ-20^\circ$，不是直接比较原始的 $0^\circ$。
+若误将 $60^\circ$ 直接当作 $\theta_B$ 代入，就会算出错误的 $0.0866\,\mathrm{nm}$。
 :::
 
-### 44. Brewster 角与玻璃片堆
+---
 
-光从透明非磁介质 $n_1$ 入射到 $n_2$，Brewster 角满足
+## 第五篇　光的偏振：横波矢量投影与界面起偏
 
-$$
-\tan i_B=\frac{n_2}{n_1},
-\qquad i_B+r=90^\circ.
-$$
+### 42. 光的横波性与五种偏振态的鉴别
 
-入射面由入射光线和界面法线确定。$s$ 分量的电场垂直入射面，$p$ 分量平行入射面；在起偏角处 $p$ 反射为零，所以反射光为 $s$ 线偏振，折射光一般仍有两个分量，不自动完全偏振。
+纵波只有沿传播方向的单一振动自由度，绕传播轴旋转具有完全的对称性，因此纵波不存在偏振现象；**偏振是横波独有的标志**。在各向同性介质中传播的电磁波，其电场矢量 $\mathbf E$（光矢量）始终在垂直于传播方向的横截面内振动（参见 [OpenStax Vol. 3 §1.7](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization)）。
 
-::: note 例题 20｜正反方向的起偏角不同
-空气入射玻璃，$n_1=1.00$、$n_2=1.50$，$i_B=\arctan1.50=56.31^\circ$，折射角 $r=33.69^\circ$。
-
-从同种玻璃反向射向空气时，起偏角是 $\arctan(1/1.50)=33.69^\circ$，应从当前入射侧的法线量起。
-:::
-
-玻璃片堆在适当角度连续透射，会较强地削弱 $s$ 分量，使透射光逐渐以 $p$ 分量为主。界面数、材料、角度、吸收与多次反射都会影响效率，不能给所有玻璃套一个固定的反射百分比。
-
-### 45. 补充：双折射和波片怎样连接正交合成
-
-新版纲要的偏振正文以起偏检偏和 Brewster 为主；下面只用于衔接旧笔记与正交合成。各向异性晶体中，两个本征偏振分量可具有不同传播速度，累积相位差。简单波片模型给出
-
-$$
-\delta_w=\frac{2\pi}{\lambda_0}(n_e-n_o)h_w.
-$$
-
-四分之一波片使相位差改变 $\pi/2$，合适方向的线偏振可变成圆或椭圆偏振；半波片使相位差改变 $\pi$，可以旋转线偏振方向。具体快慢轴、传播方向与晶体性质决定符号和有效折射率。[RP Photonics：Waveplates，Rüdiger Paschotta](https://www.rp-photonics.com/waveplates.html)
-
-**Interpretation:** 这段的核心是“把两个正交振动分开传播，再按相位差合成”，无需为阅读正文先掌握完整晶体光学。它是补充，不据此追加教师未说明的考试范围。
-
-## 第六篇　把所有题型接起来
-
-### 46. 三种能量图景必须分开
-
-| 系统 | 动能由什么决定 | 势能由什么决定 | 结论的条件 |
+| 光的偏振态 | 横截面内电场矢量 $\mathbf E$ 的分布与轨迹 | 单纯旋转一片理想线检偏器观察到的透射光强 $I(\alpha)$ | 进一步鉴别方法 |
 | --- | --- | --- | --- |
-| 孤立弹簧振子 | $v^2$ | 自身位移 $x^2$ | 无阻尼时二者互换，总能量恒定 |
-| 单向简谐行波 | 当地 $(\partial_ty)^2$ | 邻点相对形变 $(\partial_xy)^2$ | 理想线性模型中同相、当地相等，微元能量不封闭 |
-| 等幅对向波形成驻波 | 空间、时间因子都参与 | 与动能不同的空间、时间因子 | 周期平均净能流为零，瞬时局部能流通常非零 |
+| **自然光**（非偏振光） | 大量原子随机辐射，横截面上各方向振幅统计均等，任意两个正交分量间无固定相位关系（可分解为两个等强、互不相干的正交分量，各占 $I_0/2$） | **透射光强恒定为 $I_0/2$**，不随检偏器转角变化 | 先垫一片 $\lambda/4$ 波片再转检偏器：因正交分量本不相干，过波片后**光强依然恒定不变** |
+| **线偏振光**（平面偏振光） | 电场矢量始终沿横截面内某一固定直线往复振动 | 按 $I_{\mathrm{in}}\cos^2\alpha$ 变化，每转一周出现**两次最亮、两次完全消光（$I_{\min}=0$）** | 仅靠一片旋转检偏器看到完全消光即可唯一确认 |
+| **部分偏振光** | 自然光基底与偏振光的非相干混合，某一横向方向振动占优势 | 光强随转角在 $I_{\max}$ 与非零最小值 $I_{\min}>0$ 之间周期变化，**有明暗起伏但不消光** | 含非相干自然光基底，无论怎样加 $\lambda/4$ 波片都无法实现完全消光 |
+| **圆偏振光**（补充辨析） | 两个等幅正交相干分量相位相差 $\pm\pi/2$，光矢量大小恒定、端点匀速画圆 | **透射光强也恒定为 $I_0/2$**，仅靠一片线检偏器无法与自然光区分 | 先垫一片 $\lambda/4$ 波片补偿掉 $\pm\pi/2$ 相位差，圆偏振光变为**线偏振光**，再转检偏器即可看到**完全消光** |
+| **椭圆偏振光**（补充辨析） | 两个正交相干分量具有固定相位差，光矢量端点周期性画椭圆 | 光强在 $I_{\max}$ 与 $I_{\min}>0$ 间起伏，外观与部分偏振光相似 | 将 $\lambda/4$ 波片光轴对准椭圆长/短轴，椭圆偏振光被还原为**线偏振光**，再转检偏器可完全消光 |
 
-**Interpretation:** 一个好用的判断是先写模型的能量密度，再代入具体解。直接从“质点位移最大”推断所有波场势能最大，混淆了振子自身的位移与连续介质的形变。
+因此，考场上遇到判断题“一束光透过偏振片，旋转偏振片时透射光强不变，则入射光必为自然光”，答案是**错误**——它既可能是自然光，也可能是圆偏振光！
 
-### 47. 各类光学公式的“相同外形”和不同对象
+### 43. Malus（马吕斯）定律：每一片偏振片都重置出射偏振方向
 
-| 装置或现象 | 几何关系 | 最容易漏的条件 |
+1. **自然光通过第一片理想偏振片（起偏器）**：强度为 $I_0$ 的自然光在所有横向方向上均匀分布，由于 $\langle\cos^2\theta\rangle=1/2$，透过第一片理想偏振片后，**光强减半为 $I_1=\frac{1}{2}I_0$，且出射光变为振动方向沿该片透振轴的线偏振光**（注意：如果入射光原本已经是线偏振光，通过第一片偏振片时直接用 Malus 定律投影，绝不能再机械除以 $2$！）。
+2. **线偏振光通过检偏器（Malus 定律）**：设强度为 $I_{\mathrm{in}}$ 的线偏振光，其电场振动方向与检偏器透振轴夹角为 $\alpha$。电场振幅按矢量投影变为 $E_{\mathrm{out}}=E_{\mathrm{in}}\cos\alpha$，且**透射光的偏振方向被彻底重置到当前偏振片的透振轴方向上**。由于光强正比于振幅平方，透射光强为：
+
+$$
+I_{\mathrm{out}}=I_{\mathrm{in}}\cos^2\alpha
+$$
+
+3. **多片偏振片级联**：当强度为 $I_0$ 的自然光依次垂直穿过透振轴角度为 $\alpha_1,\alpha_2,\ldots,\alpha_N$ 的 $N$ 片理想偏振片时，每过一片都用**当前片与前一片透振轴的相邻夹角 $(\alpha_j-\alpha_{j-1})$** 计算：
+
+$$
+I_{\mathrm{final}}=\frac{1}{2}I_0\prod_{j=2}^N\cos^2(\alpha_j-\alpha_{j-1})
+$$
+
+![三片偏振片逐级投影](/images/physics-ppt-midterm/polarizers.svg "自然光依次穿过 0°、45°、90° 三片偏振片，光强依次变为 I₀/2、I₀/4、I₀/8")
+
+特别地，当首末两片偏振片正交（$\alpha_1=0^\circ,\ \alpha_3=90^\circ$）时，原本透射光强为零；若在它们**中间**插入一片与首片夹角为 $\alpha$ 的偏振片 $P_2$，中间片把电场先投影旋转到 $\alpha$ 方向，再向 $90^\circ$ 末片投影，最终透射光强变为：
+
+$$
+I_3=\frac{1}{2}I_0\cos^2\alpha\cos^2(90^\circ-\alpha)=\frac{1}{2}I_0\cos^2\alpha\sin^2\alpha=\frac{1}{8}I_0\sin^2(2\alpha)
+$$
+
+当 $\alpha=45^\circ$ 时透射光强达到最大值 **$I_{\max}=I_0/8$**。
+
+::: note 例题 19｜多片偏振片级联的相邻夹角计算
+强度为 $I_0$ 的自然光依次垂直穿过透振方向分别为 $0^\circ$、$20^\circ$、$90^\circ$ 的三片理想偏振片，求最終出射光强 $I_3$ 与 $I_0$ 的比值。
+
+**解答**：
+首片（$0^\circ$）将自然光变为强度 $I_0/2$ 的线偏振光；第二片与首片夹角为 $20^\circ-0^\circ=20^\circ$；第三片与**第二片**的相邻夹角为 $90^\circ-20^\circ=70^\circ$（切勿拿第三片直接跟首片 $0^\circ$ 算夹角！）：
+
+$$
+\frac{I_3}{I_0}=\frac{1}{2}\cos^2 20^\circ\cos^2 70^\circ=\frac{1}{2}\cos^2 20^\circ\sin^2 20^\circ=\frac{1}{8}\sin^2 40^\circ\approx 0.05165
+$$
+:::
+
+### 44. Brewster（布儒斯特）角与玻璃片堆
+
+当自然光从透明非磁介质 $n_1$ 斜入射到介质 $n_2$ 的分界面上时，以入射光线与界面法线构成的平面为**入射面**，可将光矢量分解为**垂直于入射面的 $s$ 分量**和**平行于入射面的 $p$ 分量**。当入射角恰好等于 **Brewster 角（起偏角）$i_B$** 时，反射光线与折射光线恰好相互垂直（$i_B+r=90^\circ$），联合折射定律 $n_1\sin i_B=n_2\sin r=n_2\cos i_B$ 立得：
+
+$$
+\tan i_B=\frac{n_2}{n_1}, \qquad i_B+r=90^\circ
+$$
+
+1. **反射光 vs 折射光的偏振状态**：在起偏角 $i_B$ 入射下，$p$ 分量的反射系数严格为零（$100\%$ 透射），因此**反射光中只剩下垂直于入射面的 $s$ 分量，是完全线偏振光**；而折射光中既包含全部透射的 $p$ 分量，又包含大部分未被反射的 $s$ 分量，因此**单次折射光依然是部分偏振光**（绝不是完全线偏振光）。
+2. **玻璃片堆（Pile of Plates）透射起偏**：由于单界面反射的 $s$ 线偏振光能量较弱（普通玻璃一次反射仅占 $s$ 分量的约 $15\%$），工程上将多块平行玻璃片叠成**玻璃片堆**并以 Brewster 角 $i_B$ 入射。光线每穿过一个界面，$p$ 分量都无反射损耗地全透射，而 $s$ 分量则被一次次反射滤除；经过足够多片玻璃连续过滤后，最终从片堆透射出来的光就成为强度较高、电场**平行于入射面（$p$ 偏振）**的近乎完全线偏振光。
+
+::: note 例题 20｜空气与玻璃正反双向入射的 Brewster 起偏角
+（1）光从空气（$n_1=1.00$）射向玻璃（$n_2=1.50$），求起偏角 $i_B$ 与此时对应的折射角 $r$。
+（2）若光从同种玻璃内部（入射介质 $1.50$）反向射向空气（折射介质 $1.00$），起偏角 $i_B'$ 是多少？
+
+**解答**：
+（1）空气射向玻璃时，入射介质在分母：
+
+$$
+i_B=\arctan\left(\frac{1.50}{1.00}\right)\approx 56.31^\circ, \qquad r=90^\circ-56.31^\circ=33.69^\circ
+$$
+
+（2）从玻璃反向射向空气时，当前入射侧为玻璃（分母为 $1.50$），故反向起偏角恰为刚才的折射角：
+
+$$
+i_B'=\arctan\left(\frac{1.00}{1.50}\right)\approx 33.69^\circ
+$$
+:::
+
+### 45. 补充衔接：晶体双折射与波片如何连接正交振动合成
+
+为衔接第 8 节的正交简谐振动合成与第 42 节的圆/椭圆偏振鉴别，简要梳理波片的相位延迟机制：在方解石、石英等各向异性单轴晶体中，偏振方向垂直于主平面的**寻常光（$o$ 光，折射率 $n_o$）**与平行于主平面的**非寻常光（$e$ 光，主折射率 $n_e$）**以不同相速度传播。当光垂直入射到光轴平行于表面的晶片（厚度 $h_w$）时，$o$ 光与 $e$ 光沿同一路径传播而不分开，出射后两正交分量之间累积的附加相位差为（参见 [RP Photonics Waveplates](https://www.rp-photonics.com/waveplates.html)）：
+
+$$
+\delta_w=\frac{2\pi}{\lambda_0}|n_e-n_o|h_w
+$$
+
+- **四分之一波片（$\lambda/4$ 波片）**：使 $|n_e-n_o|h_w=(m+1/4)\lambda_0$，即引入 $\pm\pi/2$ 的相位差，可将与光轴成 $45^\circ$ 入射的线偏振光变为圆偏振光（反之亦可将圆偏振光还原为线偏振光）；
+- **二分之一波片（$\lambda/2$ 波片）**：引入 $\pi$ 的相位差，可将入射角为 $\theta$ 的线偏振光关于光轴镜像翻转 $2\theta$ 角。
+
+---
+
+## 第六篇　跨章综合贯通、易错点清查与闭卷自测
+
+### 46. 三类振动与波动系统的能量图景对照
+
+PPT 纲要特别强调将“孤立振子、单向行波、对向叠加驻波”三者的能量规律放在一起对比，切勿将某一个系统的结论无条件外推到另外两个系统：
+
+| 物理系统 | 动能由什么决定 | 势能由什么决定 | 核心能量转化特征與成立前提 |
+| --- | --- | --- | --- |
+| **孤立无阻尼弹簧振子** | 质点速率平方 $v^2$ | 质点偏离平衡点的**绝对位移平方 $x^2$** | 动能与势能**反相消长**（平衡点动能最大、势能为零；端点势能最大、动能为零），系统总机械能恒定守恒 |
+| **理想单向简谐行波** | 当地质元振速平方 $(\partial_t y)^2$ | 相邻质元的**相对拉伸形变 $(\partial_x y)^2$** | 微元是开放系统；任意微元的动能密度与势能密度**同相变化、时刻相等**（平衡点同时最大，波峰波谷同时为零），能量以波速 $u$ 单向传输 |
+| **等幅反向波叠加驻波** | $\propto\cos^2(kx)\sin^2(\omega t)$（峰值在**波腹**） | $\propto\sin^2(kx)\cos^2(\omega t)$（峰值在**波节**） | 跨波节无能量穿透，全周期平均净能流为零；但每个半波长段内，能量每半个周期在**波腹（动能区）**与**波节（势能区）**之间往返激荡 |
+
+### 47. 九类光学公式的“相似外形”与物理对象辨析
+
+波动光学中到处都是“某几何量等于 $m\lambda_0$ 或 $(m+1/2)\lambda_0$”，下表将九类核心装置的光程差来源、角度定义与附加条件一次对齐：
+
+| 光学装置或现象 | 核心光程差 / 角度公式 | 最容易漏掉的审题条件 |
 | --- | --- | --- |
-| Young 双缝 | $\Delta L\approx dX/D_s$ | 两路初相、介质波长、薄片加程 |
-| 薄膜反射 | $\Delta L_{\mathrm{prop}}=2nh\cos r$ | 两界面的反射相位差 |
-| 劈尖 | $h\approx\alpha X$ | 把厚度间隔换为水平条纹间距 |
-| 牛顿环 | $h\approx h_0+r^2/(2R)$ | 级次、中心间隙、半径与直径 |
-| Michelson | $\Delta(\Delta L)=2\Delta l$ | 光路往返，计数一条对应镜移半波长 |
-| 单缝暗纹 | $a\sin\theta=m\lambda_0$，$m\ne0$ | 中央为亮；副极大不是同一个精确公式 |
-| 光栅主极大 | $d\sin\theta=m\lambda_0$ | 单缝包络缺级、允许角、屏幕范围 |
-| Bragg 极大 | $2d_c\sin\theta_B=m\lambda_0$ | 角从晶面量；仪器常给 $2\theta_B$ |
-| 圆孔分辨 | $\theta_{\min}\approx1.22\lambda_0/D_a$ | 孔径为直径，角为最小点源角距 |
+| **Young 双缝干涉** | $\Delta L\approx\frac{dX}{D_s}=m\lambda_0\ (\text{明})$ | 检查两缝初相是否相同、是否浸入液体（$\lambda_0/n_0$）、单侧插片向插片侧移纹 $(n-1)t$ |
+| **平行薄膜反射干涉** | $\Delta L_{\mathrm{prop}}=2n_2h\cos r$ | 必须先比对 $n_1,n_2,n_3$ 是“中间夹心”（有 $\pi$ 相变）还是“单调阶梯”（无相对 $\pi$ 相变） |
+| **劈尖等厚干涉** | $2nh=m\lambda_0\ (\text{暗}),\ \Delta X=\frac{\lambda_0}{2n\alpha}$ | 相邻条纹对应厚度差恒为 $\Delta h=\frac{\lambda_0}{2n}$，水平间距还需除以楔角 $\alpha$ |
+| **牛顿环等厚干涉** | $h\approx h_0+\frac{r^2}{2R},\ R=\frac{n(D_{m+p}^2-D_m^2)}{4p\lambda_0}$ | 等差的是半径平方 $r^2$（外密内疏）；用直径 $D_m$ 算曲率半径时分母必有因子 $4$；抬起透镜环向内缩 |
+| **Michelson 干涉仪** | $\Delta(\Delta L)=2\Delta l=|\Delta N|\lambda_0$ | 光路往返走双程！镜移 $\lambda_0/2$ 移过一条纹，气室充气光程差变化为 $2(n-1)L$ |
+| **单缝 Fraunhofer 衍射** | $a\sin\theta=\pm m\lambda_0\ (m=1,2,\ldots\text{ 暗纹})$ | $m=0$ 是最宽最亮的中央主极大（全宽 $2f\lambda_0/a$）；奇数半波带 $(m+1/2)\lambda_0$ 只是副极大近似值 |
+| **多缝衍射光栅** | $d\sin\theta=m\lambda_0,\ m_{\mathrm{miss}}=\frac{d}{a}p\ (p\ne 0)$ | $d=a+b$；分清全屏可见级次（$|m|<d/\lambda_0$ 扣缺级）与中央包络内级次（$|m|<d/a$） |
+| **X 射线 Bragg 衍射** | $2d_c\sin\theta_B=m\lambda_0\ (m=1,2,\ldots)$ | $\theta_B$ 是射线与**晶面**的掠射角（非法线角）；仪器散射角读数通常是 $2\theta_B$，代入前先除以 $2$ |
+| **圆孔衍射与 Rayleigh 判据** | $\theta_{\min}\approx 1.22\frac{\lambda_0}{D_a},\ r_A\approx 1.22\frac{f\lambda_0}{D_a}$ | $D_a$ 是圆孔直径；给出的是最小分辨角与 Airy 斑半径（算亮斑直径需乘 $2$） |
 
-同样出现“整数倍波长”，不代表这些公式能互换。必须先回答这个光程差是由两条光路、孔径两端、相邻缝，还是相邻晶面构成。
+### 48. 二十二项考前高频易错点逐条回查
 
-### 48. 考前易错点逐条回查
-
-| 容易出现的写法或判断 | 应如何修正 |
+| 常见错误写法或直觉误判 | 物理实质与正确判断标准 |
 | --- | --- |
-| 角频率就是每秒振动次数 | 每秒次数是 $\nu$；$\omega$ 是每秒相位增量，单位 $\mathrm{rad/s}$ |
-| 一次反正切就能定初相 | 位移、速度符号同时确定象限 |
-| 端点速度为零，所以没有回复力 | 端点回复力与加速度大小最大 |
-| 正交振动相差 $\pi/2$ 一定合成圆 | 还须两个振幅相等 |
-| 拍频等于频差的一半 | 非负包络的拍频等于频差绝对值 |
-| 阻尼后仍只有一个“频率” | 区分 $\omega_0$、$\omega_d$、$\Omega_r$ 和驱动频率 |
-| 欠阻尼一定有非零位移共振峰 | 还须 $\beta<\omega_0/\sqrt2$ |
-| 行波质元向传播方向一起移动 | 质元围绕平衡位置振动，波形传播另算 |
-| 任意波动都有当地动能等于势能 | 这属于特定的单向行波模型，不适用于一般叠加 |
-| 驻波没有任何瞬时能流 | 周期平均净能流为零；当地仍可往返交换 |
-| 两介质反射一定出现理想波节或波腹 | 纯固定端、自由端才是相应理想极限 |
-| 两波程差为整波长就必然加强 | 还须计入源初相、反射相位和偏振 |
-| 相干长度是超过即严格无条纹的开关 | 可见度随光谱与延迟变化，无统一硬截止 |
-| 每个薄膜题都附加 $\lambda_0/2$ | 只看两束之间相对反射相位，可能为零 |
-| 牛顿环半径等间隔 | 等差的是平方半径；外侧更密 |
-| Michelson 镜移一波长通过一条纹 | 法向双程下镜移半波长就通过一条同类条纹 |
-| 单缝奇数半波带给精确明纹位置 | 只是估算，精确副极大来自 $\tan\gamma=\gamma$ |
-| 光栅几何允许级次全都可见 | 还要排缺级，并检查角度与观察范围 |
-| 自然光过每一片都减半 | 只首片按统计平均减半，后面用相邻轴夹角 |
-| 透射亮度不随检偏器转动就一定是自然光 | 圆偏振也可能；需进一步鉴别 |
-| 起偏角是两条光线的夹角 | 从入射侧界面法线量起；反射与折射线在此互相垂直 |
-| Bragg 角就是通常法向入射角 | Bragg 角从晶面量，常与常规法向角互余 |
+| 1. 角频率 $\omega$ 就是每秒全振动的次数 | 每秒全振动次数是频率 $\nu$（$\mathrm{Hz}$）；$\omega=2\pi\nu$ 是每秒走过的相位弧度（$\mathrm{rad/s}$） |
+| 2. 直接按计算器 $\arctan[-v_0/(\omega_0x_0)]$ 就能定出初相 | 单一正切值丢失二、三象限信息；必须同时结合 $\cos\varphi\propto x_0$ 与 $\sin\varphi\propto -v_0$ 的正负号定象限 |
+| 3. 振子在端点处速度为零，所以受力与加速度也为零 | 端点是瞬时折返处，弹簧形变最大，回复力与加速度大小恰处于全周期最大值 $\omega_0^2A$ |
+| 4. 两个正交同频振动相位差为 $\pi/2$ 就一定合成圆 | 相差 $\pm\pi/2$ 只能保证椭圆主轴与坐标轴对齐，还必须满足等振幅 $A_x=A_y$ 才是圆 |
+| 5. 和差化积慢因子是 $\cos\left(\frac{\Delta\omega}{2}t\right)$，所以拍频等于频差的一半 | 物理振幅包络非负（取绝对值），每周期内一正一负两峰各响一次，故拍频严格等于 $|\nu_2-\nu_1|$ |
+| 6. 阻尼振子在受迫振动中只有一个共振频率 | 必须区分无阻尼固有频率 $\omega_0$（速度/功率共振峰）、欠阻尼准频率 $\omega_d=\sqrt{\omega_0^2-\beta^2}$ 与位移共振峰 $\Omega_r=\sqrt{\omega_0^2-2\beta^2}$ |
+| 7. 只要系统欠阻尼（$\beta<\omega_0$），受迫振动就一定有非零位移共振峰 | 出现非零频率位移共振峰要求更严苛的 **$\beta<\omega_0/\sqrt 2$**；在 $\omega_0/\sqrt 2\le\beta<\omega_0$ 内自由振荡虽往复，但受迫位移响应单调下降 |
+| 8. 行波向右传播时，介质质元也跟着波峰向右迁移 | 质元只在各自平衡位置附近作局部往复振动（右行波满足 $v_y=-u\partial_x y$），向右平移的是相位与能量 |
+| 9. 任何波动场中都是微元动能密度等于势能密度 | $\varepsilon_k=\varepsilon_p$ 仅适用于理想单向行波，不适用于驻波或一般多波叠加场 |
+| 10. 驻波中没有任何瞬时能量流动，且波腹处势能最大 | 驻波只是周期平均净能流为零；半波长内能量每半个周期在波腹（纯动能中心）与波节（纯势能中心）间往返交换 |
+| 11. 波在任意两种介质分界面反射都会形成理想的波节或波腹 | 只有理想固定端（全反射波节）与理想自由端（全反射波腹）才是完全驻波极限；一般有限阻抗界面同时存在反射与透射 |
+| 12. 两列相干波的路程差等于 $m\lambda$ 就必然干涉加强 | 必须把波源初相差 $(\varphi_2-\varphi_1)$、反射半波损失与路程差相位合在一起算总相位差 $\Delta\phi$ |
+| 13. 相干长度 $L_c$ 是一个超过即瞬间跳变为零的硬开关 | 相干长度给出的是条纹保持较高对比度的光程差数量级（$L_c\approx\lambda_0^2/\Delta\lambda$），可见度随光程差增大平滑衰减 |
+| 14. 遇到薄膜干涉题一律在 $2n_2h\cos r$ 上加 $\lambda_0/2$ | 当 $n_1<n_2<n_3$ 或 $n_1>n_2>n_3$ 时，上下界面反射相变相同、彼此抵消，相对反射相位差为零，不加 $\lambda_0/2$ |
+| 15. 牛顿环是等间距圆环，且抬高透镜时圆环向外扩张 | 牛顿环是 $r^2$ 等差（外密内疏）；抬高透镜使中心间隙 $h_0$ 增大，同级半径减小，圆环**向中心收缩消失** |
+| 16. Michelson 干涉仪反射镜移动一个波长才移过一条条纹 | 光路往返走双程，反射镜沿法向每移动**半个波长 $\lambda_0/2$**，视场就移过一条同类条纹 |
+| 17. 单缝衍射中奇数半波带 $a\sin\theta=(m+1/2)\lambda_0$ 给出精确副极大 | 奇数半波带只是近似定位，精确副极大由 $\tan\gamma=\gamma$ 决定（如第一副极大在 $1.4303\lambda_0$） |
+| 18. 光栅只要满足 $|m|\le d/\lambda_0$ 的整数级次就全部可见 | 有限平面屏需剔除 $|\theta|=90^\circ$ 的掠射端点（取严格小于 $|m|<d/\lambda_0$），并扣除满足 $m=(d/a)p$ 的缺级级次 |
+| 19. 任何光每穿过一片偏振片光强都减半 | 只有自然光（或圆偏振光）穿过第一片起偏器时按统计平均减半为 $I_0/2$；线偏振光过偏振片一律用 $I_{\mathrm{in}}\cos^2\alpha$ |
+| 20. 三片偏振片级联时，第三片的夹角拿第三片与第一片比 | 每过一片偏振片，出射偏振方向都被重置到该片透振轴上，必须用**相邻两片透振轴的夹角** |
+| 21. 旋转一片线检偏器看到透射亮度不变，入射光就一定是自然光 | 圆偏振光单过旋转线检偏器透射光强也恒为 $I_0/2$，必须加一片 $\lambda/4$ 波片才能区分两者 |
+| 22. Bragg 公式 $2d_c\sin\theta_B=m\lambda_0$ 中的 $\theta_B$ 是法线入射角 | $\theta_B$ 是射线与**晶面**的夹角（掠射角），且衍射仪给出的散射角读数通常是 $2\theta_B$ |
 
-### 49. 原创闭卷自测：先列模型，再打开答案
+---
 
-下面各题为本篇重新设计的练习，用于检查纲要中的解题能力。题干、数值和解析均不据导出中的“历年真题”说法冒充真实考题，也不预判本次试卷权重。
+### 49. 闭卷自测：十六组全范围综合练习与折叠精析
 
-#### 自测 1｜正交初值与动势能
+请先在草稿纸上独立写出模型条件、推导过程与数值结果，再展开折叠框核对解析。
 
-$\omega_0=5.0\,\mathrm{rad/s}$，$x_0=0$、$v_0=-0.20\,\mathrm{m/s}$。写出位移方程，并求动、势能相等时的位移。
+#### 自测 1｜正交初值定解与动势能相等位置
+
+简谐振子固有角频率为 $\omega_0=5.0\,\mathrm{rad/s}$，零时刻位于平衡位置 $x_0=0$，初速度为 $v_0=-0.20\,\mathrm{m/s}$。写出位移随时间变化的振动方程，并求运动过程中动能与势能相等时的位移。
 
 ::: details 展开解析 1
-$A=|v_0|/\omega_0=0.040\,\mathrm m$。$\cos\varphi=0$、$\sin\varphi=1$，故 $\varphi=\pi/2$：$x=0.040\cos(5t+\pi/2)\,\mathrm m$。
+由初值公式得振幅 $A=|v_0|/\omega_0=0.20/5.0=0.040\,\mathrm m$（初始时刻位于平衡位置，但初速度非零，振幅绝不为零）。
+由 $\cos\varphi=x_0/A=0$、$\sin\varphi=-v_0/(\omega_0A)=+1>0$，确定初相 $\varphi=+\pi/2$，故振动方程为：
 
-动、势能相等要求 $x=\pm A/\sqrt2=\pm0.02828\,\mathrm m$。初始点是平衡位置，不代表振幅为零。
+$$
+x(t)=0.040\cos\left(5.0t+\frac{\pi}{2}\right)\,\mathrm m
+$$
+
+动能与势能相等（$E_k=E_p=E/2$）要求 $x=\pm\frac{A}{\sqrt 2}=\pm\frac{0.040}{\sqrt 2}\approx\pm 0.02828\,\mathrm m$。
 :::
 
-#### 自测 2｜合振幅与拍频
+#### 自测 2｜同频正交相量合成与相近频率拍周期
 
-两个同频振动幅值分别为 $3\,\mathrm{mm}$、$4\,\mathrm{mm}$，相差 $\pi/2$，求合振幅。另有两等幅振动频率 $120\,\mathrm{Hz}$、$124\,\mathrm{Hz}$，求拍周期。
+（1）两个同方向、同频率的简谐振动振幅分别为 $3\,\mathrm{mm}$ 与 $4\,\mathrm{mm}$，初相相差 $\pi/2$，求合振幅。
+（2）另有两个同方向等幅简谐振动，频率分别为 $120\,\mathrm{Hz}$ 与 $124\,\mathrm{Hz}$，求合成运动的拍频与拍周期。
 
 ::: details 展开解析 2
-同频合振幅为 $\sqrt{3^2+4^2}=5\,\mathrm{mm}$。第二个问题的拍频为 $4\,\mathrm{Hz}$，拍周期为 $0.25\,\mathrm s$。两者分属同频相量合成与近频振幅调制，不能混用同一恒定合振幅表达式。
+（1）同频正交相量合成：$A=\sqrt{3^2+4^2}=5\,\mathrm{mm}$。
+（2）频率相近的合成为拍，拍频为 $\nu_{\mathrm{beat}}=|124-120|=4\,\mathrm{Hz}$，拍周期为 $T_{\mathrm{beat}}=1/\nu_{\mathrm{beat}}=0.25\,\mathrm s$。注意两问分别属于同频恒定振幅合成与不同频慢包络调制，切勿混用公式。
 :::
 
-#### 自测 3｜阻尼频率与共振峰
+#### 自测 3｜欠阻尼自由振荡判据 vs 受迫位移共振峰判据
 
-$\omega_0=10\,\mathrm{rad/s}$、$\beta=8.0\,\mathrm{s^{-1}}$。系统是否欠阻尼？是否有非零频率的位移共振峰？
+某阻尼振动系统的无阻尼固有角频率为 $\omega_0=10\,\mathrm{rad/s}$，阻尼系数为 $\beta=8.0\,\mathrm{s^{-1}}$。判断该系统是否处于欠阻尼状态？若对其施加简谐驱动力，位移响应曲线是否会出现非零频率的共振峰？
 
 ::: details 展开解析 3
-$8<10$，所以欠阻尼，$\omega_d=\sqrt{100-64}=6.0\,\mathrm{rad/s}$。
-
-但是 $8>10/\sqrt2$，$\omega_0^2-2\beta^2<0$，没有非零频率的位移共振峰。这是“会自由振荡”与“位移响应有共振峰”并不等价的例子。
+因为 $\beta=8.0<\omega_0=10$，系统**处于欠阻尼状态**，自由释放后能以准角频率 $\omega_d=\sqrt{10^2-8.0^2}=6.0\,\mathrm{rad/s}$ 作衰减往复振荡。
+然而，出现非零频率位移共振峰的条件是 $\beta<\frac{\omega_0}{\sqrt 2}\approx 7.071\,\mathrm{s^{-1}}$。由于 $8.0>7.071$（即 $\omega_0^2-2\beta^2=100-128=-28<0$），受迫振动的稳态位移振幅随驱动频率 $\Omega$ 增大单调递减，**不存在非零频率的位移共振峰**。这清晰展示了“能自由往复振荡”与“有受迫位移共振峰”具有不同的阻尼阈值。
 :::
 
-#### 自测 4｜由波函数读传播和运动
+#### 自测 4｜由波函数判别传播方向、波速与质元速度正负
 
-$y=0.020\cos(8\pi t+2\pi x-\pi/3)\,\mathrm m$，$x$ 以米计。求传播方向、波速，以及原点零时刻的速度正负。
+一列简谐横波的波函数为 $y(x,t)=0.020\cos(8\pi t+2\pi x-\pi/3)\,\mathrm m$（$x$ 以 $\mathrm m$ 计，$t$ 以 $\mathrm s$ 计）。求该波的传播方向、波速 $u$，以及零时刻原点 $x=0$ 处质元的振动速度。
 
 ::: details 展开解析 4
-时间项与空间项同号，向左传播。$\omega=8\pi$、$k=2\pi$，故波速大小 $u=4.0\,\mathrm{m/s}$。
+时间项 $+8\pi t$ 与空间项 $+2\pi x$ 同号，故波沿 **$-x$ 方向（向左）** 传播。
+由 $\omega=8\pi\,\mathrm{rad/s}$、$k=2\pi\,\mathrm{rad/m}$，得波速大小 $u=\omega/k=4.0\,\mathrm{m/s}$。
+对时间求偏导得原点在 $t=0$ 时的质元振动速度：
 
-$v_y(0,0)=-0.020(8\pi)\sin(-\pi/3)>0$，大小约 $0.4353\,\mathrm{m/s}$。波向左并不妨碍此处质元此刻向上。
+$$
+v_y(0,0)=-0.020\times 8\pi\sin\left(-\frac{\pi}{3}\right)=+0.080\sqrt 3\pi\approx +0.4353\,\mathrm{m/s}>0
+$$
+
+可见波形向左传播与原点处质元此刻向上运动互不矛盾。
 :::
 
-#### 自测 5｜空间衰减和声强级
+#### 自测 5｜球面声波空间衰减与声强级（dB）计算
 
-无吸收点声源在某处产生 $I=10^{-6}\,\mathrm{W/m^2}$，求声强级。若距离增大为原来十倍，新声强级是多少？
+无吸收介质中的各向同性点声源在某观察点处产生的声强为 $I_1=10^{-6}\,\mathrm{W/m^2}$，求该处的声强级 $L_{I1}$。若观察点到声源的距离增大为原来的 $10$ 倍，新的声强级 $L_{I2}$ 是多少？
 
 ::: details 展开解析 5
-初始 $L_I=10\log_{10}(10^6)=60\,\mathrm{dB}$。距离十倍，声强降为百分之一，下降 $20\,\mathrm{dB}$，所以是 $40\,\mathrm{dB}$。注意反平方的是强度，不是振幅。
+初始声强级为：
+
+$$
+L_{I1}=10\log_{10}\!\left(\frac{10^{-6}}{10^{-12}}\right)=10\log_{10}(10^6)=60\,\mathrm{dB}
+$$
+
+距离增大为原来的 $10$ 倍时，球面波声强按距离平方反比降为原来的 $1/100$（即 $I_2=10^{-8}\,\mathrm{W/m^2}$），声强级下降 $10\log_{10}(100)=20\,\mathrm{dB}$，因此新声强级为 $L_{I2}=60-20=40\,\mathrm{dB}$。
 :::
 
-#### 自测 6｜不同初相的干涉
+#### 自测 6｜反相波源加半波长路程差的干涉结果
 
-两波在观察点分振幅相等，波长 $1.20\,\mathrm m$，源初相差 $\varphi_2-\varphi_1=\pi$，路程差 $r_2-r_1=0.60\,\mathrm m$。该点是加强还是完全相消？
+两列相干机械波传到观察点 $P$ 的分振幅相等，波长为 $\lambda=1.20\,\mathrm m$。已知两波源初相相差 $\varphi_2-\varphi_1=\pi$（反相），到 $P$ 点的几何路程差为 $r_2-r_1=0.60\,\mathrm m$。判断 $P$ 点是干涉加强还是完全相消？
 
 ::: details 展开解析 6
-$\Delta\phi=\pi-2\pi(0.60/1.20)=0$，所以加强；合振幅为单束的两倍。半波长的传播相位差补偿了源的反相，不能只看路程差。
+计算抵达 $P$ 点的总相位差：
+
+$$
+\Delta\phi=(\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1)=\pi-\frac{2\pi}{1.20}\times 0.60=\pi-\pi=0
+$$
+
+半个波长的传播滞后恰好抵消了波源本身的反相，两波在 $P$ 点同相相遇，因此是**干涉加强**（合振幅为单束波振幅的 $2$ 倍）。
 :::
 
-#### 自测 7｜驻波节点和模态
+#### 自测 7｜驻波节点间距与两端固定弦的模态阶数
 
-$y=0.040\sin(4\pi x)\cos(40\pi t)\,\mathrm m$。求相邻波节间距；若弦两端固定在 $x=0$ 和 $x=1.0\,\mathrm m$，是第几模态？
+驻波方程为 $y(x,t)=0.040\sin(4\pi x)\cos(40\pi t)\,\mathrm m$（$x$ 以 $\mathrm m$ 计）。求相邻两波节的间距；若该驻波形成在两端固定于 $x=0$ 和 $x=1.0\,\mathrm m$ 的弦上，它属于第几谐波模态？
 
 ::: details 展开解析 7
-$k=4\pi$，$\lambda=0.50\,\mathrm m$，相邻波节间距 $0.25\,\mathrm m$。$L=n\lambda/2$ 给出 $n=4$，共有四个波腹、五个波节（含两端）。当地最大振幅并不处处为 $0.040\,\mathrm m$，而是 $0.040|\sin4\pi x|$。
+由角波数 $k=4\pi\,\mathrm{rad/m}$ 得波长 $\lambda=2\pi/k=0.50\,\mathrm m$，故相邻波节间距为 $\lambda/2=0.25\,\mathrm m$。
+弦长 $L=1.0\,\mathrm m$，由 $L=n(\lambda/2)$ 解得 $n=1.0/0.25=4$，属于**第四谐波模态（$n=4$）**，全弦共有 $4$ 个波腹、$5$ 个波节（含两端固定点）。注意各点的当地振幅为 $0.040|\sin(4\pi x)|\,\mathrm m$，仅在波腹处才达到 $0.040\,\mathrm m$。
 :::
 
-#### 自测 8｜超声回波反演
+#### 自测 8｜超声回波双程频移反演目标速率
 
-静止发射器发出 $30.0\,\mathrm{kHz}$ 超声，迎面目标回波为 $33.0\,\mathrm{kHz}$，声速 $336\,\mathrm{m/s}$。求目标速率。
+静止发射器发出频率为 $\nu_0=30.0\,\mathrm{kHz}$ 的超声波，照射迎面驶来的目标后测得反射回波频率为 $\nu_{\mathrm{echo}}=33.0\,\mathrm{kHz}$。已知介质中声速为 $u=336\,\mathrm{m/s}$，求目标的运动速率 $v$。
 
 ::: details 展开解析 8
-双次频移给 $v=336(33-30)/(33+30)=16.0\,\mathrm{m/s}$。只算运动接收者会得到不同错误结果；目标反射时还扮演运动波源。
+目标先后充当运动接收者与运动波源，代入双程回波测速公式：
+
+$$
+v=u\frac{\nu_{\mathrm{echo}}-\nu_0}{\nu_{\mathrm{echo}}+\nu_0}=336\times\frac{33.0-30.0}{33.0+30.0}=336\times\frac{3.0}{63.0}=16.0\,\mathrm{m/s}
+$$
 :::
 
-#### 自测 9｜双缝薄片与浸液
+#### 自测 9｜Young 双缝单侧插片移纹 vs 整体浸液缩放
 
-空气中双缝某波长的条纹间距为 $2.0\,\mathrm{mm}$。给一缝加薄片，新增光程为三个真空波长。求原零级条纹移动量及方向。另将无薄片装置整体浸入 $n=4/3$ 的介质，间距变成多少？
+空气中 Young 双缝对某单色光的相邻条纹间距为 $\Delta X=2.0\,\mathrm{mm}$。
+（1）若在其中一条缝后插入均匀透明薄片，使该路光程刚好增加 $3\lambda_0$，求原零级明纹的移动距离、移动方向及此时的条纹间距。
+（2）撤去薄片，将整套双缝装置浸入折射率 $n_0=4/3$ 的液体中，条纹间距变为多少？
 
 ::: details 展开解析 9
-均匀薄片移过三条纹，原零级明纹向该缝移动 $6.0\,\mathrm{mm}$，间距保持 $2.0\,\mathrm{mm}$。整体浸液是另一种操作，波长缩小，间距变为 $2.0/(4/3)=1.5\,\mathrm{mm}$。
+（1）单侧插入均匀薄片不改变条纹间距，仍为 **$2.0\,\mathrm{mm}$**；光程增加 $3\lambda_0$ 使整套条纹移过 $3$ 条，原零级明纹**朝插入薄片的那条缝一侧**平移 $3\times 2.0=6.0\,\mathrm{mm}$。
+（2）撤去薄片整体浸入 $n_0=4/3$ 液体后，液体中波长缩短为原来的 $3/4$，条纹间距缩小为 $\Delta X'=\frac{\Delta X}{n_0}=\frac{2.0}{4/3}=1.5\,\mathrm{mm}$。
 :::
 
-#### 自测 10｜薄膜到底该用哪一行条件
+#### 自测 10｜单调阶梯型增透膜的相位条件与振幅匹配检验
 
-空气—膜—玻璃的折射率依次为 $1.00,1.25,1.60$，法向照射，设计波长 $500\,\mathrm{nm}$。求反射相消的最薄正厚度，并判断能否仅凭该厚度宣称完全消反。
+空气—薄膜—玻璃的折射率依次为 $n_1=1.00,\ n_2=1.25,\ n_3=1.60$，设计波长 $\lambda_0=500\,\mathrm{nm}$ 的单色光垂直入射。求使反射光干涉相消的最薄正膜厚 $h_{\min}$，并判断该膜厚下反射光能否完全抵消为零。
 
 ::: details 展开解析 10
-两次反射均从低折射率到高折射率，彼此反射相位差为零。相消要求 $2nh=\lambda_0/2$，故 $h=100\,\mathrm{nm}$。
+由于 $1.00<1.25<1.60$ 呈单调递增，上下两界面反射均发生半波损失，相对反射相位差为零。反射相消要求 $2n_2h=(m+1/2)\lambda_0$，取 $m=0$ 得最薄正厚度：
 
-完全消反还须 $n^2=n_1n_3$；这里 $1.25^2=1.5625\ne1.60$，因此相位条件满足，但不能宣称反射严格为零。
+$$
+h_{\min}=\frac{\lambda_0}{4n_2}=\frac{500}{4\times 1.25}=100\,\mathrm{nm}
+$$
+
+完全零反射还需满足振幅匹配条件 $n_2^2=n_1n_3$；此处 $n_2^2=1.25^2=1.5625\ne 1.00\times 1.60=1.60$，因此两束反射光虽然严格反相，但振幅略有差异，反射率大幅降低而不严格为零。
 :::
 
-#### 自测 11｜劈尖与牛顿环的变化
+#### 自测 11｜劈尖注液变密与牛顿环抬升缩环
 
-某空气劈尖的相邻暗纹间距为 $0.60\,\mathrm{mm}$，夹角不变，将间隙填入 $n=1.50$ 的液体。新间距多少？另一个空气牛顿环装置若缓慢抬起透镜，同级暗环向外还是向内？
+（1）某空气劈尖的相邻暗纹间距为 $0.60\,\mathrm{mm}$，保持劈尖夹角不变，在间隙内注满折射率 $n=1.50$ 的透明液体，新条纹间距是多少？
+（2）在空气牛顿环实验中，若将平凸透镜缓慢向上抬起，同一级暗环是向外扩张还是向中心收缩？
 
 ::: details 展开解析 11
-间距与 $n$ 成反比，新间距为 $0.40\,\mathrm{mm}$。牛顿环抬起时中心间隙增加；为满足同级所需厚度，环半径减小，向内收缩。此处区分的是两种几何装置。
+（1）劈尖条纹间距 $\Delta X=\frac{\lambda_0}{2n\alpha}$ 与薄层折射率 $n$ 成反比，注液后新间距为 $0.60/1.50=0.40\,\mathrm{mm}$。
+（2）牛顿环向上抬起透镜时，中心间隙 $h_0$ 增大；为维持同一级暗环所需的固定膜厚，该环必须移向曲率半径中心，故半径减小，**向中心收缩**。
 :::
 
-#### 自测 12｜Michelson 与相干长度
+#### 自测 12｜Michelson 镜移计数与相干长度判别
 
-用 $600\,\mathrm{nm}$ 光，镜面沿法向移动 $9.0\,\mu\mathrm m$，有多少条同类条纹通过？如果相干长度约为 $0.50\,\mathrm{mm}$，两臂几何长度差为 $1.0\,\mathrm{mm}$，能否预期高对比条纹？
+在 Michelson 干涉仪中用 $\lambda_0=600\,\mathrm{nm}$ 的单色光照明，将一面反射镜沿法向平移 $\Delta l=9.0\,\mathrm{\mu m}$，视场中移过多少条同类条纹？若该光源的相干长度约为 $L_c\approx 0.50\,\mathrm{mm}$，而两臂当前的几何长度差为 $1.0\,\mathrm{mm}$，此时能否看到高对比度的条纹？
 
 ::: details 展开解析 12
-条纹数 $N=2\times9.0/0.600=30$。两臂光程差约 $2.0\,\mathrm{mm}$，远超 $0.50\,\mathrm{mm}$ 的相干长度量级，通常不应预期高对比条纹。移动条纹数反映变化量，相干要求关注绝对光程差，两者不同。
+移过的条纹数为 $|\Delta N|=\frac{2\Delta l}{\lambda_0}=\frac{2\times 9.0\,\mathrm{\mu m}}{0.60\,\mathrm{\mu m}}=30\,\text{条}$。
+当两臂几何长度差为 $1.0\,\mathrm{mm}$ 时，往返总光程差为 $\Delta L=2\times 1.0=2.0\,\mathrm{mm}$，远超相干长度 $L_c\approx 0.50\,\mathrm{mm}$，因此不能看到高对比度条纹（移动条纹数只反映相对变化量，能否看清条纹则受制于绝对光程差与相干长度的比较）。
 :::
 
-#### 自测 13｜单缝与光栅计数
+#### 自测 13｜单缝中央包络内的光栅主极大与分式缺级
 
-$a=3.0\,\mu\mathrm m$、$d=7.5\,\mu\mathrm m$、$\lambda_0=0.50\,\mu\mathrm m$。中央单缝包络内有几个光栅主极大？哪些非零级次会缺级？
+某衍射光栅的透光缝宽为 $a=3.0\,\mathrm{\mu m}$、光栅常数为 $d=7.5\,\mathrm{\mu m}$，用 $\lambda_0=0.50\,\mathrm{\mu m}$ 的单色光垂直照射。求单缝衍射中央明纹包络内包含几个光栅主极大？该光栅有哪些非零级次会发生缺级？
 
 ::: details 展开解析 13
-中央包络要求 $|m|<d/a=2.5$，所以 $m=0,\pm1,\pm2$，共五条，均满足角度可传播。
-
-$d/a=5/2$，最简有理数关系给缺级 $m=\pm5,\pm10,\ldots$，不是“第 2.5 级”。单缝一阶暗纹是 $a\sin\theta=\lambda_0$，不要与这些光栅级次混称。
+光栅常数与缝宽之比为最简分数 $\frac{d}{a}=\frac{7.5}{3.0}=\frac{5}{2}=2.5$。
+单缝中央包络内要求 $|m|<\frac{d}{a}=2.5$，故包含 $m=0,\pm 1,\pm 2$ 共 **$5\,\text{个}$** 光栅主极大（且均满足 $|m|<d/\lambda_0=15$）。
+由缺级关系 $m=\frac{d}{a}p=\frac{5}{2}p\ (p=\pm 1,\pm 2,\ldots)$，要使 $m$ 为整数，单缝暗纹级次 $p$ 必须取偶数 $p=\pm 2,\pm 4,\ldots$，因此缺级级次为 **$m=\pm 5,\pm 10,\ldots$**（不存在所谓“第 $2.5$ 级主极大”）。
 :::
 
-#### 自测 14｜圆孔与 Bragg 角
+#### 自测 14｜圆孔分辨角缩放与 X 射线 Bragg 衍射角
 
-圆孔直径翻倍、波长不变，最小分辨角如何变化？X 射线 $\lambda_0=0.20\,\mathrm{nm}$，某晶面间距 $d_c=0.20\,\mathrm{nm}$，一级 Bragg 峰的 $\theta_B$ 和 $2\theta_B$ 各多少？
+（1）保持波长不变，将望远镜圆孔物镜直径翻倍，最小分辨角 $\theta_{\min}$ 如何变化？
+（2）用波长 $\lambda_0=0.20\,\mathrm{nm}$ 的 X 射线照射晶面间距 $d_c=0.20\,\mathrm{nm}$ 的晶体，求第一级（$m=1$）Bragg 衍射峰对应的晶面掠射角 $\theta_B$ 与仪器散射角 $2\theta_B$。
 
 ::: details 展开解析 14
-最小分辨角减半。Bragg 条件给 $\sin\theta_B=\lambda_0/(2d_c)=1/2$，所以 $\theta_B=30^\circ$，仪器散射角读数为 $60^\circ$。
+（1）由 $\theta_{\min}\approx 1.22\lambda_0/D_a$ 可知，圆孔直径 $D_a$ 翻倍时，最小分辨角**减半**（空间分辨本领提高一倍）。
+（2）由 Bragg 公式 $2d_c\sin\theta_B=m\lambda_0$ 得 $\sin\theta_B=\frac{1\times 0.20}{2\times 0.20}=\frac{1}{2}$，故晶面掠射角为 $\theta_B=30^\circ$，仪器散射角读数为 $2\theta_B=60^\circ$。
 :::
 
-#### 自测 15｜偏振片顺序
+#### 自测 15｜偏振片排列顺序对出射光强的决定性影响
 
-自然光先过 $0^\circ$，再过 $60^\circ$，最后过 $90^\circ$ 的理想偏振片。出射强度是多少？若最后一片移到中间，结果如何？
+强度为 $I_0$ 的自然光依次垂直穿过透振轴方向为 $0^\circ\to 60^\circ\to 90^\circ$ 的三片理想偏振片，求出射光强。若将最后一片 $90^\circ$ 偏振片移到中间，变成 $0^\circ\to 90^\circ\to 60^\circ$，出射光强又为多少？
 
 ::: details 展开解析 15
-原顺序为 $I=(I_0/2)\cos^260^\circ\cos^230^\circ=3I_0/32$。改成 $0^\circ\to90^\circ\to60^\circ$ 时，第二片已经完全消光，末片不能恢复光强，因此输出为零。
+原顺序 $0^\circ\to 60^\circ\to 90^\circ$ 下，相邻夹角依次为 $60^\circ$ 和 $30^\circ$：
+
+$$
+I_{\mathrm{out}}=\frac{1}{2}I_0\cos^2 60^\circ\cos^2 30^\circ=\frac{1}{2}I_0\times\frac{1}{4}\times\frac{3}{4}=\frac{3}{32}I_0
+$$
+
+若改为 $0^\circ\to 90^\circ\to 60^\circ$，前两片透振轴相差 $90^\circ$ 正交，在第二片出口处光强已经完全消光归零（$I_2=0$），后面再放第三片偏振片不可能无中生有恢复光强，故最终出射光强为 **$0$**。
 :::
 
-#### 自测 16｜Brewster 与概念解释
+#### 自测 16｜Brewster 起偏角折射率反演与偏振态鉴别
 
-从空气以 $i_B=60^\circ$ 入射某透明介质，其折射率是多少？反射光电场相对于入射面是什么方向？为何旋转检偏器亮度不变还不能唯一认定自然光？
+一束自然光从空气以 $i_B=60^\circ$ 的 Brewster 起偏角射向某透明介质表面，求该介质的折射率 $n$，并指出反射光的电场振动方向。为什么仅凭“旋转一片线检偏器看到透射光强不变”还不能断定被测光一定是自然光？
 
 ::: details 展开解析 16
-$n=\tan60^\circ=\sqrt3\approx1.732$，反射光为 $s$ 线偏振，电场垂直入射面。圆偏振光通过旋转线检偏器也保持恒定平均透射强度，因此至少需要额外的偏振鉴别步骤。
+由 Brewster 定律 $\tan i_B=n/1.00$，得介质折射率 $n=\tan 60^\circ=\sqrt 3\approx 1.732$；此时反射光为电场振动方向**垂直于入射面**（$s$ 偏振）的完全线偏振光。
+因为**圆偏振光**的正交分量振幅相等且相差 $\pm\pi/2$，单独通过旋转线检偏器时平均透射光强也恒定为 $I_0/2$；必须先让光穿过一片四分之一波片再转检偏器，才能将圆偏振光与自然光区分开。
 :::
 
-### 50. 学完后的范围验收
+---
 
-把下面每行当作一个闭卷复述任务。能清楚讲出前提、画出必要图像，并独立完成对应计算，才算把这一块复习到位。
+### 50. PPT 复习纲要逐项验收清单
 
-| 对照最新纲要 | 本文入口 | 验收任务 |
+将下表每一行当作一个闭卷复述任务：能脱离讲义写出前提条件、画出物理示意图并独立推演对应公式，即代表该模块全面过关。
+
+| PPT 复习纲要章节 | 本文对应小节 | 闭卷验收核心任务 |
 | --- | --- | --- |
-| §2.1–2.3 SHM、旋转矢量与能量 | 第一篇 1–5 | 由受力/初值写方程，数相位转角，解释能量周期 |
-| §2.4 四类振动合成 | 第一篇 6–8 | 求合振幅、拍频、正交轨迹和共同周期 |
-| §2.5 阻尼、受迫与共振 | 第一篇 9–10 | 判断阻尼类型，区分频率，给出非零位移峰条件 |
-| §3.1 波函数与图像 | 第二篇 11–14 | 延迟法建方程，图像判断传播与质元速度 |
-| §3.2 行波能量、球面波、声强级 | 第二篇 15–16 | 解释当地动势能同相，计算功率、距离衰减和 dB |
-| §3.3 相干叠加 | 第二篇 17 | 用源初相与路程差共同判极值 |
-| §3.4 驻波、半波损失、模态 | 第二篇 18–20 | 节腹位置与相位、边界模态、平均与瞬时能流 |
-| §3.5 Doppler、光频移、超声速 | 第二篇 21–22 | 单次频移、两次回波、介质与真空模型边界 |
-| §4.1 相干、光程、相干长度 | 第三篇 23–25 | 分波面/分振幅，时间相干与空间相干辨析 |
-| §4.2 双缝、薄片、Lloyd 镜 | 第三篇 26–27 | 算位置和间距，画出移纹方向，解释反射相位 |
-| §4.3 薄膜、劈尖、牛顿环、Michelson | 第三篇 28–32 | 从两束光路推出厚度/位移/折射率，判断动态条纹 |
-| §4.4 单缝与半波带 | 第四篇 34–36 | 暗纹、近似副极大、中央全宽及平移条件 |
-| §4.5 光栅与缺级、谱线重叠 | 第四篇 37–39 | 分清包络，列允许整数级次，再排除缺级 |
-| §4.6 圆孔分辨 | 第四篇 40 | 区分角半径、角直径、最小分辨角 |
-| §4.7 偏振、Malus、Brewster | 第五篇 42–44 | 逐片跟踪强度和方向，辨反射与透射偏振 |
-| §4.8 Bragg 衍射 | 第四篇 41 | 从晶面量角，由峰位求晶面间距 |
-| §6 五组综合讨论 | 第二篇 15、18–19；第三篇 33；第四篇 37、41；第五篇 42 | 解释振子与行波能量、驻波局部交换、扩展光源、双缝并合、横波偏振与 Bragg 几何 |
-| §7 术语表 | 全文符号表、各节定义、本篇回查 | 每个公式说清变量、单位、使用条件 |
+| **§2.1–2.3** SHM 判据、旋转矢量与能量 | 第一篇 1–5 | 由净回复力或初值 $(x_0,v_0)$ 写振动方程；用旋转矢量算最短历时；说明能量周期 $T/2$ 与 $4$ 个等能点 |
+| **§2.4** 四类振动的合成 | 第一篇 6–8 | 计算同频相量合振幅、拍频 $|\nu_2-\nu_1|$、正交合成椭圆旋向及 Lissajous 公共周期 |
+| **§2.5** 阻尼、受迫振动与共振 | 第一篇 9–10 | 推导黏滞小球 $\beta=\frac{9\eta}{4\rho_sr^2}$；区分振幅与能量衰减率；辨析 $\omega_0,\omega_d,\Omega_r$ 及 $\beta<\omega_0/\sqrt 2$ |
+| **§3.1** 波的产生、波函数与两类图像 | 第二篇 11–14 | 用传播延迟法写左右行波方程；由波形图斜率法则 $\partial_t y=\mp u\partial_x y$ 判质元速度方向 |
+| **§3.2** 行波能量、球面波与声强级 | 第二篇 15–16 | 证明单向行波 $\varepsilon_k=\varepsilon_p$ 同相最大；计算球面波 $1/r^2$ 衰减、声强级 $\mathrm{dB}$ 与非相干声源叠加 |
+| **§3.3** 波的相干叠加与干涉 | 第二篇 17 | 将波源初相差与波程差联立为总相位差 $\Delta\phi$ 判定空间极值 |
+| **§3.4** 驻波、半波损失与简正模态 | 第二篇 18–20 | 写出节腹位置与分段相位；解释波腹纯动能、波节纯势能及半波长内瞬时能流；算弦驻波模态 |
+| **§3.5** Doppler 效应、光频移与马赫锥 | 第二篇 21–22 | 推导声波单程与回波双程测速公式；写出真空光相对论 Doppler 公式与超声速马赫锥 $\sin\mu_M=1/M$ |
+| **§4.1** 相干条件、光程与相干长度 | 第三篇 23–25 | 区分分波面法与分振幅法；由谱宽 $\Delta\lambda$ 估算相干长度 $L_c\approx\lambda_0^2/\Delta\lambda$ 及可见度 $V$ |
+| **§4.2** Young 双缝、插片移纹与 Lloyd 镜 | 第三篇 26–27 | 计算条纹间距、浸液缩放、插片移纹方向与条数；解释 Lloyd 镜接触处为何是暗纹 |
+| **§4.3** 薄膜、劈尖、牛顿环与 Michelson | 第三篇 28–32 | 判别两界面相对反射相变；算增透膜厚度、劈尖平面度凹凸、牛顿环直径平方差及 Michelson 双程镜移 |
+| **§4.4** 单缝 Fraunhofer 衍射与半波带 | 第四篇 34–36 | 解释偶数半波带精确暗纹与奇数半波带近似副极大；算中央亮纹全宽 $2f\lambda_0/a$ 及平移不变性 |
+| **§4.5** 光栅方程、缺级与谱线重叠 | 第四篇 37–39 | 证明双缝并合 $d\to a$ 极限；分别统计全屏可见谱线数与中央包络内谱线数；算复合光谱线重叠 |
+| **§4.6** 圆孔衍射与 Rayleigh 判据 | 第四篇 40 | 区分 Airy 斑角半径、线直径与最小分辨角 $\theta_{\min}\approx 1.22\lambda_0/D_a$ |
+| **§4.7** 光的偏振、Malus 定律与 Brewster 角 | 第五篇 42–44 | 鉴别五种偏振态；按相邻夹角算多片级联光强；区分 Brewster 角下反射光（$s$ 完全偏振）与玻璃片堆透射光 |
+| **§4.8** X 射线晶体 Bragg 衍射 | 第四篇 41 | 从晶面量取掠射角 $\theta_B$，将仪器散射角 $2\theta_B$ 除以 $2$ 代入 $2d_c\sin\theta_B=m\lambda_0$ |
+| **§6** 五组跨章深度辨析 | 第二篇 15、19；第三篇 33；第四篇 37、41；第五篇 42 | 阐明振子/行波/驻波能量差异、扩展光源空间相干条件 $d\Delta\alpha\ll\lambda_0$、双缝并合及横波偏振机制 |
 
-如果时间紧，可以先做自测题定位薄弱处，再回读相应章节。单纯浏览答案很容易产生熟悉感；能自己画图、定方向、写出带条件的第一条方程，才是可以迁移到新题目的理解。
+## 参考资料与延伸阅读
 
-## 材料与公开核查说明
+- **机械振动与机械波**：[OpenStax University Physics Volume 1, Chapters 15–17](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion)（涵盖简谐运动、阻尼与受迫振动、行波能量、声强级、驻波、声波 Doppler 效应与马赫锥）
+- **波动光学（干涉、衍射与偏振）**：[OpenStax University Physics Volume 3, Chapters 1, 3, 4, 5](https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference)（涵盖偏振、薄膜干涉、Michelson 干涉仪、单缝衍射积分、光栅、圆孔分辨极限、X 射线 Bragg 衍射与光 Doppler 效应）
+- **相干性与专题物理讲义**：[UNSW: Coherence Length](https://www.animations.physics.unsw.edu.au/jw/light/coherence-length.html)、[TU Delft: Interference and Coherence](https://interactivetextbooks.tudelft.nl/tn2421/content/Chap5_Interference/InterferenceCoherence_2022_01Clean.html)、[University of St Andrews: Thin-Film & Michelson Interference](https://www.st-andrews.ac.uk/~bds2/optics/lec12.html)、[RP Photonics: Waveplates](https://www.rp-photonics.com/waveplates.html)
 
-范围来源为 2026 年 11 月 15 日更新的 NotebookLM 导出《大学物理（下）期中考试核心大纲与全景学习指南》。导出中关于命题逻辑与真题来源的描述没有附可核查的历年试卷或题型统计，因此本文不将其写成确定的考试预测；自测与例题均重新编写。
-
-正文已在相应位置链接公开教材与大学课程材料，用于核查基础模型、相位条件和公式边界。本文没有复制课件段落、教材例题或真实试题。范围按用户提供的 PPT 纲要逐项覆盖；公式推导和带 **Interpretation:** 标记的解释为本次整理，不等同于教师原话。
-
-光 Doppler 与马赫锥的模型边界另参见 [OpenStax：Doppler Effect for Light](https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light) 和 [OpenStax：Shock Waves](https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves)。
-
-[^scope]: 本文依据这版 PPT 复习纲要覆盖考点；目前可访问的是 NotebookLM 导出，未直接获得教师原始课件与考试通知，因而不会把未知的实际出题范围或权重写成已核实事实。旧版文章仍可作为补充阅读：[[大学物理（下）期中复习：从机械振动到波动光学]]。
-[^reflection]: “半波损失”是相位差为 $\pi$ 的记忆方式，不表示波真的少传播了半个波长或损失了一半能量。还要区分弦位移反射与声压反射，二者不能不分变量地套同一口诀。
+[^scope]: 本文对照《大学物理（下）期中考试核心大纲与全景学习指南》（PPT 复习纲要）编写，与站内前一篇按章节教材梳理的提纲互为补充阅读：[[大学物理（下）期中复习：从机械振动到波动光学]]。
+[^reflection]: “半波损失”是对反射波相位跃变 $\pi$（在公式中折算为 $\pm\lambda_0/2$ 等效光程差）的形象简称，并不代表波在界面上真的少走了半个波长或损失了一半机械能。此外在声管驻波中需区分空气质元的位移波与声压波：刚性闭口端是位移波节、声压波腹；敞开端近似为位移波腹、声压波节。
