@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-label="Michelson：同一臂往返，镜移一份，光程改变两份"><rect width="1080" height="560" rx="20" fill="#fff"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="#b91c1c"/></marker></defs><g font-family="LXGW WenKai, PingFang SC, sans-serif" fill="#6b7280">
+<text x="35" y="45" fill="#6b7280" font-size="27" text-anchor="start">Michelson：同一臂往返，镜移一份，光程改变两份</text>
+<text x="35" y="78" fill="#6b7280" font-size="17" text-anchor="start">两束光由分光板分开，分别经 M₁、M₂ 反射后合束；下图为光路示意，未画完整玻璃厚度。</text>
+<path d="M110 320L380 320" stroke="#b91c1c" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+<text x="90" y="285" fill="#6b7280" font-size="21" text-anchor="start">入射光</text>
+<path d="M330 370L430 270" stroke="#2563eb" stroke-width="7" fill="none"/>
+<text x="240" y="408" fill="#2563eb" font-size="21" text-anchor="start">分光板 G₁</text>
+<path d="M385 314L385 147" stroke="#b91c1c" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+<path d="M370 150L370 305" stroke="#15803d" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M320 132L430 132" stroke="#2563eb" stroke-width="7" fill="none"/>
+<text x="465" y="140" fill="#2563eb" font-size="21" text-anchor="start">M₁（可动）</text>
+<path d="M389 308L795 308" stroke="#b91c1c" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+<path d="M790 325L405 325" stroke="#15803d" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M812 255L812 365" stroke="#2563eb" stroke-width="7" fill="none"/>
+<text x="850" y="310" fill="#2563eb" font-size="23" text-anchor="start">M₂</text>
+<path d="M548 277L570 348" stroke="#6b7280" stroke-width="7" fill="none"/>
+<text x="565" y="393" fill="#6b7280" font-size="20" text-anchor="start">补偿板 G₂</text>
+<path d="M375 335L375 455" stroke="#15803d" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+<text x="412" y="455" fill="#15803d" font-size="21" text-anchor="start">合束观察</text>
+<path d="M470 180L470 115" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="500" y="182" fill="#b91c1c" font-size="20" text-anchor="start">镜移 Δl</text>
+<text x="660" y="460" fill="#b91c1c" font-size="25" text-anchor="start">光程差变化 = 2Δl</text>
+<text x="660" y="502" fill="#2563eb" font-size="23" text-anchor="start">每条纹：镜移 λ₀/2</text></g></svg>
